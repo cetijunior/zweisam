@@ -1,5 +1,6 @@
 import { getPublishedProjects, projectSlug } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
+import { GUIDES } from "@/lib/guides";
 import { BERLIN_AREAS, SERVICES } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
@@ -27,6 +28,9 @@ export async function buildLlmsTxt(full: boolean) {
     "",
     "## Services",
     ...SERVICES.map((s) => `- [${s.titleEn}](${siteUrl}/en/services/${s.slug}) / [${s.titleDe}](${siteUrl}/de/services/${s.slug}): ${s.shortEn}`),
+    "",
+    "## Guides",
+    ...GUIDES.map((g) => `- [${g.en.title}](${siteUrl}/en/guides/${g.slug}) / [${g.de.title}](${siteUrl}/de/guides/${g.slug}): ${g.en.description}`),
     "",
     "## Areas served",
     `Berlin (all districts): ${BERLIN_AREAS.join(", ")}. Travel within Berlin at no extra charge.`,

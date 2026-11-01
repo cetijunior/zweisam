@@ -4,9 +4,11 @@ import { Reveal } from "@/components/motion/primitives";
 import { ShootFinder } from "@/components/features/ShootFinder";
 import { AreasBlock, ServiceCard, ServiceCta } from "@/components/services/ServiceBits";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/StudioJsonLd";
+import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { mediaAlt, serviceCovers } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
+import { GUIDES } from "@/lib/guides";
 import { SERVICE_GROUPS, SERVICES } from "@/lib/services";
 import { pageMetadata, siteUrl } from "@/lib/site";
 
@@ -89,6 +91,19 @@ export default async function ServicesPage({ params }: { params: Params }) {
           </div>
         </section>
       ))}
+
+      <section className="mx-auto max-w-7xl px-5 py-6 md:px-8 md:py-10">
+        <h2 className="mb-5 text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("guides")}</h2>
+        <ul className="space-y-3">
+          {GUIDES.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}`} className="font-medium underline underline-offset-4 hover:text-accent">
+                {loc === "de" ? g.de.title : g.en.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <AreasBlock title={t("areasTitle")} body={t("areasBody")} prefix={t("photographer")} />
       <ServiceCta

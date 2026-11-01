@@ -182,6 +182,9 @@
     "work": "Unsere Arbeiten ansehen",
     "photographer": "Fotograf in Berlin",
     "waText": "Hallo {studio}! Ich interessiere mich für: {service}.",
+    "guide": "Ratgeber",
+    "guides": "Ratgeber: häufige Fragen",
+    "sources": "Quellen",
     "expectEyebrow": "Was euch erwartet",
     "expectTitle": "{service}: so sieht es bei uns aus"
   },

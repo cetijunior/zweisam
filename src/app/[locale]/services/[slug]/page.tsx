@@ -12,6 +12,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { whatsappUrl } from "@/lib/contact";
 import { mediaAlt, serviceCovers, serviceMedia } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
+import { GUIDES } from "@/lib/guides";
 import { BERLIN_AREAS, SERVICES, getService } from "@/lib/services";
 import { pageMetadata, siteUrl } from "@/lib/site";
 
@@ -69,6 +70,7 @@ export default async function ServicePage({ params }: { params: Params }) {
     .filter((m) => m.id !== cover?.id)
     .slice(0, 7);
   const related = SERVICES.filter((s) => s.group === svc.group && s.slug !== svc.slug).slice(0, 3);
+  const guides = GUIDES.filter((g) => g.serviceSlugs.includes(svc.slug));
   const eventType = EVENT_TYPE[svc.category] ?? "other";
 
   return (
@@ -163,6 +165,14 @@ export default async function ServicePage({ params }: { params: Params }) {
             <h3 className="font-medium">{faq.q}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{faq.a}</p>
           </div>
+          {guides.map((g) => (
+            <p key={g.slug} className="mt-4 text-sm">
+              {t("guide")}:{" "}
+              <Link href={`/guides/${g.slug}`} className="underline underline-offset-2 hover:text-accent">
+                {de ? g.de.title : g.en.title}
+              </Link>
+            </p>
+          ))}
         </Reveal>
         <Reveal delay={0.08} className="space-y-10 md:col-span-4 md:col-start-9">
           <div>

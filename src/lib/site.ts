@@ -30,7 +30,8 @@ export const PUBLIC_PATHS = [
 export type PublicPath =
   | (typeof PUBLIC_PATHS)[number]
   | `/work/${string}`
-  | `/services/${string}`;
+  | `/services/${string}`
+  | `/guides/${string}`;
 
 /** Canonical + hreflang alternates + OpenGraph for one localized public page. */
 export function pageMetadata({
