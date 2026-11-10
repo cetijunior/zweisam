@@ -47,3 +47,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env*
+
+# cloudflare
+.open-next/
+.wrangler/
+.dev.vars*
