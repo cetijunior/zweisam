@@ -7,5 +7,10 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "klickberlin" }],
+  "routes": [
+    { "pattern": "klickberlin.com", "custom_domain": true },
+    { "pattern": "www.klickberlin.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
