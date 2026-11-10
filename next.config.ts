@@ -16,7 +16,7 @@ const securityHeaders = [
 ];
 
 /** Old Vercel addresses that Google indexed before the custom domain; sent permanently to the real site. */
-const LEGACY_HOSTS = ["zweisam-dusky.vercel.app", "klickberlin.vercel.app"];
+const LEGACY_HOSTS = ["zweisam-dusky.vercel.app", "klickberlin.vercel.app", "klickberlin.com"];
 const CANONICAL_ORIGIN = "https://www.klickberlin.com";
 
 const nextConfig: NextConfig = {
