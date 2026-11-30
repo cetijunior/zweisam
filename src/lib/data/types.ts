@@ -7,7 +7,9 @@ export type CategorySlug =
   | "kids"
   | "gatherings"
   | "indoor"
-  | "outdoor";
+  | "outdoor"
+  | "family"
+  | "portraits";
 
 export interface SiteSettings {
   studioName: string;

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutTeaser } from "@/components/about/AboutContent";
 import { InquireTeaser } from "@/components/contact/ContactForm";
 import { Hero, MomentsRail } from "@/components/home/HomeSections";
-import { Faq, Marquee, Services } from "@/components/home/InfoSections";
+import { Faq, Services } from "@/components/home/InfoSections";
 import { FAQ_KEYS } from "@/lib/faq";
 import { BusinessCard } from "@/components/features/BusinessCard";
 import { CraftSection } from "@/components/features/CraftSection";
@@ -89,7 +89,6 @@ export default async function HomePage({
       <StudioJsonLd settings={data.settings} locale={loc} image={hero.url} />
       <FaqJsonLd items={faq} />
       <Hero cover={hero} />
-      <Marquee />
       <WorkFragments data={data} />
       <CategoryChapters data={data} categories={data.categories} />
       <Services images={serviceImages} />
