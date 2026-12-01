@@ -97,7 +97,7 @@ export function ContactForm({
 
   return (
     <div className="overflow-hidden">
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-28 md:grid-cols-12 md:gap-10 md:px-8 md:py-36">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-24 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
         {/* Left panel */}
         <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
           <Reveal>

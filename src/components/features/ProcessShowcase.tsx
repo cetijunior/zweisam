@@ -188,7 +188,7 @@ export function ProcessShowcase({ images }: { images: string[] }) {
   ];
 
   return (
-    <section className="border-t border-line bg-paper-elevated py-12 md:py-20">
+    <section className="border-t border-line bg-paper-elevated py-8 md:py-14">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>

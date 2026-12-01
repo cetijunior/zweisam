@@ -149,7 +149,7 @@ export function Faq() {
   const t = useTranslations("faq");
   const [open, setOpen] = useState<string | null>("q1");
   return (
-    <section className="border-t border-line py-12 md:py-20">
+    <section className="border-t border-line py-8 md:py-14">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-12 md:px-8">
         <div className="md:col-span-4">
           <SectionHead eyebrow={t("eyebrow")} title={t("title")} />

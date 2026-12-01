@@ -104,7 +104,7 @@ export function AboutContent({
       </section>
 
       {/* Values */}
-      <section className="mx-auto mt-24 max-w-7xl border-t border-line px-5 py-20 md:mt-32 md:px-8 md:py-28">
+      <section className="mx-auto mt-12 max-w-7xl border-t border-line px-5 py-10 md:mt-16 md:px-8 md:py-16">
         <div className="grid gap-10 md:grid-cols-3 md:gap-12">
           {values.map((item, i) => (
             <Reveal key={item.label} delay={i * 0.08}>
@@ -154,7 +154,7 @@ export function AboutTeaser({
     body.length > 180 ? `${body.slice(0, 180).trim()}…` : body;
 
   return (
-    <section className="border-t border-line px-5 py-16 md:px-8 md:py-32">
+    <section className="border-t border-line px-5 py-10 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-5">
           <ImageReveal>

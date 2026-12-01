@@ -259,7 +259,7 @@ export function MomentsRail({
   const { ref, x } = useHorizontalDrift(mobile ? 120 : 220);
 
   return (
-    <section className="overflow-hidden border-t border-line pb-20 pt-16 md:pb-32 md:pt-28">
+    <section className="overflow-hidden border-t border-line py-10 md:py-16">
       <div className="mb-8 flex items-end justify-between gap-4 px-5 md:mb-12 md:px-8">
         <Reveal>
           <ScrollWords

@@ -82,7 +82,7 @@ export function ShootFinder() {
   const topName = top ? (de ? top.nameDe : top.nameEn) : "";
 
   return (
-    <section id="finder" className="scroll-mt-16 border-t border-line py-12 md:py-20">
+    <section id="finder" className="scroll-mt-16 border-t border-line py-8 md:py-14">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
         <Reveal className="md:col-span-4">
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">

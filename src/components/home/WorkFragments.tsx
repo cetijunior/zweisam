@@ -55,28 +55,45 @@ export function WorkFragments({ data }: { data: SiteData }) {
   );
 
   return (
-    <section className="border-t border-line py-12 md:py-24">
+    <section className="border-t border-line py-8 md:py-16">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        {/* Title and "view all" share one row to leave room for the photos. */}
+        <div className="flex items-end justify-between gap-4">
           <Reveal>
-            <p className="mb-2 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:mb-3 sm:text-[0.68rem]">
+            <p className="mb-1 text-[0.62rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">
               {tw("title")}
             </p>
             <ScrollWords
               text={t("workPreview")}
-              className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-5xl"
+              className="font-[family-name:var(--font-heading)] text-[1.7rem] font-medium leading-tight tracking-tight sm:text-3xl md:text-5xl"
             />
-            <DrawLine className="mt-5 max-w-14 sm:mt-6 sm:max-w-16" />
           </Reveal>
-          <Reveal delay={0.1}>
-            <Link href="/work" className="btn-ghost text-[0.7rem]">
-              {t("viewAllWork")}
-            </Link>
-          </Reveal>
+          <Link href="/work" className="btn-ghost shrink-0 pb-1 text-[0.62rem]">
+            {t("viewAllWork")}
+          </Link>
         </div>
 
-        <div className="sticky top-14 z-20 -mx-5 mt-8 bg-paper/90 px-5 py-2 backdrop-blur-md md:static md:mx-0 md:mt-12 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
-          <div className="filter-scroll md:flex md:flex-wrap md:gap-x-6 md:gap-y-3 md:overflow-visible md:px-0">
+        {/* Mobile: a compact dropdown. Desktop: inline filter chips. */}
+        <div className="sticky top-14 z-20 -mx-5 mt-4 bg-paper/90 px-5 py-2 backdrop-blur-md md:static md:mx-0 md:mt-8 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+          <label className="relative block md:hidden">
+            <span className="sr-only">{tw("title")}</span>
+            <select
+              value={active}
+              onChange={(e) => setActive(e.target.value)}
+              className="w-full appearance-none border border-line bg-transparent py-2.5 pl-3 pr-9 text-[0.68rem] uppercase tracking-[0.16em] text-ink"
+            >
+              <option value="all">{tw("all")}</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.slug}>
+                  {categoryName(cat, locale)}
+                </option>
+              ))}
+            </select>
+            <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">
+              ▾
+            </span>
+          </label>
+          <div className="hidden md:flex md:flex-wrap md:gap-x-6 md:gap-y-3">
             <FilterChip
               label={tw("all")}
               active={active === "all"}
@@ -95,7 +112,7 @@ export function WorkFragments({ data }: { data: SiteData }) {
           </div>
         </div>
 
-        <div className="mt-5 columns-2 gap-2 sm:mt-10 sm:gap-4 lg:columns-3">
+        <div className="mt-3 columns-2 gap-2 sm:mt-6 sm:gap-4 lg:columns-3">
           <AnimatePresence mode="popLayout">
             {preview.map(({ media, project }, i) => (
               <motion.div

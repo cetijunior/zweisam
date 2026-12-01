@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { DrawLine, ImageReveal, Reveal, ScrollWords } from "@/components/motion/primitives";
+import { ImageReveal, Reveal, ScrollWords } from "@/components/motion/primitives";
 import { categoryName, mediaAlt, projectSlug, projectTitle } from "@/lib/data/selectors";
 import { Lightbox, type LightboxItem } from "@/components/work/Lightbox";
 import { StoryCards } from "@/components/work/ShootView";
@@ -57,18 +57,39 @@ export function WorkGallery({
   }));
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-12 pt-24 md:px-8 md:py-36">
+    <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 md:px-8 md:pb-16 md:pt-28">
       <Reveal>
         <ScrollWords
           as="h1"
           text={t("title")}
           className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight sm:text-5xl md:text-7xl"
         />
-        <DrawLine className="mt-6 max-w-14 sm:mt-8 sm:max-w-16" />
       </Reveal>
 
-      <div className="sticky top-14 z-20 -mx-5 mt-8 bg-paper/90 px-5 py-2 backdrop-blur-md md:static md:mx-0 md:mt-12 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
-        <div className="filter-scroll md:flex md:flex-wrap md:gap-x-6 md:gap-y-3 md:overflow-visible md:px-0">
+      <div className="sticky top-14 z-20 -mx-5 mt-4 bg-paper/90 px-5 py-2 backdrop-blur-md md:static md:mx-0 md:mt-8 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+        {/* Mobile: compact dropdown. Desktop: inline chips. */}
+        <label className="relative block md:hidden">
+          <span className="sr-only">{t("title")}</span>
+          <select
+            value={active}
+            onChange={(e) => {
+              setActive(e.target.value);
+              setLightbox(null);
+            }}
+            className="w-full appearance-none border border-line bg-transparent py-2.5 pl-3 pr-9 text-[0.68rem] uppercase tracking-[0.16em] text-ink"
+          >
+            <option value="all">{t("all")}</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.slug}>
+                {categoryName(cat, locale)}
+              </option>
+            ))}
+          </select>
+          <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">
+            ▾
+          </span>
+        </label>
+        <div className="hidden md:flex md:flex-wrap md:gap-x-6 md:gap-y-3">
           <FilterChip
             label={t("all")}
             active={active === "all"}
@@ -89,7 +110,7 @@ export function WorkGallery({
       </div>
 
       {projects.length > 0 ? (
-        <div className="-mx-5 mt-8 px-5 md:mx-0 md:mt-12 md:px-0">
+        <div className="-mx-5 mt-5 px-5 md:mx-0 md:mt-8 md:px-0">
           <p className="mb-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted">
             {t("stories")}
           </p>
