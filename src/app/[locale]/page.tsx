@@ -44,8 +44,8 @@ export async function generateMetadata({
         : `${settings.studioName} – Photographer in Berlin for couples, gender reveals & celebrations`,
     description:
       loc === "de"
-        ? `${settings.studioName}: Fotografen-Paar in Berlin für Paarshootings, Gender Reveals, Geburtstage, Kindergeburtstage, Taufen und Feiern. Natürlich, nah, ohne steifes Posieren – jetzt per WhatsApp anfragen.`
-        : `${settings.studioName}: a photographer couple in Berlin for couple shoots, gender reveals, birthdays, kids' parties, christenings and celebrations. Natural, close, never stiff – message us on WhatsApp.`,
+        ? `${settings.studioName}: Fotografen-Paar in Berlin. Porträts, Paarshootings, Gender Reveals, Familien- und Babyfotos, Geburtstage und Feiern – über 20 Anlässe, drinnen und draußen. Natürlich, nah, ohne steifes Posieren.`
+        : `${settings.studioName}: a photographer couple in Berlin. Portraits, couple shoots, gender reveals, family and baby photos, birthdays and celebrations – 20+ occasions, indoors and out. Natural, close, never stiff.`,
     settings,
   });
 }
