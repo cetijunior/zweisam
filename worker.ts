@@ -44,11 +44,20 @@ export default {
 
     if (!cacheable) return openNext.fetch(request, env, ctx);
 
-    // One cache entry per URL, ignoring cookies/headers.
+    // One cache entry per URL and deploy, ignoring cookies/headers. Keying by the
+    // deploy version stops cached HTML from pointing at CSS/JS a new deploy removed.
     const cache = (caches as unknown as { default: Cache }).default;
-    const key = new Request(url.toString(), { method: "GET" });
+    const version =
+      (env.CF_VERSION_METADATA as { id?: string } | undefined)?.id ?? "dev";
+    const keyUrl = new URL(url.toString());
+    keyUrl.searchParams.set("__deploy", version);
+    const key = new Request(keyUrl.toString(), { method: "GET" });
     const hit = await cache.match(key);
-    if (hit) return hit;
+    if (hit) {
+      const fresh = new Response(hit.body, hit);
+      fresh.headers.set("Cache-Control", "public, no-cache");
+      return fresh;
+    }
 
     const res: Response = await openNext.fetch(request, env, ctx);
     const ct = res.headers.get("content-type") ?? "";
@@ -65,8 +74,12 @@ export default {
     const out = new Response(res.body, res);
     out.headers.delete("set-cookie");
     out.headers.delete("vary");
-    out.headers.set("Cache-Control", `public, max-age=0, s-maxage=${PAGE_TTL}, stale-while-revalidate=60`);
-    if (request.method === "GET") ctx.waitUntil(cache.put(key, out.clone()));
+    // Edge copy keeps a short TTL; browsers must revalidate so they never hold stale
+    // HTML across a deploy (no-cache also stops the zone's Browser Cache TTL overriding it).
+    const edge = new Response(out.clone().body, out);
+    edge.headers.set("Cache-Control", `public, max-age=${PAGE_TTL}`);
+    if (request.method === "GET") ctx.waitUntil(cache.put(key, edge));
+    out.headers.set("Cache-Control", "public, no-cache");
     return out;
   },
 };
