@@ -16,7 +16,9 @@ import {
 import {
   getAboutBody,
   getAboutHeadline,
+  FOUNDER_PHOTOS,
   getHeroImage,
+  mediaByUrl,
   getPhotographersLine,
   getPublishedProjects,
   mediaAlt,
@@ -69,26 +71,15 @@ export default async function HomePage({
   const loc = locale as "de" | "en";
   const hero = getHeroImage(data);
   const projects = getPublishedProjects(data);
-  // Hero collage: one strong frame per shoot, read column by column (i % 3).
-  const heroCollage = [
-    "/work/museum-island-portraits/01.jpg",
-    "/work/gender-reveal-picnic/17.jpg",
-    "/work/autumn-family/13.jpg",
-    "/work/autumn-family/01.jpg",
-    "/work/festival-of-lights/05.jpg",
-    "/work/museum-island-portraits/08.jpg",
-    "/work/black-white-portraits/01.jpg",
-    "/work/oktoberfest/01.jpg",
-    "/work/gender-reveal-picnic/01.jpg",
-  ]
-    .map((url) => data.media.find((m) => m.url === url && m.published))
+  const heroCollage = FOUNDER_PHOTOS.heroCollage
+    .map((url) => mediaByUrl(data, url))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
   const aboutImage =
-    data.media.find((m) => m.id === "media-10") ?? data.media[0];
+    mediaByUrl(data, FOUNDER_PHOTOS.about) ?? data.media[0];
   const inquireImage =
-    data.media.find((m) => m.id === "media-4") ?? data.media[2] ?? hero;
-  const processImages = ["media-1", "media-21", "media-10", "media-4", "media-5", "media-22"]
-    .map((id) => data.media.find((m) => m.id === id)?.url)
+    mediaByUrl(data, FOUNDER_PHOTOS.inquire) ?? hero;
+  const processImages = FOUNDER_PHOTOS.process
+    .map((url) => mediaByUrl(data, url)?.url)
     .filter((u): u is string => Boolean(u));
   const serviceImages = Object.fromEntries(
     Object.entries(serviceCovers(data))
@@ -96,7 +87,7 @@ export default async function HomePage({
       .map(([slug, m]) => [slug, { src: m!.url, alt: mediaAlt(m!, loc) }]),
   );
   const craftImage =
-    data.media.find((m) => m.id === "media-7") ?? data.media[1] ?? hero;
+    mediaByUrl(data, FOUNDER_PHOTOS.craft) ?? hero;
 
   return (
     <>

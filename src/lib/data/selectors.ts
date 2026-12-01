@@ -128,3 +128,39 @@ export function serviceCovers(data: SiteData): Record<string, MediaItem | undefi
     }),
   );
 }
+
+/**
+ * Photos of the two founders (the couple behind the studio), used for the
+ * brand-facing spots: hero collage, about, contact, craft and process.
+ * Paths point at shoots in public/work; missing ones are skipped.
+ */
+export const FOUNDER_PHOTOS = {
+  heroCollage: [
+    "/work/museum-island-portraits/01.jpg",
+    "/work/festival-of-lights/05.jpg",
+    "/work/black-white-portraits/04.jpg",
+    "/work/black-white-portraits/01.jpg",
+    "/work/museum-island-portraits/04.jpg",
+    "/work/museum-island-portraits/06.jpg",
+    "/work/museum-island-portraits/08.jpg",
+    "/work/black-white-portraits/07.jpg",
+    "/work/festival-of-lights/06.jpg",
+  ],
+  about: "/work/museum-island-portraits/03.jpg",
+  aboutSecondary: "/work/black-white-portraits/07.jpg",
+  craft: "/work/black-white-portraits/02.jpg",
+  inquire: "/work/festival-of-lights/05.jpg",
+  contact: "/work/museum-island-portraits/09.jpg",
+  process: [
+    "/work/museum-island-portraits/02.jpg",
+    "/work/black-white-portraits/05.jpg",
+    "/work/museum-island-portraits/05.jpg",
+    "/work/black-white-portraits/08.jpg",
+    "/work/museum-island-portraits/10.jpg",
+    "/work/festival-of-lights/07.jpg",
+  ],
+} as const;
+
+export function mediaByUrl(data: SiteData, url: string): MediaItem | undefined {
+  return data.media.find((m) => m.url === url && m.published);
+}

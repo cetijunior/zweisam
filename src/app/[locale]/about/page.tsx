@@ -1,3 +1,4 @@
+import { FOUNDER_PHOTOS, mediaByUrl } from "@/lib/data/selectors";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutContent } from "@/components/about/AboutContent";
@@ -38,9 +39,9 @@ export default async function AboutPage({
   const data = await readSiteData();
   const loc = locale as "de" | "en";
   const portrait =
-    data.media.find((m) => m.id === "media-10") ?? data.media[0];
+    mediaByUrl(data, FOUNDER_PHOTOS.about) ?? data.media[0];
   const secondary =
-    data.media.find((m) => m.id === "media-14") ?? data.media[1];
+    mediaByUrl(data, FOUNDER_PHOTOS.aboutSecondary) ?? data.media[1];
 
   const values = [
     { label: t("values.v1.label"), text: t("values.v1.text") },

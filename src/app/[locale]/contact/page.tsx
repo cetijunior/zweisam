@@ -1,3 +1,4 @@
+import { FOUNDER_PHOTOS, mediaByUrl } from "@/lib/data/selectors";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
@@ -37,7 +38,7 @@ export default async function ContactPage({
   const data = await readSiteData();
   const loc = locale as "de" | "en";
   const side =
-    data.media.find((m) => m.id === "media-1") ?? data.media[0];
+    mediaByUrl(data, FOUNDER_PHOTOS.contact) ?? data.media[0];
 
   return (
     <>
