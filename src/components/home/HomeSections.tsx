@@ -4,9 +4,12 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
+  type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
@@ -39,15 +42,18 @@ export function Hero({
   const locale = useLocale() as "de" | "en";
   const t = useTranslations("home");
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
   const ref = useRef<HTMLElement>(null);
+  // The hero is pinned while the page scrolls through it; progress drives the collage.
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
-  // Collage fades and lifts slightly on scroll; no zoom, so subjects never get cropped.
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.35]);
-  const driftA = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
-  const driftB = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -25]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
+  const veil = useTransform(scrollYProgress, [0.85, 1], [0, reduce ? 0 : 0.4]);
+  // Pointer parallax (desktop): smoothed -1..1 offsets from the section centre.
+  const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
+  const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
 
   const tagline = getTagline(brand, locale);
   const parts = tagline.split(/[.。]/).filter(Boolean);
@@ -55,49 +61,52 @@ export function Hero({
   const accent = (parts[1] ?? "").trim();
 
   const tiles: (MediaItem & { focus?: string })[] = (collage.length ? collage : [cover]).slice(0, 6);
-  // Desktop: one row of tall portraits with staggered tops (a contact-strip feel).
-  // Mobile: first four as a staggered 2x2, reordered so the founders sit diagonally.
-  const stagger = ["0%", "7%", "2%", "9%", "3%", "6%"];
+  // Mobile shows four tiles as a 2x2, reordered so her and him sit diagonally.
   const mobileOrder = ["", "", "order-4 md:order-none", "order-3 md:order-none", "hidden md:block", "hidden md:block"];
 
   return (
-    <section
-      ref={ref}
-      className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-[#0f0e0d] sm:min-h-[660px]"
-    >
-      <motion.div
-        style={{ opacity: fade }}
-        className="relative min-h-0 flex-1 px-3 pt-20 md:px-6 md:pt-24"
+    <section ref={ref} className="relative h-[175svh] bg-[#0f0e0d]">
+      <div
+        className="sticky top-0 flex h-[100svh] min-h-[600px] flex-col overflow-hidden sm:min-h-[660px]"
+        onPointerMove={(e) => {
+          if (reduce || e.pointerType !== "mouse") return;
+          const r = e.currentTarget.getBoundingClientRect();
+          px.set(((e.clientX - r.left) / r.width) * 2 - 1);
+          py.set(((e.clientY - r.top) / r.height) * 2 - 1);
+        }}
+        onPointerLeave={() => {
+          px.set(0);
+          py.set(0);
+        }}
       >
-        <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 md:grid-cols-6 md:grid-rows-1 md:gap-3">
+      <div className="relative min-h-0 flex-1 px-4 pt-20 md:px-10 md:pt-24">
+        <div className="grid h-full grid-cols-2 grid-rows-2 gap-3 md:grid-cols-6 md:grid-rows-1 md:gap-4">
           {tiles.map((m, i) => (
-            <motion.div
+            <HeroTile
               key={m.id}
-              style={{
-                y: i % 2 ? driftB : driftA,
-                ["--stagger" as string]: stagger[i],
-              }}
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative min-h-0 overflow-hidden rounded-[3px] bg-white/5 ${mobileOrder[i]} ${i % 2 ? "mt-[8%] md:mt-0" : "mb-[8%] md:mb-0"} md:mt-[var(--stagger)] md:h-[88%]`}
-            >
-              <Image
-                src={m.url}
-                alt={mediaAlt(m, locale)}
-                fill
-                priority={i < 4}
-                className="object-cover"
-                style={{ objectPosition: m.focus ?? "50% 35%" }}
-                sizes="(max-width: 768px) 50vw, 17vw"
-              />
-            </motion.div>
+              media={m}
+              index={i}
+              count={mobile ? 2 : tiles.length}
+              column={mobile ? [0, 1, 1, 0][i] ?? 0 : i}
+              progress={scrollYProgress}
+              px={px}
+              py={py}
+              reduce={Boolean(reduce)}
+              mobile={mobile}
+              alt={mediaAlt(m, locale)}
+              className={mobileOrder[i]}
+            />
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0f0e0d] to-transparent" />
-      </motion.div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#0f0e0d] to-transparent" />
+      </div>
+      <motion.div
+        aria-hidden
+        style={{ opacity: veil }}
+        className="pointer-events-none absolute inset-0 z-20 bg-[#0f0e0d]"
+      />
 
-      <div className="relative z-10 shrink-0 px-5 text-white md:px-8">
+      <motion.div style={{ y: textY }} className="relative z-10 shrink-0 px-5 text-white md:px-8">
         <div
           className="mx-auto w-full max-w-7xl pb-8 pt-2 sm:pb-10 md:pb-12"
           style={{
@@ -154,8 +163,91 @@ export function Hero({
             </Link>
           </motion.div>
         </div>
+      </motion.div>
       </div>
     </section>
+  );
+}
+
+/**
+ * One collage frame. Reveals with a wipe on load; on scroll the frames fan out
+ * from the centre, tilt and counter-drift; on desktop they follow the pointer at
+ * different depths. Zoom is anchored on the subject's focal point so faces stay in frame.
+ */
+function HeroTile({
+  media,
+  index,
+  count,
+  column,
+  progress,
+  px,
+  py,
+  reduce,
+  mobile,
+  alt,
+  className,
+}: {
+  media: MediaItem & { focus?: string };
+  index: number;
+  count: number;
+  column: number;
+  progress: MotionValue<number>;
+  px: MotionValue<number>;
+  py: MotionValue<number>;
+  reduce: boolean;
+  mobile: boolean;
+  alt: string;
+  className?: string;
+}) {
+  const focus = media.focus ?? "50% 35%";
+  const spread = column - (count - 1) / 2;
+  const odd = index % 2 === 1;
+  const depth = reduce ? 0 : 6 + (index % 3) * 7;
+  const fan = reduce ? 0 : spread * (mobile ? 14 : 30);
+  const lift = reduce ? 0 : odd ? (mobile ? 24 : 40) : mobile ? -30 : -55;
+  const tilt = reduce ? 0 : (odd ? 1 : -1) * (1.5 + Math.abs(spread) * 0.9);
+
+  const scrollX = useTransform(progress, [0, 1], [0, fan]);
+  const scrollY = useTransform(progress, [0, 1], [0, lift]);
+  const x = useTransform([scrollX, px], ([a, b]: number[]) => a + b * depth);
+  const y = useTransform([scrollY, py], ([a, b]: number[]) => a + b * depth * 0.6);
+  const rotate = useTransform(progress, [0, 1], [0, tilt]);
+  const scale = useTransform(progress, [0, 1], [1, reduce ? 1 : 0.94]);
+  const inner = useTransform(progress, [0, 1], [1, reduce ? 1 : 1.12]);
+
+  return (
+    <motion.div
+      style={{ x, y, rotate, scale }}
+      className={`relative min-h-0 will-change-transform ${odd ? "mt-[10%] md:mt-[7%]" : "mb-[10%] md:mb-[5%]"} ${className ?? ""}`}
+    >
+      <motion.div
+        initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+        animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        transition={{ duration: 1.2, delay: 0.15 + index * 0.11, ease: [0.76, 0, 0.24, 1] }}
+        whileHover={reduce ? undefined : { scale: 1.03 }}
+        className="group absolute inset-0 overflow-hidden rounded-[4px] bg-white/5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
+      >
+        <motion.div
+          initial={reduce ? false : { scale: 1.25 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, delay: 0.15 + index * 0.11, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: focus }}
+          className="absolute inset-0"
+        >
+          <motion.div style={{ scale: inner, transformOrigin: focus }} className="absolute inset-0">
+            <Image
+              src={media.url}
+              alt={alt}
+              fill
+              priority={index < 4}
+              className="object-cover transition-[filter] duration-500 group-hover:brightness-110"
+              style={{ objectPosition: focus }}
+              sizes="(max-width: 768px) 50vw, 17vw"
+            />
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }
 
