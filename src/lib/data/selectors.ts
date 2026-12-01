@@ -116,15 +116,29 @@ export function serviceMedia(data: SiteData, service: Service) {
     .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
-/** One cover per service; services sharing a category get different photos where possible. */
+/**
+ * One cover per service, as varied as possible: each service takes the first
+ * photo from its own category that no other service has used yet, falling back
+ * to any unused published photo when its category has none.
+ */
 export function serviceCovers(data: SiteData): Record<string, MediaItem | undefined> {
-  const used: Record<string, number> = {};
+  const used = new Set<string>();
+  const perProject: Record<string, number> = {};
+  const all = data.media.filter((m) => m.published && m.projectId);
+  // Among unused photos, prefer the shoot used least so far, so covers spread across shoots.
+  const best = (list: MediaItem[]) =>
+    list
+      .filter((m) => !used.has(m.id))
+      .sort((a, b) => (perProject[a.projectId!] ?? 0) - (perProject[b.projectId!] ?? 0))[0];
   return Object.fromEntries(
     SERVICES.map((s) => {
       const pool = serviceMedia(data, s);
-      const i = used[s.category] ?? 0;
-      used[s.category] = i + 1;
-      return [s.slug, pool.length ? pool[i % pool.length] : undefined];
+      const pick = best(pool) ?? best(all) ?? pool[0];
+      if (pick) {
+        used.add(pick.id);
+        perProject[pick.projectId!] = (perProject[pick.projectId!] ?? 0) + 1;
+      }
+      return [s.slug, pick];
     }),
   );
 }

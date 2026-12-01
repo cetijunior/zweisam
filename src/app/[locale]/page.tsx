@@ -9,10 +9,7 @@ import { BusinessCard } from "@/components/features/BusinessCard";
 import { CraftSection } from "@/components/features/CraftSection";
 import { ProcessShowcase } from "@/components/features/ProcessShowcase";
 import { ShootFinder } from "@/components/features/ShootFinder";
-import {
-  CategoryChapters,
-  WorkFragments,
-} from "@/components/home/WorkFragments";
+import { WorkFragments } from "@/components/home/WorkFragments";
 import {
   getAboutBody,
   getAboutHeadline,
@@ -96,7 +93,6 @@ export default async function HomePage({
       <FaqJsonLd items={faq} />
       <Hero cover={hero} collage={heroCollage} />
       <WorkFragments data={data} />
-      <CategoryChapters data={data} categories={data.categories} />
       <Services images={serviceImages} />
       <ShootFinder />
       <AboutTeaser

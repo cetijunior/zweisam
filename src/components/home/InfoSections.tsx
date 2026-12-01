@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
@@ -10,13 +10,6 @@ import { FAQ_KEYS } from "@/lib/faq";
 import { SERVICES } from "@/lib/services";
 
 const SERVICE_COUNT = SERVICES.length;
-
-const SERVICE_CARDS = [
-  { key: "couples", slug: "paarshooting-berlin" },
-  { key: "reveal", slug: "gender-reveal-fotograf-berlin" },
-  { key: "party", slug: "kindergeburtstag-fotograf-berlin" },
-  { key: "gathering", slug: "dinnerparty-fotograf-berlin" },
-] as const;
 
 /** Endless ribbon of what the studio photographs */
 export function Marquee() {
@@ -70,76 +63,62 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
+/**
+ * Every service as a compact photo tile, so the landing page shows the full
+ * range of occasions at a glance.
+ */
 export function Services({ images = {} }: { images?: Record<string, { src: string; alt: string }> }) {
   const t = useTranslations("services");
+  const locale = useLocale() as "de" | "en";
   return (
-    <section className="pb-12 md:pb-20">
+    <section className="py-8 md:py-14">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="h-scroll -mx-5 gap-3 px-5 sm:mx-0 sm:grid sm:gap-px sm:overflow-hidden sm:border sm:border-line sm:bg-line sm:px-0 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICE_CARDS.map(({ key, slug }, i) => (
-            <Reveal key={key} delay={i * 0.06} className="w-[78vw] max-w-[320px] shrink-0 border border-line bg-paper sm:w-auto sm:max-w-none sm:border-0">
-              <Link
-                href={`/services/${slug}`}
-                className="group relative flex h-full flex-col p-6 transition-colors duration-500 hover:bg-paper-elevated md:p-8"
-              >
-                {images[slug] ? (
-                  <span className="relative -mx-6 -mt-6 mb-6 block aspect-[4/3] overflow-hidden bg-line md:-mx-8 md:-mt-8 md:mb-8">
-                    <Image
-                      src={images[slug].src}
-                      alt={images[slug].alt}
-                      fill
-                      sizes="(max-width:640px) 80vw, (max-width:1024px) 50vw, 25vw"
-                      className="object-cover transition duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </span>
-                ) : null}
-                <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-6 font-[family-name:var(--font-heading)] text-xl font-medium tracking-tight md:text-2xl">
-                  {t(`items.${key}.title`)}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  {t(`items.${key}.text`)}
-                </p>
-                <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">
-                  {(t.raw(`items.${key}.points`) as string[]).map((pt) => (
-                    <li key={pt} className="flex gap-2.5">
-                      <span aria-hidden className="text-accent">
-                        —
-                      </span>
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-auto flex items-center justify-between pt-8 font-[family-name:var(--font-heading)] text-lg  text-muted">
-                  {t("onRequest")}
-                  <span
-                    aria-hidden
-                    className="not-italic text-ink transition-transform duration-500 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </p>
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 group-hover:scale-x-100"
-                />
-              </Link>
-            </Reveal>
-          ))}
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-heading)] text-[1.7rem] font-medium leading-tight tracking-tight sm:text-3xl md:text-5xl">
+            {t("title")}
+          </h2>
+          <Link href="/services" className="btn-ghost shrink-0 pb-1 text-[0.62rem]">
+            {t("allServices", { count: SERVICE_COUNT })}
+          </Link>
         </div>
 
-        <Reveal delay={0.1} className="mt-6 md:mt-10">
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href="/services" className="btn-line">
-              {t("allServices", { count: SERVICE_COUNT })} →
-            </Link>
-            <Link href="/contact" className="btn-ghost">
-              {t("cta")}
-            </Link>
-          </div>
-        </Reveal>
+        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:mt-8 lg:grid-cols-5">
+          {SERVICES.map((s, i) => {
+            const img = images[s.slug];
+            const name = locale === "de" ? s.nameDe : s.nameEn;
+            return (
+              <li key={s.slug}>
+                <Reveal delay={(i % 5) * 0.04}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="group relative block aspect-[4/5] overflow-hidden bg-line"
+                  >
+                    {img ? (
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 20vw"
+                        className="object-cover transition duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                    ) : null}
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3 pt-10 sm:p-4 sm:pt-12">
+                      <span className="block font-[family-name:var(--font-heading)] text-base font-medium leading-tight text-white sm:text-lg">
+                        {name}
+                      </span>
+                    </span>
+                  </Link>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-5 md:mt-8">
+          <Link href="/contact" className="btn-line">
+            {t("cta")} →
+          </Link>
+        </div>
       </div>
     </section>
   );
