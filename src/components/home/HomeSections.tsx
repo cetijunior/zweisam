@@ -132,7 +132,7 @@ export function Hero({
                 delay: 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-4 max-w-xl font-[family-name:var(--font-heading)] text-[clamp(1.15rem,4.2vw,1.85rem)] italic text-white/75 sm:mt-5"
+              className="mt-4 max-w-xl font-[family-name:var(--font-heading)] text-[clamp(1.15rem,4.2vw,1.85rem)]  text-white/75 sm:mt-5"
             >
               {accent}.
             </motion.p>

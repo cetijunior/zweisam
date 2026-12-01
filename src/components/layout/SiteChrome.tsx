@@ -279,7 +279,7 @@ export function SiteFooter() {
               size={56}
               nameClassName="font-[family-name:var(--font-heading)] text-3xl font-medium tracking-tight md:text-4xl"
             />
-            <p className="mt-4 max-w-sm font-[family-name:var(--font-heading)] text-lg italic leading-snug text-muted md:text-xl">
+            <p className="mt-4 max-w-sm font-[family-name:var(--font-heading)] text-lg  leading-snug text-muted md:text-xl">
               {tagline}
             </p>
             <p className="mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-muted">

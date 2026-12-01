@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           <h1 className="mt-6 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5.4vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl font-[family-name:var(--font-heading)] text-xl italic leading-snug text-ink-soft md:text-2xl">
+          <p className="mt-6 max-w-2xl font-[family-name:var(--font-heading)] text-xl  leading-snug text-ink-soft md:text-2xl">
             {de ? svc.shortDe : svc.shortEn}
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">

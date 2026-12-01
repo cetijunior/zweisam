@@ -118,7 +118,7 @@ export function ShootFinder() {
                 <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted tabular-nums">
                   {String(step + 1).padStart(2, "0")} / {String(ORDER.length).padStart(2, "0")}
                 </p>
-                <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl italic leading-tight md:text-4xl">
+                <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl  leading-tight md:text-4xl">
                   {t(`${ORDER[step]}.q`)}
                 </h3>
                 <div className="mt-5 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 md:mt-8">
@@ -157,7 +157,7 @@ export function ShootFinder() {
                   <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-3xl">
                     {topName}
                   </h3>
-                  <p className="mt-3 font-[family-name:var(--font-heading)] text-lg italic leading-snug text-ink-soft md:text-xl">
+                  <p className="mt-3 font-[family-name:var(--font-heading)] text-lg  leading-snug text-ink-soft md:text-xl">
                     {de ? top.shortDe : top.shortEn}
                   </p>
                   <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">

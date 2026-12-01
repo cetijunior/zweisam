@@ -209,7 +209,7 @@ export function ProcessShowcase({ images }: { images: string[] }) {
                   className="group relative flex w-full gap-4 py-3.5 text-left md:gap-5 md:py-5"
                 >
                   <span
-                    className={`font-[family-name:var(--font-heading)] text-3xl italic leading-none md:text-4xl transition-colors duration-500 ${
+                    className={`font-[family-name:var(--font-heading)] text-3xl  leading-none md:text-4xl transition-colors duration-500 ${
                       active === i ? "text-accent" : "text-muted"
                     }`}
                   >

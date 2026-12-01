@@ -114,7 +114,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
                   {link.label}
                 </span>
                 {active ? (
-                  <span className="ml-auto font-[family-name:var(--font-heading)] text-lg italic text-accent">●</span>
+                  <span className="ml-auto font-[family-name:var(--font-heading)] text-lg  text-accent">●</span>
                 ) : (
                   <span aria-hidden className="ml-auto text-muted transition-transform group-active:translate-x-1">→</span>
                 )}
@@ -137,7 +137,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
               <span className="flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.22em] text-muted">
                 {f.eyebrow}
               </span>
-              <span className="font-[family-name:var(--font-heading)] text-xl italic leading-snug">{f.title}</span>
+              <span className="font-[family-name:var(--font-heading)] text-xl  leading-snug">{f.title}</span>
             </Link>
           ))}
         </div>

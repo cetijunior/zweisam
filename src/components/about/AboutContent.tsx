@@ -52,7 +52,7 @@ export function AboutContent({
               text={headline}
               className="mt-8 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.03em]"
             />
-            <p className="mt-5 font-[family-name:var(--font-heading)] text-2xl italic text-muted md:text-3xl">
+            <p className="mt-5 font-[family-name:var(--font-heading)] text-2xl  text-muted md:text-3xl">
               {photographers}
             </p>
           </Reveal>
@@ -112,7 +112,7 @@ export function AboutContent({
                 {String(i + 1).padStart(2, "0")} · {item.label}
               </p>
               <DrawLine className="mt-4 max-w-10" />
-              <p className="mt-5 font-[family-name:var(--font-heading)] text-xl italic leading-snug text-ink md:text-2xl">
+              <p className="mt-5 font-[family-name:var(--font-heading)] text-xl  leading-snug text-ink md:text-2xl">
                 {item.text}
               </p>
             </Reveal>
@@ -182,7 +182,7 @@ export function AboutTeaser({
               text={headline}
               className="mt-6 font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:mt-7 sm:text-3xl md:text-5xl"
             />
-            <p className="mt-3 font-[family-name:var(--font-heading)] text-lg italic text-muted sm:text-xl md:text-2xl">
+            <p className="mt-3 font-[family-name:var(--font-heading)] text-lg  text-muted sm:text-xl md:text-2xl">
               {photographers}
             </p>
             <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-ink-soft sm:mt-7 sm:text-base">

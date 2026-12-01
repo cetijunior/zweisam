@@ -5,13 +5,12 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// One pairing across the site: Cormorant Garamond for headings and italic
+// One pairing across the site: Cormorant Garamond for headings and
 // accents (editorial, photographic), Inter for body copy and UI labels.
 const heading = Cormorant_Garamond({
   variable: "--font-heading",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
 });
 
 const body = Inter({

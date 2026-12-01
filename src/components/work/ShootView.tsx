@@ -86,7 +86,7 @@ export function ShootView({
             text={title}
             className="max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,7vw,5rem)] font-medium leading-[1.04] tracking-[-0.03em]"
           />
-          <p className="mt-5 font-[family-name:var(--font-heading)] text-xl italic text-white/75">
+          <p className="mt-5 font-[family-name:var(--font-heading)] text-xl  text-white/75">
             {project.location} — {date}
           </p>
         </div>

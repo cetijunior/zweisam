@@ -41,7 +41,7 @@ export function Marquee() {
             className="flex items-center gap-10 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:gap-14 md:text-4xl"
           >
             {i % 2 ? (
-              <span className="font-[family-name:var(--font-heading)] font-normal italic text-accent">
+              <span className="font-[family-name:var(--font-heading)] font-normal  text-accent">
                 {w}
               </span>
             ) : (
@@ -112,7 +112,7 @@ export function Services({ images = {} }: { images?: Record<string, { src: strin
                     </li>
                   ))}
                 </ul>
-                <p className="mt-auto flex items-center justify-between pt-8 font-[family-name:var(--font-heading)] text-lg italic text-muted">
+                <p className="mt-auto flex items-center justify-between pt-8 font-[family-name:var(--font-heading)] text-lg  text-muted">
                   {t("onRequest")}
                   <span
                     aria-hidden
