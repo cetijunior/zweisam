@@ -9,11 +9,14 @@ export function BrandMark({
   size = 36,
   showName = true,
   nameClassName,
+  logoClassName,
   className,
 }: {
   size?: number;
   showName?: boolean;
   nameClassName?: string;
+  /** Extra classes for the round logo, e.g. to hide it on small screens. */
+  logoClassName?: string;
   className?: string;
 }) {
   const brand = useBrand();
@@ -25,7 +28,7 @@ export function BrandMark({
         alt={brand.studioName}
         width={size}
         height={size}
-        className="rounded-full bg-[#f3efe6] shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
+        className={`rounded-full bg-[#f3efe6] shadow-[0_0_0_1px_rgba(0,0,0,0.08)] ${logoClassName ?? ""}`}
         priority
       />
       {showName ? (

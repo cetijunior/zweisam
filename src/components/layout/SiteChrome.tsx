@@ -159,7 +159,8 @@ export function SiteHeader() {
           >
             <BrandMark
               size={34}
-              nameClassName="tracking-[0.04em]"
+              nameClassName="whitespace-nowrap tracking-[0.04em]"
+              logoClassName="hidden md:block"
             />
           </Link>
 
