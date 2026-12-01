@@ -3,7 +3,7 @@
 > Bilingual (DE/EN) site for a Berlin couple-photography studio covering intimate
 > celebrations (couples, gender reveals, birthdays, kids parties), with cinematic
 > motion and an owner dashboard. Client/portfolio project; the footer credits
-> rritjesade.com. Schematic last verified: 2026-09-28.
+> cplusplusj (cplusplusj.pages.dev). Schematic last verified: 2026-09-28.
 
 @AGENTS.md
 

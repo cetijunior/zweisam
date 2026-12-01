@@ -411,12 +411,12 @@ export function SiteFooter() {
           <p>
             {t("madeBy")}{" "}
             <a
-              href="https://rritjesade.com"
+              href="https://cplusplusj.pages.dev"
               className="text-ink/70 underline decoration-line underline-offset-2 transition-colors hover:text-ink"
               target="_blank"
               rel="noreferrer"
             >
-              rritjesade.com
+              cplusplusj
             </a>
           </p>
         </div>
