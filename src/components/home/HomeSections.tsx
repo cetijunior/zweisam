@@ -44,13 +44,15 @@ export function Hero({
   const reduce = useReducedMotion();
   const mobile = useIsMobile();
   const ref = useRef<HTMLElement>(null);
-  // The hero is pinned while the page scrolls through it; progress drives the collage.
+  // Desktop: the hero is pinned while the page scrolls through it. Mobile: no pin
+  // (pinning fights touch momentum and Safari's collapsing toolbar); progress then
+  // runs while the hero scrolls away.
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end end"],
+    offset: mobile ? ["start start", "end start"] : ["start start", "end end"],
   });
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
-  const veil = useTransform(scrollYProgress, [0.85, 1], [0, reduce ? 0 : 0.4]);
+  const veil = useTransform(scrollYProgress, [0.85, 1], [0, reduce || mobile ? 0 : 0.4]);
   // Pointer parallax (desktop): smoothed -1..1 offsets from the section centre.
   const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
@@ -65,9 +67,9 @@ export function Hero({
   const mobileOrder = ["", "", "order-4 md:order-none", "order-3 md:order-none", "hidden md:block", "hidden md:block"];
 
   return (
-    <section ref={ref} className="relative h-[175svh] bg-[#0f0e0d]">
+    <section ref={ref} className="relative bg-[#0f0e0d] md:h-[175svh]">
       <div
-        className="sticky top-0 flex h-[100svh] min-h-[600px] flex-col overflow-hidden sm:min-h-[660px]"
+        className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden sm:min-h-[660px] md:sticky md:top-0"
         onPointerMove={(e) => {
           if (reduce || e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();
@@ -203,22 +205,22 @@ function HeroTile({
   const spread = column - (count - 1) / 2;
   const odd = index % 2 === 1;
   const depth = reduce ? 0 : 6 + (index % 3) * 7;
-  const fan = reduce ? 0 : spread * (mobile ? 14 : 30);
-  const lift = reduce ? 0 : odd ? (mobile ? 24 : 40) : mobile ? -30 : -55;
-  const tilt = reduce ? 0 : (odd ? 1 : -1) * (1.5 + Math.abs(spread) * 0.9);
+  const fan = reduce || mobile ? 0 : spread * 30;
+  const lift = reduce ? 0 : odd ? (mobile ? -16 : 40) : mobile ? -36 : -55;
+  const tilt = reduce ? 0 : (odd ? 1 : -1) * (mobile ? 1 : 1.5 + Math.abs(spread) * 0.9);
 
   const scrollX = useTransform(progress, [0, 1], [0, fan]);
   const scrollY = useTransform(progress, [0, 1], [0, lift]);
   const x = useTransform([scrollX, px], ([a, b]: number[]) => a + b * depth);
   const y = useTransform([scrollY, py], ([a, b]: number[]) => a + b * depth * 0.6);
   const rotate = useTransform(progress, [0, 1], [0, tilt]);
-  const scale = useTransform(progress, [0, 1], [1, reduce ? 1 : 0.94]);
+  const scale = useTransform(progress, [0, 1], [1, reduce || mobile ? 1 : 0.94]);
   const inner = useTransform(progress, [0, 1], [1, reduce ? 1 : 1.12]);
 
   return (
     <motion.div
       style={{ x, y, rotate, scale }}
-      className={`relative min-h-0 will-change-transform ${odd ? "mt-[10%] md:mt-[7%]" : "mb-[10%] md:mb-[5%]"} ${className ?? ""}`}
+      className={`relative min-h-0 will-change-transform ${odd ? "md:mt-[7%]" : "md:mb-[5%]"} ${className ?? ""}`}
     >
       <motion.div
         initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
