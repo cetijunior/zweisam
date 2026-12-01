@@ -135,12 +135,6 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
               className="flex w-[62vw] max-w-[240px] shrink-0 flex-col justify-between gap-6 rounded-2xl border border-line bg-paper-elevated p-4"
             >
               <span className="flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.22em] text-muted">
-                {f.golden ? (
-                  <span className="relative flex h-1.5 w-1.5">
-                    {golden.live ? <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d9a25f] opacity-70" /> : null}
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#d9a25f]" />
-                  </span>
-                ) : null}
                 {f.eyebrow}
               </span>
               <span className="font-[family-name:var(--font-heading)] text-xl italic leading-snug">{f.title}</span>

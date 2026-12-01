@@ -73,10 +73,6 @@ export function GoldenHour({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`border border-line bg-paper-elevated ${compact ? "p-5" : "p-6 md:p-8"}`}>
       <div className="flex items-center gap-2.5">
-        <span className="relative flex h-2 w-2">
-          {live ? <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d9a25f] opacity-70" /> : null}
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d9a25f]" />
-        </span>
         <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("eyebrow")}</p>
       </div>
 
