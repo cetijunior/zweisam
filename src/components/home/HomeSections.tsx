@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { useBrand } from "@/components/brand/BrandProvider";
 import {
@@ -28,14 +28,19 @@ import {
 } from "@/lib/data/selectors";
 import type { MediaItem, Project, SiteData } from "@/lib/data/types";
 
-export function Hero({ cover }: { cover: MediaItem }) {
+export function Hero({
+  cover,
+  collage = [],
+}: {
+  cover: MediaItem;
+  collage?: MediaItem[];
+}) {
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
   const t = useTranslations("home");
   const reduce = useReducedMotion();
   const mobile = useIsMobile();
   const ref = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -56,13 +61,11 @@ export function Hero({ cover }: { cover: MediaItem }) {
   const primary = (parts[0] ?? tagline).trim();
   const accent = (parts[1] ?? "").trim();
 
-  useEffect(() => {
-    if (reduce) return;
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    void video.play().catch(() => undefined);
-  }, [reduce]);
+  const tiles = collage.length ? collage : [cover];
+  const columns = [0, 1, 2].map((c) => tiles.filter((_, i) => i % 3 === c));
+  // Columns drift in opposite directions on scroll for a layered collage feel.
+  const colUp = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -140]);
+  const colDown = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
 
   return (
     <section
@@ -73,31 +76,39 @@ export function Hero({ cover }: { cover: MediaItem }) {
         style={{ scale, y: imgY }}
         className="absolute inset-0 will-change-transform"
       >
-        {reduce ? (
-          <Image
-            src="/brand/hero-poster.jpg"
-            alt={mediaAlt(cover, locale)}
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/brand/hero-poster.jpg"
-            aria-hidden
-          >
-            <source src="/brand/hero.mp4" type="video/mp4" />
-          </video>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-black/15" />
+        <div className="absolute -inset-y-[12%] inset-x-0 grid grid-cols-2 gap-1.5 px-1.5 md:grid-cols-3 md:gap-2 md:px-2">
+          {columns.map((col, c) => (
+            <motion.div
+              key={c}
+              style={{ y: c === 1 ? colDown : colUp }}
+              className={`flex flex-col gap-1.5 md:gap-2 ${c === 1 ? "-mt-[18%]" : ""} ${c === 2 ? "hidden md:flex" : ""}`}
+            >
+              {col.map((m, i) => (
+                <motion.div
+                  key={m.id}
+                  initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 1.1,
+                    delay: 0.08 * (c + i * 3),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative aspect-[4/5] overflow-hidden rounded-sm bg-white/5"
+                >
+                  <Image
+                    src={m.url}
+                    alt={mediaAlt(m, locale)}
+                    fill
+                    priority={i === 0}
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, 34vw"
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/25" />
       </motion.div>
 
       <div className="relative z-10 flex h-full flex-col justify-end px-5 pt-28 text-white md:px-8">

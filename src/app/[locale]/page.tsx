@@ -69,6 +69,20 @@ export default async function HomePage({
   const loc = locale as "de" | "en";
   const hero = getHeroImage(data);
   const projects = getPublishedProjects(data);
+  // Hero collage: one strong frame per shoot, read column by column (i % 3).
+  const heroCollage = [
+    "/work/museum-island-portraits/01.jpg",
+    "/work/gender-reveal-picnic/17.jpg",
+    "/work/autumn-family/13.jpg",
+    "/work/autumn-family/01.jpg",
+    "/work/festival-of-lights/05.jpg",
+    "/work/museum-island-portraits/08.jpg",
+    "/work/black-white-portraits/01.jpg",
+    "/work/oktoberfest/01.jpg",
+    "/work/gender-reveal-picnic/01.jpg",
+  ]
+    .map((url) => data.media.find((m) => m.url === url && m.published))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
   const aboutImage =
     data.media.find((m) => m.id === "media-10") ?? data.media[0];
   const inquireImage =
@@ -88,7 +102,7 @@ export default async function HomePage({
     <>
       <StudioJsonLd settings={data.settings} locale={loc} image={hero.url} />
       <FaqJsonLd items={faq} />
-      <Hero cover={hero} />
+      <Hero cover={hero} collage={heroCollage} />
       <WorkFragments data={data} />
       <CategoryChapters data={data} categories={data.categories} />
       <Services images={serviceImages} />
