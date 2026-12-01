@@ -145,11 +145,6 @@ export function WorkFragments({ data }: { data: SiteData }) {
                       className="h-auto w-full bg-line object-cover transition duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-active:scale-[1.03]"
                       sizes="(max-width:1024px) 50vw, 33vw"
                     />
-                    <div className="caption-touch pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-1 sm:p-4">
-                      <p className="font-[family-name:var(--font-heading)] text-sm font-medium text-white">
-                        {projectTitle(project, locale)}
-                      </p>
-                    </div>
                   </Link>
                 </ImageReveal>
               </motion.div>

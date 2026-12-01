@@ -126,7 +126,7 @@ export function WorkGallery({
       ) : (
         <div className="mt-5 columns-2 gap-2 sm:mt-10 sm:gap-5 lg:columns-3">
           <AnimatePresence mode="popLayout">
-            {images.map(({ media, project }, i) => (
+            {images.map(({ media }, i) => (
               <motion.div
                 key={media.id}
                 layout
@@ -154,11 +154,6 @@ export function WorkGallery({
                       className="h-auto w-full object-cover transition duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-active:scale-[1.04]"
                       sizes="(max-width:1024px) 50vw, 33vw"
                     />
-                    <div className="caption-touch pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-2 sm:p-4">
-                      <p className="font-[family-name:var(--font-heading)] text-sm font-medium text-white">
-                        {projectTitle(project, locale)}
-                      </p>
-                    </div>
                   </button>
                 </ImageReveal>
               </motion.div>
