@@ -71,9 +71,10 @@ export default async function HomePage({
   const loc = locale as "de" | "en";
   const hero = getHeroImage(data);
   const projects = getPublishedProjects(data);
-  const heroCollage = FOUNDER_PHOTOS.heroCollage
-    .map((url) => mediaByUrl(data, url))
-    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const heroCollage = FOUNDER_PHOTOS.heroCollage.flatMap(({ url, focus }) => {
+    const m = mediaByUrl(data, url);
+    return m ? [{ ...m, focus }] : [];
+  });
   const aboutImage =
     mediaByUrl(data, FOUNDER_PHOTOS.about) ?? data.media[0];
   const inquireImage =

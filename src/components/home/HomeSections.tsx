@@ -33,87 +33,73 @@ export function Hero({
   collage = [],
 }: {
   cover: MediaItem;
-  collage?: MediaItem[];
+  collage?: (MediaItem & { focus?: string })[];
 }) {
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
   const t = useTranslations("home");
   const reduce = useReducedMotion();
-  const mobile = useIsMobile();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, reduce ? 1 : mobile ? 1.18 : 1.14],
-  );
-  const imgY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, reduce ? 0 : mobile ? 100 : 80],
-  );
+  // Collage fades and lifts slightly on scroll; no zoom, so subjects never get cropped.
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.35]);
+  const driftA = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
+  const driftB = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -25]);
 
   const tagline = getTagline(brand, locale);
   const parts = tagline.split(/[.。]/).filter(Boolean);
   const primary = (parts[0] ?? tagline).trim();
   const accent = (parts[1] ?? "").trim();
 
-  const tiles = collage.length ? collage : [cover];
-  const columns = [0, 1, 2].map((c) => tiles.filter((_, i) => i % 3 === c));
-  // Columns drift in opposite directions on scroll for a layered collage feel.
-  const colUp = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -140]);
-  const colDown = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const tiles: (MediaItem & { focus?: string })[] = (collage.length ? collage : [cover]).slice(0, 6);
+  // Desktop: one row of tall portraits with staggered tops (a contact-strip feel).
+  // Mobile: first four as a staggered 2x2, reordered so the founders sit diagonally.
+  const stagger = ["0%", "7%", "2%", "9%", "3%", "6%"];
+  const mobileOrder = ["", "", "order-4 md:order-none", "order-3 md:order-none", "hidden md:block", "hidden md:block"];
 
   return (
     <section
       ref={ref}
-      className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink sm:min-h-[620px]"
+      className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-[#0f0e0d] sm:min-h-[660px]"
     >
       <motion.div
-        style={{ scale, y: imgY }}
-        className="absolute inset-0 will-change-transform"
+        style={{ opacity: fade }}
+        className="relative min-h-0 flex-1 px-3 pt-20 md:px-6 md:pt-24"
       >
-        <div className="absolute -inset-y-[12%] inset-x-0 grid grid-cols-2 gap-1.5 px-1.5 md:grid-cols-3 md:gap-2 md:px-2">
-          {columns.map((col, c) => (
+        <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 md:grid-cols-6 md:grid-rows-1 md:gap-3">
+          {tiles.map((m, i) => (
             <motion.div
-              key={c}
-              style={{ y: c === 1 ? colDown : colUp }}
-              className={`flex flex-col gap-1.5 md:gap-2 ${c === 1 ? "-mt-[18%]" : ""} ${c === 2 ? "hidden md:flex" : ""}`}
+              key={m.id}
+              style={{
+                y: i % 2 ? driftB : driftA,
+                ["--stagger" as string]: stagger[i],
+              }}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className={`relative min-h-0 overflow-hidden rounded-[3px] bg-white/5 ${mobileOrder[i]} ${i % 2 ? "mt-[8%] md:mt-0" : "mb-[8%] md:mb-0"} md:mt-[var(--stagger)] md:h-[88%]`}
             >
-              {col.map((m, i) => (
-                <motion.div
-                  key={m.id}
-                  initial={reduce ? false : { opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{
-                    duration: 1.1,
-                    delay: 0.08 * (c + i * 3),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="relative aspect-[4/5] overflow-hidden rounded-sm bg-white/5"
-                >
-                  <Image
-                    src={m.url}
-                    alt={mediaAlt(m, locale)}
-                    fill
-                    priority={i === 0}
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 34vw"
-                  />
-                </motion.div>
-              ))}
+              <Image
+                src={m.url}
+                alt={mediaAlt(m, locale)}
+                fill
+                priority={i < 4}
+                className="object-cover"
+                style={{ objectPosition: m.focus ?? "50% 35%" }}
+                sizes="(max-width: 768px) 50vw, 17vw"
+              />
             </motion.div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/25" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0f0e0d] to-transparent" />
       </motion.div>
 
-      <div className="relative z-10 flex h-full flex-col justify-end px-5 pt-28 text-white md:px-8">
+      <div className="relative z-10 shrink-0 px-5 text-white md:px-8">
         <div
-          className="mx-auto w-full max-w-7xl pb-10 sm:pb-14 md:pb-20"
+          className="mx-auto w-full max-w-7xl pb-8 pt-2 sm:pb-10 md:pb-12"
           style={{
             paddingBottom: "max(2.75rem, calc(1.75rem + var(--safe-bottom)))",
           }}

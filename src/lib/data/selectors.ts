@@ -135,16 +135,14 @@ export function serviceCovers(data: SiteData): Record<string, MediaItem | undefi
  * Paths point at shoots in public/work; missing ones are skipped.
  */
 export const FOUNDER_PHOTOS = {
+  // Alternates her / him; focus is the CSS object-position that keeps the face in frame.
   heroCollage: [
-    "/work/museum-island-portraits/01.jpg",
-    "/work/festival-of-lights/05.jpg",
-    "/work/black-white-portraits/04.jpg",
-    "/work/black-white-portraits/01.jpg",
-    "/work/museum-island-portraits/04.jpg",
-    "/work/museum-island-portraits/06.jpg",
-    "/work/museum-island-portraits/08.jpg",
-    "/work/black-white-portraits/07.jpg",
-    "/work/festival-of-lights/06.jpg",
+    { url: "/work/museum-island-portraits/03.jpg", focus: "50% 30%" },
+    { url: "/work/black-white-portraits/08.jpg", focus: "45% 30%" },
+    { url: "/work/festival-of-lights/05.jpg", focus: "62% 40%" },
+    { url: "/work/black-white-portraits/01.jpg", focus: "50% 35%" },
+    { url: "/work/museum-island-portraits/08.jpg", focus: "50% 25%" },
+    { url: "/work/black-white-portraits/07.jpg", focus: "12% 30%" },
   ],
   about: "/work/museum-island-portraits/03.jpg",
   aboutSecondary: "/work/black-white-portraits/07.jpg",
