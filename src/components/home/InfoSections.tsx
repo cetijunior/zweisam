@@ -38,10 +38,10 @@ export function Marquee() {
         {row.map((w, i) => (
           <span
             key={i}
-            className="flex items-center gap-10 font-[family-name:var(--font-syne)] text-2xl font-medium tracking-tight md:gap-14 md:text-4xl"
+            className="flex items-center gap-10 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:gap-14 md:text-4xl"
           >
             {i % 2 ? (
-              <span className="font-[family-name:var(--font-instrument)] font-normal italic text-accent">
+              <span className="font-[family-name:var(--font-heading)] font-normal italic text-accent">
                 {w}
               </span>
             ) : (
@@ -63,7 +63,7 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
       </p>
       <ScrollWords
         text={title}
-        className="max-w-3xl font-[family-name:var(--font-syne)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl"
+        className="max-w-3xl font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl"
       />
       <DrawLine className="mt-6 max-w-16" />
     </Reveal>
@@ -96,7 +96,7 @@ export function Services({ images = {} }: { images?: Record<string, { src: strin
                 <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-6 font-[family-name:var(--font-syne)] text-xl font-medium tracking-tight md:text-2xl">
+                <h3 className="mt-6 font-[family-name:var(--font-heading)] text-xl font-medium tracking-tight md:text-2xl">
                   {t(`items.${key}.title`)}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">
@@ -112,7 +112,7 @@ export function Services({ images = {} }: { images?: Record<string, { src: strin
                     </li>
                   ))}
                 </ul>
-                <p className="mt-auto flex items-center justify-between pt-8 font-[family-name:var(--font-instrument)] text-lg italic text-muted">
+                <p className="mt-auto flex items-center justify-between pt-8 font-[family-name:var(--font-heading)] text-lg italic text-muted">
                   {t("onRequest")}
                   <span
                     aria-hidden
@@ -165,7 +165,7 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-${key}`}
                     onClick={() => setOpen(isOpen ? null : key)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-[family-name:var(--font-syne)] text-base font-medium tracking-tight md:py-6 md:text-lg"
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-[family-name:var(--font-heading)] text-base font-medium tracking-tight md:py-6 md:text-lg"
                   >
                     {t(`items.${key}.q`)}
                     <motion.span

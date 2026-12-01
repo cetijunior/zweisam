@@ -33,7 +33,7 @@ export default function DashboardLoginPage() {
         onSubmit={onSubmit}
         className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-8 shadow-sm"
       >
-        <h1 className="font-[family-name:var(--font-syne)] text-2xl font-bold">
+        <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold">
           Studio login
         </h1>
         {process.env.NODE_ENV !== "production" ? (

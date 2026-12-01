@@ -70,7 +70,7 @@ export default function DashboardLibraryPage() {
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold">
+      <h1 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
         Library
       </h1>
       <p className="mt-2 text-ink/55">

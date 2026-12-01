@@ -108,7 +108,7 @@ export function ContactForm({
             <ScrollWords
               as="h1"
               text={t("subtitle")}
-              className="mt-7 font-[family-name:var(--font-syne)] text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em]"
+              className="mt-7 font-[family-name:var(--font-heading)] text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em]"
             />
             <p className="mt-6 max-w-sm text-base leading-relaxed text-ink-soft">
               {t("intro")}
@@ -182,7 +182,7 @@ export function ContactForm({
                 role="status"
                 className="border border-line bg-paper-elevated px-8 py-14"
               >
-                <p className="font-[family-name:var(--font-instrument)] text-3xl italic text-ink">
+                <p className="font-[family-name:var(--font-heading)] text-3xl italic text-ink">
                   {sentVia === "whatsapp" ? t("openedWhatsapp") : t("openedEmail")}
                 </p>
                 <p className="mt-4 text-sm text-ink-soft">{t("notOpened")}</p>
@@ -387,9 +387,9 @@ export function InquireTeaser({
           </p>
           <ScrollWords
             text={t("inquireHeadline")}
-            className="mt-5 max-w-2xl font-[family-name:var(--font-syne)] text-[clamp(2rem,8vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:mt-6"
+            className="mt-5 max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(2rem,8vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:mt-6"
           />
-          <p className="mt-4 max-w-md font-[family-name:var(--font-instrument)] text-lg italic text-white/75 sm:mt-5 sm:text-xl md:text-2xl">
+          <p className="mt-4 max-w-md font-[family-name:var(--font-heading)] text-lg italic text-white/75 sm:mt-5 sm:text-xl md:text-2xl">
             {t("inquireSub")}
           </p>
           <div className="mt-8 flex w-full flex-col gap-4 sm:mt-12 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">

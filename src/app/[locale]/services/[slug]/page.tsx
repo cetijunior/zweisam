@@ -119,10 +119,10 @@ export default async function ServicePage({ params }: { params: Params }) {
             <span className="mx-2">/</span>
             <span className="text-ink">{name}</span>
           </nav>
-          <h1 className="mt-6 max-w-4xl font-[family-name:var(--font-syne)] text-[clamp(2.2rem,5.4vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+          <h1 className="mt-6 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5.4vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl font-[family-name:var(--font-instrument)] text-xl italic leading-snug text-ink-soft md:text-2xl">
+          <p className="mt-6 max-w-2xl font-[family-name:var(--font-heading)] text-xl italic leading-snug text-ink-soft md:text-2xl">
             {de ? svc.shortDe : svc.shortEn}
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: { params: Params }) {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-8 md:grid-cols-12 md:px-8">
         <Reveal className="md:col-span-7">
           <p className="text-base leading-relaxed text-ink-soft md:text-lg">{de ? svc.bodyDe : svc.bodyEn}</p>
-          <h2 className="mt-10 font-[family-name:var(--font-syne)] text-xl font-medium">{t("faq")}</h2>
+          <h2 className="mt-10 font-[family-name:var(--font-heading)] text-xl font-medium">{t("faq")}</h2>
           <div className="mt-4 border-t border-line pt-4">
             <h3 className="font-medium">{faq.q}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{faq.a}</p>
@@ -198,7 +198,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         <section className="mx-auto max-w-7xl px-5 py-10 md:px-8">
           <Reveal className="mb-5 md:mb-8">
             <p className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("expectEyebrow")}</p>
-            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-2xl font-medium tracking-tight md:text-4xl">
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-4xl">
               {t("expectTitle", { service: name })}
             </h2>
           </Reveal>

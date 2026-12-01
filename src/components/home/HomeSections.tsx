@@ -52,7 +52,6 @@ export function Hero({
     offset: mobile ? ["start start", "end start"] : ["start start", "end end"],
   });
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
-  const veil = useTransform(scrollYProgress, [0.85, 1], [0, reduce || mobile ? 0 : 0.4]);
   // Pointer parallax (desktop): smoothed -1..1 offsets from the section centre.
   const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
@@ -100,13 +99,7 @@ export function Hero({
             />
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#0f0e0d] to-transparent" />
       </div>
-      <motion.div
-        aria-hidden
-        style={{ opacity: veil }}
-        className="pointer-events-none absolute inset-0 z-20 bg-[#0f0e0d]"
-      />
 
       <motion.div style={{ y: textY }} className="relative z-10 shrink-0 px-5 text-white md:px-8">
         <div
@@ -128,7 +121,7 @@ export function Hero({
 
           <KineticWords
             text={primary}
-            className="max-w-4xl font-[family-name:var(--font-syne)] text-[clamp(2.15rem,9.5vw,5.5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white"
+            className="max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.15rem,9.5vw,5.5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white"
           />
           {accent ? (
             <motion.p
@@ -139,7 +132,7 @@ export function Hero({
                 delay: 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-4 max-w-xl font-[family-name:var(--font-instrument)] text-[clamp(1.15rem,4.2vw,1.85rem)] italic text-white/75 sm:mt-5"
+              className="mt-4 max-w-xl font-[family-name:var(--font-heading)] text-[clamp(1.15rem,4.2vw,1.85rem)] italic text-white/75 sm:mt-5"
             >
               {accent}.
             </motion.p>
@@ -242,7 +235,7 @@ function HeroTile({
               alt={alt}
               fill
               priority={index < 4}
-              className="object-cover transition-[filter] duration-500 group-hover:brightness-110"
+              className="object-cover"
               style={{ objectPosition: focus }}
               sizes="(max-width: 768px) 50vw, 17vw"
             />
@@ -271,7 +264,7 @@ export function MomentsRail({
         <Reveal>
           <ScrollWords
             text={t("moments")}
-            className="font-[family-name:var(--font-syne)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-5xl"
+            className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-5xl"
           />
         </Reveal>
         <Reveal delay={0.08}>
@@ -307,7 +300,7 @@ export function MomentsRail({
                     </ParallaxFrame>
                   </ImageReveal>
                   <Reveal delay={0.08}>
-                    <p className="mt-4 font-[family-name:var(--font-syne)] text-[0.95rem] font-medium tracking-tight sm:mt-5 sm:text-base">
+                    <p className="mt-4 font-[family-name:var(--font-heading)] text-[0.95rem] font-medium tracking-tight sm:mt-5 sm:text-base">
                       {projectTitle(project, locale)}
                     </p>
                     <p className="mt-1 text-sm text-muted">{project.location}</p>

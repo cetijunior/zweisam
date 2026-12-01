@@ -28,7 +28,7 @@ export default function DashboardInquiriesPage() {
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold">
+      <h1 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
         Inquiries
       </h1>
       <p className="mt-2 text-ink/55">Messages from the contact form.</p>

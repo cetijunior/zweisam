@@ -60,7 +60,7 @@ export default function DashboardBrandPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold">
+      <h1 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
         Brand
       </h1>
       <p className="mt-2 text-ink/55">

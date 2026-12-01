@@ -1,26 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, Syne } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
+// One pairing across the site: Cormorant Garamond for headings and italic
+// accents (editorial, photographic), Inter for body copy and UI labels.
+const heading = Cormorant_Garamond({
+  variable: "--font-heading",
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const body = Inter({
+  variable: "--font-body",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
@@ -51,7 +47,7 @@ export default async function RootLayout({
   return (
     <html lang={await getLocale()} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${syne.variable} ${instrument.variable} antialiased`}
+        className={`${heading.variable} ${body.variable} antialiased`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

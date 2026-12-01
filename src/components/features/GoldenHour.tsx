@@ -82,7 +82,7 @@ export function GoldenHour({ compact = false }: { compact?: boolean }) {
 
       {next ? (
         <>
-          <p className={`mt-4 font-[family-name:var(--font-instrument)] italic leading-tight ${compact ? "text-2xl" : "text-3xl md:text-4xl"}`}>
+          <p className={`mt-4 font-[family-name:var(--font-heading)] italic leading-tight ${compact ? "text-2xl" : "text-3xl md:text-4xl"}`}>
             {live ? t("now", { time: countdown }) : t("next", { time: countdown })}
           </p>
           <p className="mt-2 text-sm text-ink-soft tabular-nums">

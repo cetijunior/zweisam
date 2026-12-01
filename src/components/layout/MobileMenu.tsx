@@ -110,11 +110,11 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
                 <span className="w-6 text-[0.62rem] tabular-nums tracking-[0.2em] text-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className={`font-[family-name:var(--font-syne)] text-[2rem] font-medium leading-none tracking-tight ${active ? "" : "text-ink/80"}`}>
+                <span className={`font-[family-name:var(--font-heading)] text-[2rem] font-medium leading-none tracking-tight ${active ? "" : "text-ink/80"}`}>
                   {link.label}
                 </span>
                 {active ? (
-                  <span className="ml-auto font-[family-name:var(--font-instrument)] text-lg italic text-accent">●</span>
+                  <span className="ml-auto font-[family-name:var(--font-heading)] text-lg italic text-accent">●</span>
                 ) : (
                   <span aria-hidden className="ml-auto text-muted transition-transform group-active:translate-x-1">→</span>
                 )}
@@ -143,7 +143,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
                 ) : null}
                 {f.eyebrow}
               </span>
-              <span className="font-[family-name:var(--font-instrument)] text-xl italic leading-snug">{f.title}</span>
+              <span className="font-[family-name:var(--font-heading)] text-xl italic leading-snug">{f.title}</span>
             </Link>
           ))}
         </div>

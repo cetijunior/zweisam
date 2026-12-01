@@ -92,7 +92,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             <span className="mx-2">/</span>
             <span className="text-ink">{t("guide")}</span>
           </nav>
-          <h1 className="mt-6 font-[family-name:var(--font-syne)] text-[clamp(2rem,4.6vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+          <h1 className="mt-6 font-[family-name:var(--font-heading)] text-[clamp(2rem,4.6vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.03em]">
             {text.title}
           </h1>
           <p className="mt-6 border-l-2 border-accent pl-5 text-base leading-relaxed text-ink md:text-lg">
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
         {text.sections.map((s) => (
           <section key={s.heading} className="mt-10">
-            <h2 className="font-[family-name:var(--font-syne)] text-xl font-medium md:text-2xl">{s.heading}</h2>
+            <h2 className="font-[family-name:var(--font-heading)] text-xl font-medium md:text-2xl">{s.heading}</h2>
             {s.paragraphs.map((p) => (
               <p key={p} className="mt-3 leading-relaxed text-ink-soft">{p}</p>
             ))}
@@ -120,7 +120,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         ))}
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-syne)] text-xl font-medium md:text-2xl">{t("faq")}</h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-xl font-medium md:text-2xl">{t("faq")}</h2>
           {text.faq.map((f) => (
             <div key={f.q} className="mt-4 border-t border-line pt-4">
               <h3 className="font-medium">{f.q}</h3>

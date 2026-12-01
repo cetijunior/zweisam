@@ -13,7 +13,7 @@ export function CraftSection({ imageUrl, imageAlt }: { imageUrl: string; imageAl
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
-          <h2 className="max-w-3xl font-[family-name:var(--font-syne)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
+          <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>
           <DrawLine className="mt-6 max-w-16" />

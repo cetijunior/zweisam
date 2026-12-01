@@ -135,7 +135,7 @@ export function Lightbox({
             onClick={(e) => e.stopPropagation()}
           >
             {item.caption ? (
-              <p className="font-[family-name:var(--font-syne)] text-sm font-medium">
+              <p className="font-[family-name:var(--font-heading)] text-sm font-medium">
                 {item.caption}
               </p>
             ) : null}

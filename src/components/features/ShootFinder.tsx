@@ -88,7 +88,7 @@ export function ShootFinder() {
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">
             {t("eyebrow")}
           </p>
-          <h2 className="font-[family-name:var(--font-syne)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
+          <h2 className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>
           <DrawLine className="mt-6 max-w-16" />
@@ -118,7 +118,7 @@ export function ShootFinder() {
                 <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted tabular-nums">
                   {String(step + 1).padStart(2, "0")} / {String(ORDER.length).padStart(2, "0")}
                 </p>
-                <h3 className="mt-4 font-[family-name:var(--font-instrument)] text-3xl italic leading-tight md:text-4xl">
+                <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl italic leading-tight md:text-4xl">
                   {t(`${ORDER[step]}.q`)}
                 </h3>
                 <div className="mt-5 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 md:mt-8">
@@ -129,7 +129,7 @@ export function ShootFinder() {
                       onClick={() => pick(ORDER[step], opt)}
                       className="group flex min-h-14 items-center justify-between bg-paper px-5 py-4 text-left transition-colors duration-500 hover:bg-paper-elevated"
                     >
-                      <span className="font-[family-name:var(--font-syne)] text-base font-medium tracking-tight">
+                      <span className="font-[family-name:var(--font-heading)] text-base font-medium tracking-tight">
                         {t(`${ORDER[step]}.options.${opt}` as "occasion.options.love")}
                       </span>
                       <span aria-hidden className="text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:text-ink">
@@ -154,10 +154,10 @@ export function ShootFinder() {
                 <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("resultEyebrow")}</p>
                 <p className="mt-2 text-sm text-muted">{summary}</p>
                 <div className="mt-6 border border-line bg-paper-elevated p-6 md:p-8">
-                  <h3 className="font-[family-name:var(--font-syne)] text-2xl font-medium tracking-tight md:text-3xl">
+                  <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-3xl">
                     {topName}
                   </h3>
-                  <p className="mt-3 font-[family-name:var(--font-instrument)] text-lg italic leading-snug text-ink-soft md:text-xl">
+                  <p className="mt-3 font-[family-name:var(--font-heading)] text-lg italic leading-snug text-ink-soft md:text-xl">
                     {de ? top.shortDe : top.shortEn}
                   </p>
                   <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">

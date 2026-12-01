@@ -81,7 +81,7 @@ export function Analytics() {
             className="fixed inset-x-3 z-[90] mx-auto max-w-xl border border-line-strong bg-paper-elevated p-5 text-ink shadow-2xl shadow-black/20 md:inset-x-auto md:left-6 md:p-6"
             style={{ bottom: "calc(0.75rem + var(--safe-bottom))" }}
           >
-            <p className="font-[family-name:var(--font-syne)] text-base font-medium">{t("title")}</p>
+            <p className="font-[family-name:var(--font-heading)] text-base font-medium">{t("title")}</p>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               {t("body")}{" "}
               <Link href="/datenschutz" className="underline underline-offset-2">

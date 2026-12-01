@@ -141,7 +141,7 @@ function GalleryDemo({ images }: { images: string[] }) {
   return (
     <div className="flex h-full flex-col bg-paper">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
-        <p className="font-[family-name:var(--font-syne)] text-sm font-medium">{t("galleryTitle")}</p>
+        <p className="font-[family-name:var(--font-heading)] text-sm font-medium">{t("galleryTitle")}</p>
         <motion.span {...item(2)} className="rounded-full bg-ink px-3 py-1 text-[0.65rem] uppercase tracking-[0.16em] text-paper">
           {t("download")} ↓
         </motion.span>
@@ -192,7 +192,7 @@ export function ProcessShowcase({ images }: { images: string[] }) {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
-          <h2 className="max-w-3xl font-[family-name:var(--font-syne)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
+          <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>
           <DrawLine className="mt-6 max-w-16" />
@@ -209,14 +209,14 @@ export function ProcessShowcase({ images }: { images: string[] }) {
                   className="group relative flex w-full gap-4 py-3.5 text-left md:gap-5 md:py-5"
                 >
                   <span
-                    className={`font-[family-name:var(--font-instrument)] text-3xl italic leading-none md:text-4xl transition-colors duration-500 ${
+                    className={`font-[family-name:var(--font-heading)] text-3xl italic leading-none md:text-4xl transition-colors duration-500 ${
                       active === i ? "text-accent" : "text-muted"
                     }`}
                   >
                     {i + 1}
                   </span>
                   <span className="flex-1">
-                    <span className={`block font-[family-name:var(--font-syne)] text-lg font-medium tracking-tight transition-opacity duration-500 ${active === i ? "" : "opacity-55 group-hover:opacity-100"}`}>
+                    <span className={`block font-[family-name:var(--font-heading)] text-lg font-medium tracking-tight transition-opacity duration-500 ${active === i ? "" : "opacity-55 group-hover:opacity-100"}`}>
                       {t(`steps.${key}.title`)}
                     </span>
                     <motion.span

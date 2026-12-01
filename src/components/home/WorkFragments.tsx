@@ -64,7 +64,7 @@ export function WorkFragments({ data }: { data: SiteData }) {
             </p>
             <ScrollWords
               text={t("workPreview")}
-              className="font-[family-name:var(--font-syne)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-5xl"
+              className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-5xl"
             />
             <DrawLine className="mt-5 max-w-14 sm:mt-6 sm:max-w-16" />
           </Reveal>
@@ -129,7 +129,7 @@ export function WorkFragments({ data }: { data: SiteData }) {
                       sizes="(max-width:1024px) 50vw, 33vw"
                     />
                     <div className="caption-touch pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-1 sm:p-4">
-                      <p className="font-[family-name:var(--font-syne)] text-sm font-medium text-white">
+                      <p className="font-[family-name:var(--font-heading)] text-sm font-medium text-white">
                         {projectTitle(project, locale)}
                       </p>
                     </div>
@@ -170,7 +170,7 @@ export function CategoryChapters({
           <Reveal>
             <ScrollWords
               text={t("categories")}
-              className="font-[family-name:var(--font-syne)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-4xl"
+              className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:text-3xl md:text-4xl"
             />
             <DrawLine className="mt-5 mb-6 max-w-20 md:mt-8 md:mb-12 md:max-w-24" />
           </Reveal>
@@ -205,7 +205,7 @@ export function CategoryChapters({
                   <p className="text-[0.62rem] uppercase tracking-[0.22em] text-white/60">
                     {String(i + 1).padStart(2, "0")}
                   </p>
-                  <p className="mt-1.5 font-[family-name:var(--font-syne)] text-lg font-medium text-white sm:text-xl md:text-2xl">
+                  <p className="mt-1.5 font-[family-name:var(--font-heading)] text-lg font-medium text-white sm:text-xl md:text-2xl">
                     {categoryName(cat, locale)}
                   </p>
                   {project ? (

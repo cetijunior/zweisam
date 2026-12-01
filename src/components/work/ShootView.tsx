@@ -84,9 +84,9 @@ export function ShootView({
           </p>
           <KineticWords
             text={title}
-            className="max-w-4xl font-[family-name:var(--font-syne)] text-[clamp(2.2rem,7vw,5rem)] font-medium leading-[1.04] tracking-[-0.03em]"
+            className="max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,7vw,5rem)] font-medium leading-[1.04] tracking-[-0.03em]"
           />
-          <p className="mt-5 font-[family-name:var(--font-instrument)] text-xl italic text-white/75">
+          <p className="mt-5 font-[family-name:var(--font-heading)] text-xl italic text-white/75">
             {project.location} — {date}
           </p>
         </div>
@@ -102,7 +102,7 @@ export function ShootView({
           </Reveal>
           {story ? (
             <Reveal delay={0.08} className="md:col-span-7 md:col-start-6">
-              <p className="font-[family-name:var(--font-instrument)] text-[clamp(1.4rem,3vw,2rem)] leading-snug text-ink-soft">
+              <p className="font-[family-name:var(--font-heading)] text-[clamp(1.4rem,3vw,2rem)] leading-snug text-ink-soft">
                 {story}
               </p>
             </Reveal>
@@ -136,7 +136,7 @@ export function ShootView({
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
           <Reveal>
-            <p className="font-[family-name:var(--font-syne)] text-[clamp(1.8rem,4vw,3rem)] font-medium leading-tight tracking-tight">
+            <p className="font-[family-name:var(--font-heading)] text-[clamp(1.8rem,4vw,3rem)] font-medium leading-tight tracking-tight">
               {t("cta")}
             </p>
             <Link href="/contact" className="btn-line mt-8">
@@ -161,7 +161,7 @@ export function ShootView({
                   <p className="text-[0.62rem] uppercase tracking-[0.24em] text-white/65">
                     {t("next")} →
                   </p>
-                  <p className="mt-2 font-[family-name:var(--font-syne)] text-xl font-medium md:text-2xl">
+                  <p className="mt-2 font-[family-name:var(--font-heading)] text-xl font-medium md:text-2xl">
                     {projectTitle(next, locale)}
                   </p>
                 </div>
@@ -203,7 +203,7 @@ export function StoryCards({ data, projects }: { data: SiteData; projects: Proje
                 <p className="text-[0.6rem] uppercase tracking-[0.22em] text-white/60">
                   {p.location} · {count}
                 </p>
-                <p className="mt-1.5 font-[family-name:var(--font-syne)] text-lg font-medium leading-tight">
+                <p className="mt-1.5 font-[family-name:var(--font-heading)] text-lg font-medium leading-tight">
                   {projectTitle(p, locale)}
                 </p>
               </div>

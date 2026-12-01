@@ -62,7 +62,7 @@ export default async function ServicesPage({ params }: { params: Params }) {
       <section className="mx-auto max-w-7xl px-5 pb-6 pt-24 md:px-8 md:pt-36">
         <Reveal>
           <p className="text-[0.68rem] uppercase tracking-[0.28em] text-muted">{t("eyebrow")}</p>
-          <h1 className="mt-5 max-w-4xl font-[family-name:var(--font-syne)] text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+          <h1 className="mt-5 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             {t("indexTitle")}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">

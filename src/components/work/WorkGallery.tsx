@@ -62,7 +62,7 @@ export function WorkGallery({
         <ScrollWords
           as="h1"
           text={t("title")}
-          className="font-[family-name:var(--font-syne)] text-4xl font-medium tracking-tight sm:text-5xl md:text-7xl"
+          className="font-[family-name:var(--font-heading)] text-4xl font-medium tracking-tight sm:text-5xl md:text-7xl"
         />
         <DrawLine className="mt-6 max-w-14 sm:mt-8 sm:max-w-16" />
       </Reveal>
@@ -134,7 +134,7 @@ export function WorkGallery({
                       sizes="(max-width:1024px) 50vw, 33vw"
                     />
                     <div className="caption-touch pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-2 sm:p-4">
-                      <p className="font-[family-name:var(--font-syne)] text-sm font-medium text-white">
+                      <p className="font-[family-name:var(--font-heading)] text-sm font-medium text-white">
                         {projectTitle(project, locale)}
                       </p>
                     </div>

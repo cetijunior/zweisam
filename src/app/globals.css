@@ -40,9 +40,9 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --font-display: var(--font-syne);
-  --font-serif: var(--font-instrument);
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-heading);
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
 * {
@@ -228,7 +228,7 @@ body {
   margin-top: 2.75rem;
   margin-bottom: 0.75rem;
   color: var(--ink);
-  font-family: var(--font-syne);
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: -0.01em;

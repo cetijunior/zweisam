@@ -155,7 +155,7 @@ export function SiteHeader() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="relative z-[70] font-[family-name:var(--font-syne)] text-[0.95rem] font-medium tracking-[0.04em] transition-[color,text-shadow] duration-300 md:text-base"
+            className="relative z-[70] font-[family-name:var(--font-heading)] text-[0.95rem] font-medium tracking-[0.04em] transition-[color,text-shadow] duration-300 md:text-base"
           >
             <BrandMark
               size={34}
@@ -277,9 +277,9 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <BrandMark
               size={56}
-              nameClassName="font-[family-name:var(--font-syne)] text-3xl font-medium tracking-tight md:text-4xl"
+              nameClassName="font-[family-name:var(--font-heading)] text-3xl font-medium tracking-tight md:text-4xl"
             />
-            <p className="mt-4 max-w-sm font-[family-name:var(--font-instrument)] text-lg italic leading-snug text-muted md:text-xl">
+            <p className="mt-4 max-w-sm font-[family-name:var(--font-heading)] text-lg italic leading-snug text-muted md:text-xl">
               {tagline}
             </p>
             <p className="mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-muted">

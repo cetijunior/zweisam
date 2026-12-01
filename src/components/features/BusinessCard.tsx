@@ -74,7 +74,7 @@ export function BusinessCard() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
         <Reveal className="order-2 md:order-none md:col-span-4">
           <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
-          <h2 className="font-[family-name:var(--font-syne)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
+          <h2 className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>
           <DrawLine className="mt-6 hidden max-w-16 md:block" />

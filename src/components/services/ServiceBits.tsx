@@ -26,7 +26,7 @@ export function ServiceCta({
     <section className="border-t border-line bg-paper-elevated">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
         <Reveal>
-          <h2 className="max-w-2xl font-[family-name:var(--font-syne)] text-[clamp(1.8rem,4vw,3rem)] font-medium leading-tight tracking-tight">
+          <h2 className="max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(1.8rem,4vw,3rem)] font-medium leading-tight tracking-tight">
             {title}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">{body}</p>
@@ -57,7 +57,7 @@ export function AreasBlock({ title, body, prefix }: { title: string; body: strin
     <section className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-12 md:px-8 md:py-16">
         <div className="md:col-span-4">
-          <h2 className="font-[family-name:var(--font-syne)] text-2xl font-medium tracking-tight">{title}</h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight">{title}</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">{body}</p>
         </div>
         <ul className="flex flex-wrap gap-2 md:col-span-8">
@@ -105,7 +105,7 @@ export function ServiceCard({
       ) : null}
       <span className="flex flex-1 items-center justify-between gap-4 sm:flex-col sm:items-start sm:justify-start sm:p-6">
         <span className="min-w-0">
-          <h3 className="font-[family-name:var(--font-syne)] text-base font-medium tracking-tight sm:text-lg">{name}</h3>
+          <h3 className="font-[family-name:var(--font-heading)] text-base font-medium tracking-tight sm:text-lg">{name}</h3>
           <p className="mt-1 line-clamp-1 text-[0.8rem] text-ink-soft sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">{short}</p>
         </span>
         <span aria-hidden className="text-ink transition-transform duration-500 group-hover:translate-x-1 sm:mt-auto sm:pt-6">

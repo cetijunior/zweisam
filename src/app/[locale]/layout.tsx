@@ -8,7 +8,6 @@ import {
   SiteFooter,
   SiteHeader,
 } from "@/components/layout/SiteChrome";
-import { ScrollProgress } from "@/components/motion/primitives";
 import { routing } from "@/i18n/routing";
 import { readSiteData } from "@/lib/data/store";
 
@@ -34,7 +33,6 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <BrandProvider settings={data.settings}>
-        <ScrollProgress />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="min-h-screen outline-none">
           {children}

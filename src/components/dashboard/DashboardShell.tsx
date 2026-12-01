@@ -55,7 +55,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 height={32}
                 className="rounded-full bg-[#f3efe6]"
               />
-              <p className="font-[family-name:var(--font-syne)] text-xl font-bold">
+              <p className="font-[family-name:var(--font-heading)] text-xl font-bold">
                 {studioName}
               </p>
             </div>
