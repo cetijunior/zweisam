@@ -91,12 +91,28 @@ writeFileSync(`${BUILD}/${STATIC}/release/${buildId}.txt`, buildId);
 
 // Prebuilt pages, which worker.ts sends without starting Next.js.
 let pages = 0;
+// With each page goes its data for in-site navigation: <page>/_rsc.txt, plus one
+// <page>/_rsc<segment>.txt per prefetch segment, named the way worker.ts asks for them.
+const PAGES = `${BUILD}/assets/cdn-cgi/_pages`;
 for (const file of readdirSync(".next/server/app", { recursive: true })) {
-  if (!/^(de|en)(\/.*)?\.html$/.test(file)) continue;
-  cpSync(`.next/server/app/${file}`, `${BUILD}/assets/cdn-cgi/_pages/${file.replace(/html$/, "txt")}`);
-  pages++;
+  const from = `.next/server/app/${file}`;
+  const html = file.match(/^((?:de|en)(?:\/.*)?)\.html$/);
+  const data = file.match(/^((?:de|en)(?:\/.*)?)\.rsc$/);
+  const segment = file.match(/^((?:de|en)(?:\/.*?)?)\.segments(\/.*)\.segment\.rsc$/);
+  if (html) {
+    cpSync(from, `${PAGES}/${html[1]}.txt`);
+    pages++;
+  } else if (segment) {
+    cpSync(from, `${PAGES}/${segment[1]}/_rsc${segment[2].replace(/[^\w-]/g, "~")}.txt`);
+  } else if (data && !file.includes(".segments/")) {
+    cpSync(from, `${PAGES}/${data[1]}/_rsc.txt`);
+  }
 }
 console.log(`[deploy] ${pages} prebuilt pages`);
+
+// To try the Worker locally: node scripts/deploy.mjs --build-only, then
+// npx wrangler dev --host www.klickberlin.com
+if (process.argv.includes("--build-only")) process.exit(0);
 
 copy(BUILD, NEXT); // pristine copy of the new build
 
