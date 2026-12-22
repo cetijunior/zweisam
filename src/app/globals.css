@@ -130,6 +130,28 @@ body {
   }
 }
 
+/* Hero load animation. CSS only: it starts with the first paint. */
+@keyframes lens-open {
+  from { clip-path: circle(16% at 50% 50%); }
+  to { clip-path: circle(71% at 50% 50%); }
+}
+@keyframes line-rise {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+.lens-open {
+  animation: lens-open 1.4s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+}
+.line-rise {
+  animation: line-rise 1s 0.15s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens-open,
+  .line-rise {
+    animation: none;
+  }
+}
+
 /* Entrance animations carry .enter. The server renders their hidden start, so
    reduced motion is resolved here rather than in JavaScript. */
 @media (prefers-reduced-motion: reduce) {

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { getLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteUrl } from "@/lib/site";
-import "./globals.css";
+import "@/app/globals.css";
 
 // One pairing across the site: Cormorant Garamond for headings and
 // accents (editorial, photographic), Inter for body copy and UI labels.
@@ -18,7 +17,7 @@ const body = Inter({
   subsets: ["latin", "latin-ext"],
 });
 
-export const metadata: Metadata = {
+export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Klick Berlin — Celebration Photography",
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = {
+export const baseViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#efeae4" },
     { media: "(prefers-color-scheme: dark)", color: "#161613" },
@@ -38,16 +37,15 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/**
+ * <html> and <body> for both root layouts (public site and dashboard). There is
+ * no shared app/layout.tsx: it could only learn the language from the request,
+ * which would stop every page from being prebuilt.
+ */
+export function Document({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
-    <html lang={await getLocale()} suppressHydrationWarning>
-      <body
-        className={`${heading.variable} ${body.variable} antialiased`}
-      >
+    <html lang={lang} suppressHydrationWarning>
+      <body className={`${heading.variable} ${body.variable} antialiased`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

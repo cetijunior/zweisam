@@ -209,14 +209,9 @@ export function ProcessShowcase({ images }: { images: string[] }) {
                     <span className={`block font-[family-name:var(--font-heading)] text-lg font-medium tracking-tight transition-opacity duration-500 ${active === i ? "" : "opacity-55 group-hover:opacity-100"}`}>
                       {t(`steps.${key}.title`)}
                     </span>
-                    <motion.span
-                      initial={false}
-                      animate={{ height: active === i ? "auto" : 0, opacity: active === i ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease }}
-                      className="block overflow-hidden text-sm leading-relaxed text-ink-soft"
-                    >
+                    <span className={`block text-sm leading-relaxed text-ink-soft transition-opacity duration-500 ${active === i ? "" : "opacity-65"}`}>
                       <span className="block pt-2">{t(`steps.${key}.text`)}</span>
-                    </motion.span>
+                    </span>
                   </span>
                   {active === i && !reduce && !paused ? (
                     <motion.span
@@ -233,7 +228,7 @@ export function ProcessShowcase({ images }: { images: string[] }) {
           </ol>
 
           <div className="md:col-span-7">
-            <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[18px] border border-line-strong shadow-[0_30px_60px_-25px_rgba(28,27,26,0.4)] sm:aspect-[16/11]">
+            <div className="relative isolate aspect-[4/3.6] w-full overflow-hidden rounded-[18px] border border-line-strong sm:aspect-[16/11]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}

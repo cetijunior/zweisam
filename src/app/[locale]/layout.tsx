@@ -8,10 +8,12 @@ import {
   SiteFooter,
   SiteHeader,
 } from "@/components/layout/SiteChrome";
+import { baseMetadata, baseViewport, Document } from "@/components/layout/Document";
 import { routing } from "@/i18n/routing";
 import { readSiteData } from "@/lib/data/store";
 
-export const dynamic = "force-dynamic";
+export const metadata = baseMetadata;
+export const viewport = baseViewport;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,6 +33,7 @@ export default async function LocaleLayout({
   const [messages, data] = await Promise.all([getMessages(), readSiteData()]);
 
   return (
+    <Document lang={locale}>
     <NextIntlClientProvider messages={messages}>
       <BrandProvider settings={data.settings}>
         <SiteHeader />
@@ -42,5 +45,6 @@ export default async function LocaleLayout({
         <Analytics />
       </BrandProvider>
     </NextIntlClientProvider>
+    </Document>
   );
 }

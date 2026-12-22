@@ -25,15 +25,12 @@ export async function generateMetadata({
 
 export default async function WorkPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ c?: string }>;
 }) {
   const { locale } = await params;
-  const { c } = await searchParams;
   setRequestLocale(locale);
   const data = await readSiteData();
 
-  return <WorkGallery data={data} initialCategory={c} />;
+  return <WorkGallery data={data} />;
 }

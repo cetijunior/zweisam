@@ -50,5 +50,7 @@ next-env.d.ts
 
 # cloudflare
 .open-next/
+.open-next-live/
+.open-next-next/
 .wrangler/
 .dev.vars*

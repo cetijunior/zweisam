@@ -6,7 +6,7 @@ import { GUIDES } from "@/lib/guides";
 import { SERVICES } from "@/lib/services";
 import { PUBLIC_PATHS, siteUrl } from "@/lib/site";
 
-export const revalidate = 3600;
+
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await readSiteData();

@@ -17,6 +17,11 @@ import {
 import { readSiteData } from "@/lib/data/store";
 import { pageMetadata } from "@/lib/site";
 
+export async function generateStaticParams() {
+  const data = await readSiteData();
+  return [...getClientProjects(data), ...getFounderProjects(data)].map((p) => ({ slug: projectSlug(p) }));
+}
+
 type Params = Promise<{ locale: string; slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

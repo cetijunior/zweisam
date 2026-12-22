@@ -91,6 +91,8 @@ function normalize(data: SiteData): SiteData {
 
 export async function readSiteData(): Promise<SiteData> {
   if (usingSupabase) return normalize(await readFromSupabase());
+  // Prebuilt pages show what is in git, not this machine's local dashboard edits.
+  if (process.env.NEXT_PHASE === "phase-production-build") return createDefaultData();
   try {
     const raw = await fs.readFile(DATA_PATH, "utf8");
     memoryCache = normalize(JSON.parse(raw) as SiteData);

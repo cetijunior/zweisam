@@ -189,6 +189,8 @@ export const FOUNDER_PHOTOS = {
   ],
   about: "/work/museum-island-portraits/04.jpg",
   aboutSecondary: "/work/black-white-portraits/08.jpg",
+  // The Brandenburg Gate with "Love" on it: what both lenses open into.
+  finale: { url: "/work/festival-of-lights/01.jpg", focus: "50% 42%" },
   // Tighter portraits for the round crops.
   lenses: [
     { url: "/work/museum-island-portraits/08.jpg", focus: "50% 24%" },

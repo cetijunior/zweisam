@@ -6,9 +6,7 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
 } from "motion/react";
-import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -17,7 +15,6 @@ import { useBrand } from "@/components/brand/BrandProvider";
 import { ConsentLink } from "@/components/consent/Analytics";
 import { Skyline } from "@/components/motion/lens";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { useMounted } from "@/lib/useMounted";
 import { getTagline } from "@/lib/data/selectors";
 import { SERVICES, serviceName } from "@/lib/services";
 import { formatPhone } from "@/lib/contact";
@@ -32,43 +29,12 @@ const FOOTER_SERVICES = [
   "heiratsantrag-fotograf-berlin",
 ].map((slug) => SERVICES.find((s) => s.slug === slug)!);
 
-const PAPER_RGB = {
-  light: "239,234,228",
-  dark: "22,22,19",
-} as const;
-
-const INK_RGB = {
-  light: "22,22,19",
-  dark: "239,234,228",
-} as const;
-
 export function SiteHeader() {
   const t = useTranslations("nav");
   const brand = useBrand();
   const pathname = usePathname();
   const locale = useLocale();
-  const { resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const mounted = useMounted();
-  const { scrollY } = useScroll();
-
-  // Prefer live CSS vars so toggle + hydration never desync nav contrast from the theme.
-  const paperRgb =
-    mounted && resolvedTheme === "dark" ? PAPER_RGB.dark : PAPER_RGB.light;
-  const inkRgb =
-    mounted && resolvedTheme === "dark" ? INK_RGB.dark : INK_RGB.light;
-  const themeKey = mounted && resolvedTheme === "dark" ? "dark" : "light";
-
-  const bg = useTransform(
-    scrollY,
-    [0, 60],
-    [`rgba(${paperRgb},0)`, `rgba(${paperRgb},0.94)`],
-  );
-  const border = useTransform(
-    scrollY,
-    [0, 60],
-    [`rgba(${inkRgb},0)`, `rgba(${inkRgb},0.12)`],
-  );
 
   const links = useMemo(
     () => [
@@ -108,17 +74,8 @@ export function SiteHeader() {
       >
         {t("skip")}
       </a>
-      <motion.header
-        key={themeKey}
-        style={
-          open
-            ? {
-                backgroundColor: `rgba(${paperRgb},0.98)`,
-                borderBottomColor: `rgba(${inkRgb},0.1)`,
-              }
-            : { backgroundColor: bg, borderBottomColor: border }
-        }
-        className={`fixed inset-x-0 top-0 border-b backdrop-blur-md ${
+      <header
+        className={`fixed inset-x-0 top-0 border-b border-line bg-paper transition-colors duration-[450ms] ${
           open ? "z-[60]" : "z-50"
         }`}
       >
@@ -230,7 +187,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open ? (
@@ -433,7 +390,7 @@ export function FloatingActions() {
             type="button"
             aria-label={t("backToTop")}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-paper/90 text-ink backdrop-blur-md transition hover:border-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-paper text-ink transition hover:border-ink"
           >
             <span aria-hidden>↑</span>
           </button>

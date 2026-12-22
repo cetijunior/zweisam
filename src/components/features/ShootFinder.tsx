@@ -110,9 +110,9 @@ export function ShootFinder() {
             {!done ? (
               <motion.div
                 key={ORDER[step]}
-                initial={reduce ? false : { opacity: 0, x: 24, filter: "blur(6px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                exit={reduce ? undefined : { opacity: 0, x: -24, filter: "blur(6px)" }}
+                initial={reduce ? false : { opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? undefined : { opacity: 0, x: -24 }}
                 transition={{ duration: 0.5, ease }}
               >
                 <p className="text-sm text-muted tabular-nums">
@@ -147,8 +147,8 @@ export function ShootFinder() {
             ) : top ? (
               <motion.div
                 key="result"
-                initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease }}
               >
                 <p className="text-sm text-muted">{t("resultEyebrow")}</p>

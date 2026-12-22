@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useState } from "react";
+import { useQueryParam } from "@/lib/useQueryParam";
 import {
   motion,
   useMotionTemplate,
@@ -34,15 +35,14 @@ const EVENT_KEYS = [
 export function ContactForm({
   sideImageUrl,
   sideImageAlt,
-  initialType,
 }: {
   sideImageUrl?: string;
   sideImageAlt?: string;
-  initialType?: string;
 }) {
   const t = useTranslations("contact");
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
+  const initialType = useQueryParam("type");
   const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
   const hasWhatsapp = Boolean(brand.whatsapp);
 
@@ -235,9 +235,10 @@ export function ContactForm({
                       id="field-eventType"
                       name="eventType"
                       required
+                      key={initialType ?? ""}
                       defaultValue={
                         EVENT_KEYS.includes(initialType as (typeof EVENT_KEYS)[number])
-                          ? initialType
+                          ? initialType!
                           : undefined
                       }
                       className="w-full border-b border-line bg-transparent py-3 text-ink outline-none transition-colors focus:border-ink"

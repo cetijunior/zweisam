@@ -60,14 +60,16 @@ export function LitText({ text, className }: { text: string; className?: string 
     target: ref,
     offset: ["start 0.9", "end 0.6"],
   });
-  const words = text.split(" ");
+  // Three words at a time: a third of the scroll-linked updates, same reading rhythm.
+  const all = text.split(" ");
+  const words = Array.from({ length: Math.ceil(all.length / 3) }, (_, i) => all.slice(i * 3, i * 3 + 3).join(" "));
   return (
     <p ref={ref} className={className}>
       {words.map((w, i) => (
             <LitWord
               key={i}
               progress={scrollYProgress}
-              range={[i / words.length, Math.min(1, (i + 2) / words.length)]}
+              range={[i / words.length, Math.min(1, (i + 1.5) / words.length)]}
             >
               {w}
             </LitWord>
@@ -92,7 +94,7 @@ export function Drift({
   const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [by, -by]);
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y }}>{children}</motion.div>
+      <motion.div style={{ y }} className="will-change-transform">{children}</motion.div>
     </div>
   );
 }

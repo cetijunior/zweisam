@@ -22,14 +22,14 @@ export function EditCompare({ src, alt }: { src: string; alt: string }) {
           className="object-cover [filter:saturate(0.55)_contrast(0.78)_brightness(1.08)_sepia(0.08)]"
         />
       </div>
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/45 px-3 py-1 text-sm text-white backdrop-blur">
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 text-sm text-white">
         {t("raw")}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/45 px-3 py-1 text-sm text-white backdrop-blur">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/65 px-3 py-1 text-sm text-white">
         {t("edit")}
       </span>
       <div className="pointer-events-none absolute inset-y-0 w-px bg-white/90" style={{ left: `${pos}%` }}>
-        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/35 text-sm text-white backdrop-blur">
+        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/60 text-sm text-white">
           ↔
         </span>
       </div>

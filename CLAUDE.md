@@ -67,5 +67,7 @@ npm run build && npm run lint
 
 ## 7. Hosting
 
-- Cloudflare Worker via OpenNext (`wrangler.jsonc`, `worker.ts`). Old Vercel hosts redirect to the domain.
+- Cloudflare Worker via OpenNext (`wrangler.jsonc`, `worker.ts`). Always deploy with `npm run deploy` (`scripts/deploy.mjs`): two phases, so pages never miss their CSS/JS during the rollout. It takes a few minutes and needs `.open-next-live/`, the local copy of the live build. Old Vercel hosts redirect to the domain.
+- Free-plan CPU limit (error 1102): public pages must stay prebuilt. `worker.ts` sends them as files; never add `force-dynamic`, `searchParams`, `cookies()` or `headers()` to a public page (use `useQueryParam` in the browser). `npm run build` must list them as `●`, not `ƒ`. Content changes in `defaults.ts` need a deploy. With Supabase keys set at build time the pages render on request again, which needs a paid Workers plan or revalidation.
+- No `app/layout.tsx`: the site and the dashboard are separate root layouts sharing `components/layout/Document.tsx`.
 - GitHub repo is still `cetijunior/zweisam`.

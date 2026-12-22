@@ -21,6 +21,7 @@ import {
   projectSlug,
   projectTitle,
 } from "@/lib/data/selectors";
+import { useQueryParam } from "@/lib/useQueryParam";
 import { storyTone } from "@/lib/storyTones";
 import type { MediaItem, SiteData } from "@/lib/data/types";
 
@@ -30,7 +31,7 @@ function interleave(lists: MediaItem[][]) {
   return Array.from({ length: longest }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat();
 }
 
-export function WorkGallery({ data, initialCategory }: { data: SiteData; initialCategory?: string }) {
+export function WorkGallery({ data }: { data: SiteData }) {
   const t = useTranslations("work");
   const locale = useLocale() as "de" | "en";
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -53,14 +54,14 @@ export function WorkGallery({ data, initialCategory }: { data: SiteData; initial
         .filter((f) => f.media.length > 0),
     [data, locale, photos],
   );
-  const [active, setActive] = useState(
-    filters.some((f) => f.slug === initialCategory) ? initialCategory! : "all",
-  );
+  const linked = useQueryParam("c");
+  const [picked, setPicked] = useState<string | null>(null);
+  const active = picked ?? (filters.some((f) => f.slug === linked) ? linked! : "all");
   const shown = filters.find((f) => f.slug === active)?.media ?? photos;
   const options = [{ slug: "all", label: t("all"), media: photos }, ...filters];
 
   const pick = (slug: string) => {
-    setActive(slug);
+    setPicked(slug);
     setLightbox(null);
   };
 

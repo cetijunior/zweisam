@@ -91,7 +91,7 @@ export default async function HomePage({
     <>
       <StudioJsonLd settings={data.settings} locale={loc} image={hero.url} />
       <FaqJsonLd items={faq} />
-      <LensHero left={lens(FOUNDER_PHOTOS.left)} right={lens(FOUNDER_PHOTOS.right)} />
+      <LensHero left={lens(FOUNDER_PHOTOS.left)} right={lens(FOUNDER_PHOTOS.right)} finale={lens([FOUNDER_PHOTOS.finale])[0]} />
       <Founders
         headline={getAboutHeadline(data.settings, loc)}
         body={getAboutBody(data.settings, loc)}
