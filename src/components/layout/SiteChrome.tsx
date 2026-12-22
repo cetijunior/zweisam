@@ -15,6 +15,7 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useBrand } from "@/components/brand/BrandProvider";
 import { ConsentLink } from "@/components/consent/Analytics";
+import { Skyline } from "@/components/motion/lens";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useMounted } from "@/lib/useMounted";
 import { getTagline } from "@/lib/data/selectors";
@@ -32,13 +33,13 @@ const FOOTER_SERVICES = [
 ].map((slug) => SERVICES.find((s) => s.slug === slug)!);
 
 const PAPER_RGB = {
-  light: "246,245,243",
-  dark: "17,16,15",
+  light: "239,234,228",
+  dark: "22,22,19",
 } as const;
 
 const INK_RGB = {
-  light: "28,27,26",
-  dark: "240,235,228",
+  light: "22,22,19",
+  dark: "239,234,228",
 } as const;
 
 export function SiteHeader() {
@@ -48,7 +49,6 @@ export function SiteHeader() {
   const locale = useLocale();
   const { resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const mounted = useMounted();
   const { scrollY } = useScroll();
 
@@ -70,16 +70,6 @@ export function SiteHeader() {
     [`rgba(${inkRgb},0)`, `rgba(${inkRgb},0.12)`],
   );
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 36);
-  });
-
-  useEffect(() => {
-    // Sync once for restored scroll positions (e.g. reload mid-page).
-    const frame = requestAnimationFrame(() => setScrolled(scrollY.get() > 36));
-    return () => cancelAnimationFrame(frame);
-  }, [scrollY]);
-
   const links = useMemo(
     () => [
       { href: "/" as const, label: brand.studioName, home: true },
@@ -92,7 +82,6 @@ export function SiteHeader() {
   );
 
   const otherLocale = locale === "de" ? "en" : "de";
-  const overHero = pathname === "/" && !scrolled && !open;
 
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
@@ -107,14 +96,9 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  // Explicit colors so light + dark both stay readable (Tailwind theme classes alone can fail on the transparent hero).
-  const chromeStyle = overHero
-    ? ({ color: "#ffffff", textShadow: "0 1px 18px rgba(0,0,0,0.45)" } as const)
-    : ({ color: "var(--ink)", textShadow: "none" } as const);
-  const mutedStyle = overHero
-    ? ({ color: "rgba(255,255,255,0.78)", textShadow: "0 1px 14px rgba(0,0,0,0.4)" } as const)
-    : ({ color: "color-mix(in srgb, var(--ink) 62%, transparent)", textShadow: "none" } as const);
-  const burgerColor = overHero ? "#ffffff" : "var(--ink)";
+  const chromeStyle = { color: "var(--ink)" } as const;
+  const mutedStyle = { color: "color-mix(in srgb, var(--ink) 68%, transparent)" } as const;
+  const burgerColor = "var(--ink)";
 
   return (
     <>
@@ -139,7 +123,7 @@ export function SiteHeader() {
         }`}
       >
         <div
-          className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8"
+          className="mx-auto flex max-w-[1600px] items-center justify-between px-5 md:px-8"
           style={{
             height: "calc(3.5rem + var(--safe-top))",
             paddingTop: "var(--safe-top)",
@@ -155,7 +139,7 @@ export function SiteHeader() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="relative z-[70] font-[family-name:var(--font-heading)] text-[0.95rem] font-medium tracking-[0.04em] transition-[color,text-shadow] duration-300 md:text-base"
+            className="relative z-[70] flex items-center font-[family-name:var(--font-heading)] text-[0.95rem] font-medium tracking-[0.04em] transition-[color,text-shadow] duration-300 md:text-base"
           >
             <BrandMark
               size={34}
@@ -175,7 +159,7 @@ export function SiteHeader() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     style={active ? chromeStyle : mutedStyle}
-                    className="text-[0.7rem] uppercase tracking-[0.18em] transition-[color,text-shadow] duration-300 hover:opacity-100"
+                    className="text-[0.95rem] transition-[color,text-shadow] duration-300 hover:opacity-100"
                   >
                     {link.label}
                   </Link>
@@ -194,14 +178,13 @@ export function SiteHeader() {
                   href={pathname}
                   locale={otherLocale}
                   style={mutedStyle}
-                  className="relative z-[70] px-1 text-[0.65rem] uppercase tracking-[0.2em] transition-[color,text-shadow] duration-300"
+                  className="relative z-[70] px-1 text-sm transition-[color,text-shadow] duration-300"
                 >
                   {otherLocale}
                 </Link>
                 <Link
                   href="/contact"
-                  style={chromeStyle}
-                  className="btn-ghost relative z-[70] hidden transition-[color,text-shadow] duration-300 sm:inline-flex"
+                  className="btn-signal relative z-[70] !hidden !min-h-9 !px-4 !py-1.5 !text-sm sm:!inline-flex"
                 >
                   {t("inquire")}
                 </Link>
@@ -271,8 +254,9 @@ export function SiteFooter() {
   const tagline = getTagline(brand, locale);
 
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-24">
+    <footer className="overflow-hidden pt-10 md:pt-16">
+      <Skyline />
+      <div className="mx-auto max-w-[1600px] px-5 py-10 md:px-8 md:py-14">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <BrandMark
@@ -282,7 +266,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm font-[family-name:var(--font-heading)] text-lg  leading-snug text-muted md:text-xl">
               {tagline}
             </p>
-            <p className="mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+            <p className="mt-5 text-sm text-muted">
               {brand.location}
             </p>
             <Link href="/contact" className="btn-line mt-8 w-full sm:w-auto">
@@ -292,7 +276,7 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7 md:grid-cols-3 md:gap-8">
             <div>
-              <p className="mb-4 text-[0.65rem] uppercase tracking-[0.22em] text-muted">
+              <p className="mb-4 text-sm text-muted">
                 {t("explore")}
               </p>
               <ul className="space-y-3.5 text-sm">
@@ -315,7 +299,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <p className="mb-4 text-[0.65rem] uppercase tracking-[0.22em] text-muted">
+              <p className="mb-4 text-sm text-muted">
                 {t("services")}
               </p>
               <ul className="space-y-3.5 text-sm">
@@ -338,7 +322,7 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <p className="mb-4 text-[0.65rem] uppercase tracking-[0.22em] text-muted">
+              <p className="mb-4 text-sm text-muted">
                 {t("connect")}
               </p>
               <ul className="space-y-3.5 text-sm">

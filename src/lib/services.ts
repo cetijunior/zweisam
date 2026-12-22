@@ -421,7 +421,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "outdoor-fotoshooting-berlin",
-    category: "outdoor",
+    category: "portraits",
     group: "milestones",
     nameDe: "Outdoor-Shooting & Porträts",
     nameEn: "Outdoor portraits",

@@ -17,35 +17,28 @@
   "home": {
     "cta": "Arbeit ansehen",
     "ctaSecondary": "Anfragen",
-    "moments": "Momente",
-    "categories": "Was wir fotografieren",
-    "workPreview": "Einblicke in die Arbeit",
     "viewAllWork": "Alle Arbeiten",
     "aboutCta": "Mehr über uns",
     "inquireHeadline": "Bereit für eure nächste Feier?",
     "inquireSub": "Kleine Feste. Echte Momente. Wir sind da.",
-    "marquee": [
-      "Paare",
-      "Gender Reveals",
-      "Geburtstage",
-      "Kinderfeste",
-      "Zusammenkünfte",
-      "Drinnen",
-      "Draußen",
-      "Berlin"
-    ],
-    "kicker": "Fotograf in Berlin"
+    "kicker": "Fotograf in Berlin",
+    "nextPhoto": "Nächstes Foto",
+    "pause": "Bilder anhalten",
+    "play": "Bilder abspielen",
+    "storyCta": "Geschichte ansehen",
+    "storiesTitle": "Tage, die geblieben sind"
   },
   "work": {
     "title": "Arbeit",
     "all": "Alle",
     "empty": "Noch keine Bilder in dieser Kategorie.",
-    "stories": "Geschichten",
-    "allPhotos": "Alle Fotos"
+    "us": "Und wer steht hinter der Kamera?",
+    "usCta": "Uns kennenlernen",
+    "filter": "Fotos filtern",
+    "intro": "Echte Aufträge, echte Menschen. Wählt eine Geschichte oder stöbert durch alle Fotos."
   },
   "about": {
     "title": "Über uns",
-    "based": "Zuhause in",
     "cta": "Anfrage senden",
     "values": {
       "v1": {
@@ -60,7 +53,8 @@
         "label": "Feier",
         "text": "Von Gender Reveals bis Kinderfesten — die Feiern dazwischen."
       }
-    }
+    },
+    "strip": "Diesmal vor der Kamera"
   },
   "contact": {
     "title": "Anfragen",
@@ -265,7 +259,8 @@
     "next": "Nächste Geschichte",
     "cta": "Wollt ihr so eine Geschichte?",
     "ctaButton": "Jetzt anfragen",
-    "more": "Weitere Geschichten"
+    "more": "Weitere Geschichten",
+    "backAbout": "Zurück zu uns"
   },
   "lightbox": {
     "close": "Schließen",

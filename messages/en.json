@@ -17,35 +17,28 @@
   "home": {
     "cta": "View work",
     "ctaSecondary": "Inquire",
-    "moments": "Moments",
-    "categories": "What we photograph",
-    "workPreview": "A taste of the work",
     "viewAllWork": "View all work",
     "aboutCta": "More about us",
     "inquireHeadline": "Ready for your next celebration?",
     "inquireSub": "Small gatherings. Real moments. We’re here.",
-    "marquee": [
-      "Couples",
-      "Gender reveals",
-      "Birthdays",
-      "Kids parties",
-      "Gatherings",
-      "Indoor",
-      "Outdoor",
-      "Berlin"
-    ],
-    "kicker": "Photographer in Berlin"
+    "kicker": "Photographer in Berlin",
+    "nextPhoto": "Next photo",
+    "pause": "Pause photos",
+    "play": "Play photos",
+    "storyCta": "See the story",
+    "storiesTitle": "Days that stayed with us"
   },
   "work": {
     "title": "Work",
     "all": "All",
     "empty": "No images in this category yet.",
-    "stories": "Stories",
-    "allPhotos": "All photos"
+    "us": "And who is behind the camera?",
+    "usCta": "Meet us",
+    "filter": "Filter photos",
+    "intro": "Real shoots, real people. Pick a story or browse every photo."
   },
   "about": {
     "title": "About",
-    "based": "Based in",
     "cta": "Send an inquiry",
     "values": {
       "v1": {
@@ -60,7 +53,8 @@
         "label": "Celebration",
         "text": "From gender reveals to kids’ parties — the gatherings in between."
       }
-    }
+    },
+    "strip": "In front of the camera for once"
   },
   "contact": {
     "title": "Inquire",
@@ -265,7 +259,8 @@
     "next": "Next story",
     "cta": "Want a story like this?",
     "ctaButton": "Inquire now",
-    "more": "More stories"
+    "more": "More stories",
+    "backAbout": "Back to us"
   },
   "lightbox": {
     "close": "Close",

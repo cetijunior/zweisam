@@ -59,9 +59,9 @@ export default async function ServicesPage({ params }: { params: Params }) {
           })),
         }}
       />
-      <section className="mx-auto max-w-7xl px-5 pb-6 pt-24 md:px-8 md:pt-36">
+      <section className="mx-auto max-w-[1600px] px-5 pb-6 pt-24 md:px-8 md:pt-36">
         <Reveal>
-          <p className="text-[0.68rem] uppercase tracking-[0.28em] text-muted">{t("eyebrow")}</p>
+          <p className="text-sm text-muted">{t("eyebrow")}</p>
           <h1 className="mt-5 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             {t("indexTitle")}
           </h1>
@@ -74,8 +74,8 @@ export default async function ServicesPage({ params }: { params: Params }) {
       <ShootFinder />
 
       {groups.map((g) => (
-        <section key={g} className="mx-auto max-w-7xl px-5 py-6 md:px-8 md:py-10">
-          <h2 className="mb-5 text-[0.7rem] uppercase tracking-[0.24em] text-muted">
+        <section key={g} className="mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-10">
+          <h2 className="mb-5 text-sm text-muted">
             {SERVICE_GROUPS[g][loc]}
           </h2>
           <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -92,8 +92,8 @@ export default async function ServicesPage({ params }: { params: Params }) {
         </section>
       ))}
 
-      <section className="mx-auto max-w-7xl px-5 py-6 md:px-8 md:py-10">
-        <h2 className="mb-5 text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("guides")}</h2>
+      <section className="mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-10">
+        <h2 className="mb-5 text-sm text-muted">{t("guides")}</h2>
         <ul className="space-y-3">
           {GUIDES.map((g) => (
             <li key={g.slug}>

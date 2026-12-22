@@ -85,7 +85,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
       <article className="mx-auto max-w-3xl px-5 pb-12 pt-24 md:px-8 md:pt-36">
         <Reveal>
-          <nav aria-label="Breadcrumb" className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="hover:text-ink">{t("home")}</Link>
             <span className="mx-2">/</span>
             <Link href="/services" className="hover:text-ink">{t("eyebrow")}</Link>
@@ -133,7 +133,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
         {guide.sources.length ? (
           <section className="mt-8">
-            <h2 className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("sources")}</h2>
+            <h2 className="text-sm text-muted">{t("sources")}</h2>
             <ul className="mt-3 space-y-1.5 text-sm">
               {guide.sources.map((src) => (
                 <li key={src.url}>
@@ -147,8 +147,8 @@ export default async function GuidePage({ params }: { params: Params }) {
         ) : null}
       </article>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
-        <h2 className="mb-5 text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("related")}</h2>
+      <section className="mx-auto max-w-[1600px] px-5 py-12 md:px-8">
+        <h2 className="mb-5 text-sm text-muted">{t("related")}</h2>
         <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
           {services.map((s) => (
             <ServiceCard

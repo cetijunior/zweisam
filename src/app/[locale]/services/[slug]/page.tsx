@@ -110,9 +110,9 @@ export default async function ServicePage({ params }: { params: Params }) {
         ])}
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 pb-8 pt-24 md:grid-cols-12 md:items-end md:gap-10 md:px-8 md:pt-36">
+      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-8 pt-24 md:grid-cols-12 md:items-end md:gap-10 md:px-8 md:pt-36">
         <Reveal className="md:col-span-7">
-          <nav aria-label="Breadcrumb" className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="hover:text-ink">{t("home")}</Link>
             <span className="mx-2">/</span>
             <Link href="/services" className="hover:text-ink">{t("eyebrow")}</Link>
@@ -157,7 +157,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         ) : null}
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-8 md:grid-cols-12 md:px-8">
+      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-8 md:grid-cols-12 md:px-8">
         <Reveal className="md:col-span-7">
           <p className="text-base leading-relaxed text-ink-soft md:text-lg">{de ? svc.bodyDe : svc.bodyEn}</p>
           <h2 className="mt-10 font-[family-name:var(--font-heading)] text-xl font-medium">{t("faq")}</h2>
@@ -176,7 +176,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         </Reveal>
         <Reveal delay={0.08} className="space-y-10 md:col-span-4 md:col-start-9">
           <div>
-            <h2 className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("includes")}</h2>
+            <h2 className="text-sm text-muted">{t("includes")}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {(de ? svc.includesDe : svc.includesEn).map((i) => (
                 <li key={i} className="flex gap-2.5">
@@ -187,7 +187,7 @@ export default async function ServicePage({ params }: { params: Params }) {
             </ul>
           </div>
           <div>
-            <h2 className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("spots")}</h2>
+            <h2 className="text-sm text-muted">{t("spots")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">{svc.spots.join(" · ")}</p>
           </div>
           <GoldenHour compact />
@@ -195,9 +195,9 @@ export default async function ServicePage({ params }: { params: Params }) {
       </section>
 
       {photos.length ? (
-        <section className="mx-auto max-w-7xl px-5 py-10 md:px-8">
+        <section className="mx-auto max-w-[1600px] px-5 py-10 md:px-8">
           <Reveal className="mb-5 md:mb-8">
-            <p className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("expectEyebrow")}</p>
+            <p className="text-sm text-muted">{t("expectEyebrow")}</p>
             <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-4xl">
               {t("expectTitle", { service: name })}
             </h2>
@@ -225,8 +225,8 @@ export default async function ServicePage({ params }: { params: Params }) {
       ) : null}
 
       {related.length ? (
-        <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
-          <h2 className="mb-5 text-[0.7rem] uppercase tracking-[0.24em] text-muted">{t("related")}</h2>
+        <section className="mx-auto max-w-[1600px] px-5 py-12 md:px-8">
+          <h2 className="mb-5 text-sm text-muted">{t("related")}</h2>
           <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
             {related.map((s) => (
               <ServiceCard

@@ -10,9 +10,9 @@ export function CraftSection({ imageUrl, imageAlt }: { imageUrl: string; imageAl
   const t = useTranslations("craft");
   return (
     <section id="craft" className="scroll-mt-16 border-t border-line py-8 md:py-14">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8">
         <Reveal>
-          <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
+          <p className="mb-3 text-sm text-muted">{t("eyebrow")}</p>
           <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>

@@ -1,201 +1,141 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import {
-  DrawLine,
-  ImageReveal,
-  ParallaxFrame,
-  Reveal,
-  ScrollWords,
-} from "@/components/motion/primitives";
+import { Aperture } from "@/components/motion/lens";
+import { KineticWords, Reveal } from "@/components/motion/primitives";
+
+type Photo = { src: string; alt: string; ratio?: number; focus?: string };
 
 export function AboutContent({
-  title,
   headline,
   photographers,
   body,
-  based,
-  location,
-  imageUrl,
-  imageAlt,
-  secondaryUrl,
-  secondaryAlt,
+  left,
+  right,
+  strip,
+  stripTitle,
+  shoots,
   values,
-  readMore,
+  cta,
 }: {
-  title: string;
   headline: string;
   photographers: string;
   body: string;
-  based: string;
-  location: string;
-  imageUrl: string;
-  imageAlt: string;
-  secondaryUrl?: string;
-  secondaryAlt?: string;
+  left: Photo;
+  right: Photo;
+  strip: Photo[];
+  stripTitle: string;
+  shoots: { href: string; label: string }[];
   values: { label: string; text: string }[];
-  readMore?: string;
+  cta: string;
 }) {
   return (
-    <div className="overflow-hidden">
-      {/* Hero band */}
-      <section className="relative px-5 pt-28 md:px-8 md:pt-36">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <p className="text-[0.68rem] uppercase tracking-[0.28em] text-muted">
-              {title}
-            </p>
-            <DrawLine className="mt-6 max-w-12" />
-            <ScrollWords
-              as="h1"
-              text={headline}
-              className="mt-8 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.03em]"
-            />
-            <p className="mt-5 font-[family-name:var(--font-heading)] text-2xl  text-muted md:text-3xl">
-              {photographers}
-            </p>
-          </Reveal>
+    <div>
+      <section className="grid items-center gap-x-10 gap-y-7 px-5 pb-10 pt-20 md:min-h-[92svh] md:grid-cols-2 md:px-8 md:pb-14 md:pt-20">
+        {/* Two lenses, overlapping: the couple behind the camera. */}
+        <div className="flex justify-center md:order-2">
+          {[left, right].map((p, i) => (
+            <Aperture key={p.src} delay={0.1 + i * 0.18} className={`w-[56%] shrink-0 ${i ? "-ml-[12%] mt-[14%]" : "relative z-10"}`}>
+              <span className="relative block aspect-square overflow-hidden rounded-full">
+                <Image src={p.src} alt={p.alt} fill priority sizes="(max-width:768px) 56vw, 28vw" className="object-cover" style={{ objectPosition: p.focus }} />
+              </span>
+            </Aperture>
+          ))}
+        </div>
+        <div>
+          <KineticWords text={headline} className="display text-[clamp(3rem,7vw,7.2rem)]" />
+          <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">{body}</p>
+          <p className="display mt-6 text-2xl md:text-3xl">{photographers}</p>
         </div>
       </section>
 
-      {/* Asymmetric image pair */}
-      <section className="mx-auto mt-16 grid max-w-7xl gap-4 px-5 md:mt-24 md:grid-cols-12 md:gap-6 md:px-8">
-        <div className="md:col-span-7">
-          <ImageReveal>
-            <ParallaxFrame className="relative aspect-[4/5] bg-line md:aspect-[5/6]" strength={40}>
-              <Image
-                src={imageUrl}
-                alt={imageAlt}
-                fill
-                className="scale-110 object-cover"
-                sizes="(max-width:768px) 100vw, 60vw"
-                priority
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        </div>
-        <div className="flex flex-col justify-end gap-6 md:col-span-5 md:pb-8">
-          {secondaryUrl ? (
-            <ImageReveal delay={0.12}>
-              <ParallaxFrame
-                className="relative aspect-[5/4] bg-line"
-                strength={28}
-              >
-                <Image
-                  src={secondaryUrl}
-                  alt={secondaryAlt ?? ""}
-                  fill
-                  className="scale-110 object-cover"
-                  sizes="40vw"
-                />
-              </ParallaxFrame>
-            </ImageReveal>
-          ) : null}
-          <Reveal delay={0.15}>
-            <p className="max-w-md text-[1.05rem] leading-relaxed text-ink-soft md:text-lg">
-              {body}
-            </p>
-            <p className="mt-8 text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              {based} {location}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <Filmstrip photos={strip} title={stripTitle} shoots={shoots} />
 
-      {/* Values */}
-      <section className="mx-auto mt-12 max-w-7xl border-t border-line px-5 py-10 md:mt-16 md:px-8 md:py-16">
-        <div className="grid gap-10 md:grid-cols-3 md:gap-12">
-          {values.map((item, i) => (
-            <Reveal key={item.label} delay={i * 0.08}>
-              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-muted">
-                {String(i + 1).padStart(2, "0")} · {item.label}
-              </p>
-              <DrawLine className="mt-4 max-w-10" />
-              <p className="mt-5 font-[family-name:var(--font-heading)] text-xl  leading-snug text-ink md:text-2xl">
-                {item.text}
-              </p>
+      <section className="px-5 py-10 md:px-8 md:py-16">
+        <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+          {values.map((v, i) => (
+            <Reveal key={v.label} delay={i * 0.08}>
+              <h2 className="display text-[clamp(2.4rem,4.4vw,4.4rem)]">{v.label}</h2>
+              <p className="mt-3 max-w-sm leading-relaxed md:text-lg">{v.text}</p>
             </Reveal>
           ))}
         </div>
-        {readMore ? (
-          <Reveal className="mt-16">
-            <Link href="/contact" className="btn-line">
-              {readMore}
-            </Link>
-          </Reveal>
-        ) : null}
+        <Link href="/contact" className="btn-signal mt-8 md:mt-12">
+          {cta}
+        </Link>
       </section>
     </div>
   );
 }
 
-/** Compact about fragment for the landing page */
-export function AboutTeaser({
+/**
+ * Colour and black-and-white frames in turn. Desktop: the strip is pinned and
+ * travels sideways with the scroll. Touch and reduced motion: a normal swipe rail.
+ */
+function Filmstrip({
+  photos,
   title,
-  headline,
-  photographers,
-  body,
-  location,
-  imageUrl,
-  imageAlt,
-  cta,
+  shoots,
 }: {
+  photos: Photo[];
   title: string;
-  headline: string;
-  photographers: string;
-  body: string;
-  location: string;
-  imageUrl: string;
-  imageAlt: string;
-  cta: string;
+  shoots: { href: string; label: string }[];
 }) {
-  const excerpt =
-    body.length > 180 ? `${body.slice(0, 180).trim()}…` : body;
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const [travel, setTravel] = useState(0);
+
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const wide = window.matchMedia("(min-width: 768px) and (pointer: fine)");
+    const measure = () => setTravel(wide.matches && !reduce ? Math.max(0, el.scrollWidth - window.innerWidth) : 0);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [reduce]);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -travel]);
+  const pinned = travel > 0;
 
   return (
-    <section className="border-t border-line px-5 py-10 md:px-8 md:py-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-12 md:gap-16">
-        <div className="md:col-span-5">
-          <ImageReveal>
-            <ParallaxFrame
-              className="relative aspect-[4/5] overflow-hidden bg-line sm:aspect-[5/6] md:aspect-[4/5]"
-              strength={44}
-            >
-              <Image
-                src={imageUrl}
-                alt={imageAlt}
-                fill
-                className="scale-110 object-cover transition duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.14] active:scale-[1.14]"
-                sizes="(max-width:768px) 100vw, 40vw"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
+    <section
+      ref={ref}
+      className="on-ink relative bg-[#161613] text-[#efeae4]"
+      style={pinned ? { height: `calc(100svh + ${travel}px)` } : undefined}
+    >
+      <div className={pinned ? "sticky top-0 flex h-[100svh] flex-col overflow-hidden pt-14" : "py-8"}>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 px-5 pb-4 pt-3 md:px-8">
+          <h2 className="display text-[clamp(2rem,4vw,4rem)]">{title}</h2>
+          <p className="flex flex-wrap gap-x-6">
+            {shoots.map((s) => (
+              <Link key={s.href} href={s.href} className="py-2 underline decoration-1 underline-offset-[6px]">
+                {s.label}
+              </Link>
+            ))}
+          </p>
         </div>
-        <div className="md:col-span-6 md:col-start-7">
-          <Reveal>
-            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">
-              {title}
-            </p>
-            <DrawLine className="mt-4 max-w-12 sm:mt-5" />
-            <ScrollWords
-              text={headline}
-              className="mt-6 font-[family-name:var(--font-heading)] text-[1.85rem] font-medium tracking-tight sm:mt-7 sm:text-3xl md:text-5xl"
-            />
-            <p className="mt-3 font-[family-name:var(--font-heading)] text-lg  text-muted sm:text-xl md:text-2xl">
-              {photographers}
-            </p>
-            <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-ink-soft sm:mt-7 sm:text-base">
-              {excerpt}
-            </p>
-            <p className="mt-5 text-[0.7rem] uppercase tracking-[0.18em] text-muted sm:mt-6">
-              {location}
-            </p>
-            <Link href="/about" className="btn-ghost mt-8 sm:mt-10">
-              {cta}
-            </Link>
-          </Reveal>
-        </div>
+        <motion.div
+          ref={rail}
+          style={{ x }}
+          className={`flex gap-1 md:gap-2 ${pinned ? "min-h-0 w-max flex-1 pb-2" : "h-scroll h-[58svh]"}`}
+        >
+          {photos.map((p) => (
+            <div key={p.src} className={`relative h-full shrink-0 ${pinned ? "" : "max-w-[86vw]"}`} style={{ aspectRatio: p.ratio }}>
+              <Image src={p.src} alt={p.alt} fill sizes="(max-width:768px) 90vw, 60vw" className="object-cover" />
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

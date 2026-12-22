@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AboutTeaser } from "@/components/about/AboutContent";
 import { InquireTeaser } from "@/components/contact/ContactForm";
-import { Hero, MomentsRail } from "@/components/home/HomeSections";
-import { Faq, Services } from "@/components/home/InfoSections";
+import { Founders } from "@/components/home/Founders";
+import { LensHero } from "@/components/home/LensHero";
+import { ServiceIndex } from "@/components/home/ServiceIndex";
+import { Stories } from "@/components/home/Stories";
+import { Faq } from "@/components/home/InfoSections";
 import { FAQ_KEYS } from "@/lib/faq";
 import { BusinessCard } from "@/components/features/BusinessCard";
 import { CraftSection } from "@/components/features/CraftSection";
 import { ProcessShowcase } from "@/components/features/ProcessShowcase";
 import { ShootFinder } from "@/components/features/ShootFinder";
-import { WorkFragments } from "@/components/home/WorkFragments";
 import {
   getAboutBody,
   getAboutHeadline,
   FOUNDER_PHOTOS,
   getHeroImage,
   mediaByUrl,
-  getPhotographersLine,
-  getPublishedProjects,
   mediaAlt,
   serviceCovers,
 } from "@/lib/data/selectors";
@@ -57,7 +56,6 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const tAbout = await getTranslations("about");
   const tHome = await getTranslations("home");
   const tFaq = await getTranslations("faq");
   const faq = FAQ_KEYS.map((k) => ({
@@ -67,13 +65,15 @@ export default async function HomePage({
   const data = await readSiteData();
   const loc = locale as "de" | "en";
   const hero = getHeroImage(data);
-  const projects = getPublishedProjects(data);
-  const heroCollage = FOUNDER_PHOTOS.heroCollage.flatMap(({ url, focus }) => {
-    const m = mediaByUrl(data, url);
-    return m ? [{ ...m, focus }] : [];
-  });
+  const lens = (list: readonly { url: string; focus: string }[]) =>
+    list.flatMap(({ url, focus }) => {
+      const m = mediaByUrl(data, url);
+      return m ? [{ ...m, focus }] : [];
+    });
   const aboutImage =
     mediaByUrl(data, FOUNDER_PHOTOS.about) ?? data.media[0];
+  const aboutSecond =
+    mediaByUrl(data, FOUNDER_PHOTOS.aboutSecondary) ?? data.media[1];
   const inquireImage =
     mediaByUrl(data, FOUNDER_PHOTOS.inquire) ?? hero;
   const processImages = FOUNDER_PHOTOS.process
@@ -91,26 +91,30 @@ export default async function HomePage({
     <>
       <StudioJsonLd settings={data.settings} locale={loc} image={hero.url} />
       <FaqJsonLd items={faq} />
-      <Hero cover={hero} collage={heroCollage} />
-      <WorkFragments data={data} />
-      <Services images={serviceImages} />
-      <ShootFinder />
-      <AboutTeaser
-        title={tAbout("title")}
+      <LensHero left={lens(FOUNDER_PHOTOS.left)} right={lens(FOUNDER_PHOTOS.right)} />
+      <Founders
         headline={getAboutHeadline(data.settings, loc)}
-        photographers={getPhotographersLine(data.settings, loc)}
         body={getAboutBody(data.settings, loc)}
-        location={data.settings.location}
-        imageUrl={aboutImage.url}
-        imageAlt={loc === "de" ? aboutImage.altDe : aboutImage.altEn}
         cta={tHome("aboutCta")}
+        left={{ src: aboutImage.url, alt: mediaAlt(aboutImage, loc) }}
+        right={{ src: aboutSecond.url, alt: mediaAlt(aboutSecond, loc) }}
       />
+      <Stories
+        data={data}
+        locale={loc}
+        labels={{
+          title: tHome("storiesTitle"),
+          all: tHome("viewAllWork"),
+          cta: tHome("storyCta"),
+        }}
+      />
+      <ServiceIndex images={serviceImages} />
+      <ShootFinder />
       <ProcessShowcase images={processImages} />
       <CraftSection
         imageUrl={craftImage.url}
         imageAlt={loc === "de" ? craftImage.altDe : craftImage.altEn}
       />
-      <MomentsRail data={data} projects={projects} />
       <Faq />
       <BusinessCard />
       <InquireTeaser

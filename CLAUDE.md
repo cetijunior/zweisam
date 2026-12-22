@@ -3,7 +3,7 @@
 > Bilingual (DE/EN) site for a Berlin couple-photography studio covering intimate
 > celebrations (couples, gender reveals, birthdays, kids parties), with cinematic
 > motion and an owner dashboard. Client/portfolio project; the footer credits
-> cplusplusj (cplusplusj.pages.dev). Schematic last verified: 2026-09-28.
+> cplusplusj (cplusplusj.pages.dev). Schematic last verified: 2026-12-22.
 
 @AGENTS.md
 
@@ -16,8 +16,9 @@ AGENTS.md is the Next.js boilerplate block. Project rules are below.
 | | |
 |---|---|
 | Brand | Default **Klick Berlin**. The name is replaceable in Dashboard → Brand and flows through `site_settings` / `BrandProvider`. Never hardcode it |
-| Status | Launched on Vercel (2026-08-25), rebranded with a hero film on 2026-09-03 |
-| Content | Unsplash placeholders + Mixkit hero film, **dev only**. Swap in the studio's real work before calling it done |
+| Status | Live at www.klickberlin.com (Cloudflare Worker, `npm run deploy`) |
+| Content | The studio's own photos in `public/work/` |
+| Design | "Two lenses": one founder in colour, the other in black and white. Photos open like an aperture (`motion/lens.tsx`), the logo's skyline draws itself above the footer, client stories take their colour from their photos (`lib/storyTones.ts`). Yellow `--signal` is for fills only |
 
 ## 2. Stack & methods
 
@@ -53,15 +54,18 @@ npm run build && npm run lint
 - Production must set `DASHBOARD_PASSWORD`. Without it, login returns 503 (the "studio" default only works in dev).
 - New public pages: use `pageMetadata()` and add the path to `PUBLIC_PATHS`.
 
+- Founder shoots carry `role: "founders"`: About and brand spots only, never the client portfolio. Photo categories come from `tagIds` per photo, else from the shoot.
+- Without Supabase keys production serves `defaults.ts`; keep it in sync with the git-ignored `data/site-data.json`.
+- Entrance animations need the `.enter` class (reduced motion is resolved in CSS). Observe an unclipped wrapper, never the clipped element.
+
 ## 6. Open ends
 
-- Persistence: `store.ts` uses Supabase when `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set (whole `SiteData` in `site_document`, uploads in the public `portfolio` bucket, see `003_site_document.sql`), else the local JSON file. **Until those env vars are set on Vercel, dashboard edits and inquiries don't persist.** The relational tables in `001_initial.sql` are unused for now.
-- Replace the placeholder imagery with the studio's own (Dashboard → Photoshoots creates a shoot + bulk-uploads its set).
+- Persistence: `store.ts` uses Supabase when `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set (whole `SiteData` in `site_document`, uploads in the public `portfolio` bucket, see `003_site_document.sql`), else the local JSON file. **Until those env vars are set on Cloudflare, dashboard edits and inquiries don't persist.** The relational tables in `001_initial.sql` are unused for now.
 - Impressum/Datenschutz read `legalName`/`legalAddress`/`vatId` from settings and show highlighted placeholders until filled in Dashboard → Brand.
 - Inquiry emails go out via Resend only when `RESEND_API_KEY` + `INQUIRY_NOTIFY_EMAIL` are set (`src/lib/notify.ts`).
 - Shoot slugs derive from `titleEn` (`projectSlug()`); renaming a shoot changes its URL.
 
 ## 7. Hosting
 
-- Vercel project `klickberlin` (zweisam-dusky.vercel.app) is the only deployment; the duplicate `zweisam-web` was deleted on 2026-09-29.
+- Cloudflare Worker via OpenNext (`wrangler.jsonc`, `worker.ts`). Old Vercel hosts redirect to the domain.
 - GitHub repo is still `cetijunior/zweisam`.

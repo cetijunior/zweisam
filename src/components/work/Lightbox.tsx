@@ -84,7 +84,7 @@ export function Lightbox({
             className="flex items-center justify-between px-5 py-3 md:px-8"
             style={{ paddingTop: "calc(0.75rem + var(--safe-top))" }}
           >
-            <p className="text-[0.68rem] uppercase tracking-[0.22em] text-white/60 tabular-nums">
+            <p className="text-sm text-white/60 tabular-nums">
               {String((index ?? 0) + 1).padStart(2, "0")} {t("of")}{" "}
               {String(count).padStart(2, "0")}
             </p>
@@ -92,7 +92,7 @@ export function Lightbox({
               ref={closeRef}
               type="button"
               onClick={() => onChange(null)}
-              className="min-h-11 min-w-11 text-[0.68rem] uppercase tracking-[0.2em] text-white/70 hover:text-white"
+              className="min-h-11 min-w-11 text-sm text-white/70 hover:text-white"
             >
               {t("close")}
             </button>

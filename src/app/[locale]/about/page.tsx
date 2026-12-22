@@ -5,9 +5,14 @@ import { AboutContent } from "@/components/about/AboutContent";
 import {
   getAboutBody,
   getAboutHeadline,
+  getFounderProjects,
   getPhotographersLine,
+  mediaAlt,
+  projectSlug,
+  projectTitle,
 } from "@/lib/data/selectors";
 import type { AppLocale } from "@/i18n/routing";
+import type { MediaItem } from "@/lib/data/types";
 import { pageMetadata } from "@/lib/site";
 import { readSiteData } from "@/lib/data/store";
 
@@ -38,10 +43,19 @@ export default async function AboutPage({
   const t = await getTranslations("about");
   const data = await readSiteData();
   const loc = locale as "de" | "en";
-  const portrait =
-    mediaByUrl(data, FOUNDER_PHOTOS.about) ?? data.media[0];
-  const secondary =
-    mediaByUrl(data, FOUNDER_PHOTOS.aboutSecondary) ?? data.media[1];
+  const photo = (m: MediaItem) => ({
+    src: m.url,
+    alt: mediaAlt(m, loc),
+    ratio: m.width / m.height,
+  });
+  const [left, right] = FOUNDER_PHOTOS.lenses.map(({ url, focus }, i) => ({
+    ...photo(mediaByUrl(data, url) ?? data.media[i]),
+    focus,
+  }));
+  const strip = FOUNDER_PHOTOS.strip.flatMap((url) => {
+    const m = mediaByUrl(data, url);
+    return m ? [photo(m)] : [];
+  });
 
   const values = [
     { label: t("values.v1.label"), text: t("values.v1.text") },
@@ -51,24 +65,19 @@ export default async function AboutPage({
 
   return (
     <AboutContent
-      title={t("title")}
       headline={getAboutHeadline(data.settings, loc)}
       photographers={getPhotographersLine(data.settings, loc)}
       body={getAboutBody(data.settings, loc)}
-      based={t("based")}
-      location={data.settings.location}
-      imageUrl={portrait.url}
-      imageAlt={loc === "de" ? portrait.altDe : portrait.altEn}
-      secondaryUrl={secondary?.url}
-      secondaryAlt={
-        secondary
-          ? loc === "de"
-            ? secondary.altDe
-            : secondary.altEn
-          : undefined
-      }
+      left={left}
+      right={right}
+      strip={strip}
+      stripTitle={t("strip")}
+      shoots={getFounderProjects(data).map((p) => ({
+        href: `/work/${projectSlug(p)}`,
+        label: projectTitle(p, loc),
+      }))}
       values={values}
-      readMore={t("cta")}
+      cta={t("cta")}
     />
   );
 }

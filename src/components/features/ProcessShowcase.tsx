@@ -42,16 +42,6 @@ function ChatDemo() {
         <motion.p {...item(2)} className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-[#111] shadow-sm">
           {t("msg3")}
         </motion.p>
-        <motion.div {...item(3)} className="flex w-14 gap-1 rounded-lg bg-white px-3 py-3 shadow-sm">
-          {[0, 1, 2].map((d) => (
-            <motion.span
-              key={d}
-              className="h-1.5 w-1.5 rounded-full bg-[#999]"
-              animate={{ opacity: [0.3, 1, 0.3] }}
-              transition={{ duration: 1, repeat: Infinity, delay: d * 0.2 }}
-            />
-          ))}
-        </motion.div>
       </div>
     </div>
   );
@@ -67,7 +57,7 @@ function PlanDemo({ images }: { images: string[] }) {
   ];
   return (
     <div className="flex h-full flex-col bg-paper p-4 md:p-6">
-      <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("planTitle")}</p>
+      <p className="text-sm text-muted">{t("planTitle")}</p>
       <dl className="mt-2 divide-y divide-line border-y border-line text-[0.8rem] md:mt-4 md:text-sm">
         {rows.map(([k, v], i) => (
           <motion.div key={k} {...item(i * 0.6)} className="flex justify-between gap-4 py-1.5 md:py-2.5">
@@ -76,7 +66,7 @@ function PlanDemo({ images }: { images: string[] }) {
           </motion.div>
         ))}
       </dl>
-      <p className="mt-3 text-[0.62rem] uppercase tracking-[0.24em] text-muted md:mt-5">{t("mood")}</p>
+      <p className="mt-3 text-sm text-muted md:mt-5">{t("mood")}</p>
       <div className="mt-2 grid flex-1 grid-cols-3 gap-2 md:mt-3">
         {images.slice(0, 3).map((src, i) => (
           <motion.div
@@ -142,7 +132,7 @@ function GalleryDemo({ images }: { images: string[] }) {
     <div className="flex h-full flex-col bg-paper">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <p className="font-[family-name:var(--font-heading)] text-sm font-medium">{t("galleryTitle")}</p>
-        <motion.span {...item(2)} className="rounded-full bg-ink px-3 py-1 text-[0.65rem] uppercase tracking-[0.16em] text-paper">
+        <motion.span {...item(2)} className="rounded-full bg-ink px-3 py-1 text-sm text-paper">
           {t("download")} ↓
         </motion.span>
       </div>
@@ -189,9 +179,9 @@ export function ProcessShowcase({ images }: { images: string[] }) {
 
   return (
     <section className="border-t border-line bg-paper-elevated py-8 md:py-14">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8">
         <Reveal>
-          <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
+          <p className="mb-3 text-sm text-muted">{t("eyebrow")}</p>
           <h2 className="max-w-3xl font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>

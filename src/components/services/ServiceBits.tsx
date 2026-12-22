@@ -24,7 +24,7 @@ export function ServiceCta({
 }) {
   return (
     <section className="border-t border-line bg-paper-elevated">
-      <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
+      <div className="mx-auto max-w-[1600px] px-5 py-12 md:px-8 md:py-20">
         <Reveal>
           <h2 className="max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(1.8rem,4vw,3rem)] font-medium leading-tight tracking-tight">
             {title}
@@ -55,7 +55,7 @@ export function ServiceCta({
 export function AreasBlock({ title, body, prefix }: { title: string; body: string; prefix: string }) {
   return (
     <section className="border-t border-line">
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-12 md:px-8 md:py-16">
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-5 py-10 md:grid-cols-12 md:px-8 md:py-16">
         <div className="md:col-span-4">
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight">{title}</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">{body}</p>

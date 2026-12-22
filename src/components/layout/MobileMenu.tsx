@@ -125,7 +125,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
       </nav>
 
       <motion.div {...rise(0.35)} className="mt-7">
-        <p className="px-5 text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("discover")}</p>
+        <p className="px-5 text-sm text-muted">{t("discover")}</p>
         <div className="h-scroll mt-3 px-5">
           {features.map((f) => (
             <Link
@@ -134,7 +134,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
               onClick={onClose}
               className="flex w-[62vw] max-w-[240px] shrink-0 flex-col justify-between gap-6 rounded-2xl border border-line bg-paper-elevated p-4"
             >
-              <span className="flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.22em] text-muted">
+              <span className="flex items-center gap-2 text-sm text-muted">
                 {f.eyebrow}
               </span>
               <span className="font-[family-name:var(--font-heading)] text-xl  leading-snug">{f.title}</span>
@@ -144,7 +144,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
       </motion.div>
 
       <motion.div {...rise(0.45)} className="mt-7 px-5">
-        <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("contact")}</p>
+        <p className="text-sm text-muted">{t("contact")}</p>
         {brand.whatsapp ? (
           <a
             href={whatsappUrl(brand.whatsapp, t("waText", { studio: brand.studioName }))}
@@ -201,7 +201,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
             href={pathname}
             locale={otherLocale}
             onClick={onClose}
-            className="rounded-full border border-line px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.2em]"
+            className="rounded-full border border-line px-3 py-1.5 text-sm"
           >
             {otherLocale === "de" ? "Deutsch" : "English"}
           </Link>

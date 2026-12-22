@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useState } from "react";
 import {
   motion,
+  useMotionTemplate,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -97,11 +98,11 @@ export function ContactForm({
 
   return (
     <div className="overflow-hidden">
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-24 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
+      <section className="mx-auto grid max-w-[1600px] gap-12 px-5 pb-12 pt-24 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
         {/* Left panel */}
         <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
           <Reveal>
-            <p className="text-[0.68rem] uppercase tracking-[0.28em] text-muted">
+            <p className="text-sm text-muted">
               {t("title")}
             </p>
             <DrawLine className="mt-5 max-w-12" />
@@ -121,7 +122,7 @@ export function ContactForm({
           <Reveal delay={0.1} className="mt-12 space-y-6 border-t border-line pt-10">
             {hasWhatsapp ? (
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+                <p className="text-sm text-muted">
                   {t("labelWhatsapp")} · {t("preferred")}
                 </p>
                 <a
@@ -200,7 +201,7 @@ export function ContactForm({
                 <button
                   type="button"
                   onClick={() => setSentVia(null)}
-                  className="mt-8 text-xs uppercase tracking-[0.18em] text-muted hover:text-ink"
+                  className="mt-8 text-xs text-muted hover:text-ink"
                 >
                   ← {t("back")}
                 </button>
@@ -226,7 +227,7 @@ export function ContactForm({
                   <div>
                     <label
                       htmlFor="field-eventType"
-                      className="mb-2 block text-[0.65rem] uppercase tracking-[0.2em] text-muted"
+                      className="mb-2 block text-sm text-muted"
                     >
                       {t("eventType")}
                     </label>
@@ -258,7 +259,7 @@ export function ContactForm({
                 <div>
                   <label
                     htmlFor="field-message"
-                    className="mb-2 block text-[0.65rem] uppercase tracking-[0.2em] text-muted"
+                    className="mb-2 block text-sm text-muted"
                   >
                     {t("message")}
                   </label>
@@ -341,44 +342,28 @@ export function InquireTeaser({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduce ? [1, 1] : [1.12, 1],
-  );
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduce ? [0, 0] : [-30, 30],
-  );
+  // The lens opens to a full frame as the section scrolls in.
+  const radius = useTransform(scrollYProgress, [0.1, 0.5], reduce ? [71, 71] : [16, 71]);
+  const clipPath = useMotionTemplate`circle(${radius}% at 50% 50%)`;
 
   return (
-    <section
-      ref={ref}
-      className="relative min-h-[70vh] overflow-hidden border-t border-line md:min-h-[80vh]"
-    >
+    <section ref={ref} className="on-ink grid overflow-hidden bg-[#161613] text-[#efeae4] md:min-h-[80svh] md:grid-cols-2">
       <motion.div
-        style={{ scale, y }}
-        className="absolute inset-0 will-change-transform"
+        style={{ clipPath }}
+        className="relative aspect-[4/3] md:order-2 md:aspect-auto"
       >
         <Image
           src={imageUrl}
           alt={imageAlt}
           fill
-          className="object-cover"
-          sizes="100vw"
+          className="object-cover object-[55%_50%]"
+          sizes="(max-width:768px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-black/55" />
       </motion.div>
 
-      <div
-        className="relative z-10 mx-auto flex h-full min-h-[70vh] max-w-7xl flex-col items-start justify-end px-5 py-20 text-white md:min-h-[80vh] md:px-8 md:py-36"
-        style={{
-          paddingBottom: "max(5rem, calc(3rem + var(--safe-bottom)))",
-        }}
-      >
+      <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-16">
         <Reveal>
-          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-white/65 sm:text-[0.68rem]">
+          <p className="text-sm text-white/65">
             {tc("title")}
           </p>
           <ScrollWords
@@ -452,7 +437,7 @@ function InfoRow({
 
   return (
     <div>
-      <p className="text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+      <p className="text-sm text-muted">
         {label}
       </p>
       <p className="mt-2 text-sm md:text-base">{content}</p>
@@ -480,7 +465,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="mb-2 block text-[0.65rem] uppercase tracking-[0.2em] text-muted"
+        className="mb-2 block text-sm text-muted"
       >
         {label}
       </label>

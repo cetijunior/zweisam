@@ -71,9 +71,9 @@ export function BusinessCard() {
 
   return (
     <section id="card" className="scroll-mt-16 overflow-hidden border-t border-line bg-paper-elevated py-8 md:py-14">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
+      <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
         <Reveal className="order-2 md:order-none md:col-span-4">
-          <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">{t("eyebrow")}</p>
+          <p className="mb-3 text-sm text-muted">{t("eyebrow")}</p>
           <h2 className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
             {t("title")}
           </h2>
@@ -141,7 +141,7 @@ export function BusinessCard() {
               </motion.button>
             </motion.div>
           </div>
-          <p className="mt-4 text-center text-[0.65rem] uppercase tracking-[0.24em] text-muted">{t("hint")}</p>
+          <p className="mt-4 text-center text-sm text-muted">{t("hint")}</p>
         </motion.div>
       </div>
     </section>

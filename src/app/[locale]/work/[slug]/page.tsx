@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { ShootView } from "@/components/work/ShootView";
 import type { AppLocale } from "@/i18n/routing";
 import {
+  getClientProjects,
   getCover,
+  getFounderProjects,
   getProjectBySlug,
   getProjectMedia,
-  getPublishedProjects,
   mediaAlt,
   projectSlug,
   projectStory,
@@ -46,7 +47,8 @@ export default async function ShootPage({ params }: { params: Params }) {
   const media = getProjectMedia(data, project);
   if (media.length === 0) notFound();
 
-  const all = getPublishedProjects(data);
+  // Client stories lead to client stories, founder portraits to each other.
+  const all = project.role === "founders" ? getFounderProjects(data) : getClientProjects(data);
   const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
 
   return (

@@ -73,7 +73,7 @@ export function GoldenHour({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`border border-line bg-paper-elevated ${compact ? "p-5" : "p-6 md:p-8"}`}>
       <div className="flex items-center gap-2.5">
-        <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("eyebrow")}</p>
+        <p className="text-sm text-muted">{t("eyebrow")}</p>
       </div>
 
       {next ? (
@@ -95,7 +95,7 @@ export function GoldenHour({ compact = false }: { compact?: boolean }) {
             <span key={i} className={`flex-1 ${tone(alt)}`} />
           ))}
         </div>
-        <div className="mt-2 flex justify-between text-[0.62rem] uppercase tracking-[0.18em] text-muted">
+        <div className="mt-2 flex justify-between text-sm text-muted">
           <span>{t("nowLabel")}</span>
           <span>+12 h</span>
           <span>+24 h</span>

@@ -6,9 +6,9 @@ export type CategorySlug =
   | "birthdays"
   | "kids"
   | "gatherings"
-  | "indoor"
-  | "outdoor"
   | "family"
+  | "details"
+  | "berlin-night"
   | "portraits";
 
 export interface SiteSettings {
@@ -56,6 +56,8 @@ export interface MediaItem {
   sortOrder: number;
   published: boolean;
   isCover: boolean;
+  /** Categories of this single photo; without them it inherits its shoot's categories. */
+  tagIds?: string[];
 }
 
 export interface Project {
@@ -71,6 +73,8 @@ export interface Project {
   /** Short story shown on the shoot page */
   storyDe?: string;
   storyEn?: string;
+  /** Portraits of the two people behind the studio: shown on About, kept out of the client portfolio. */
+  role?: "founders";
 }
 
 export interface Inquiry {

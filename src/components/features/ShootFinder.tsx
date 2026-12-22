@@ -83,9 +83,9 @@ export function ShootFinder() {
 
   return (
     <section id="finder" className="scroll-mt-16 border-t border-line py-8 md:py-14">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
+      <div className="mx-auto grid max-w-[1600px] gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
         <Reveal className="md:col-span-4">
-          <p className="mb-3 text-[0.65rem] uppercase tracking-[0.28em] text-muted sm:text-[0.68rem]">
+          <p className="mb-3 text-sm text-muted">
             {t("eyebrow")}
           </p>
           <h2 className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
@@ -115,7 +115,7 @@ export function ShootFinder() {
                 exit={reduce ? undefined : { opacity: 0, x: -24, filter: "blur(6px)" }}
                 transition={{ duration: 0.5, ease }}
               >
-                <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted tabular-nums">
+                <p className="text-sm text-muted tabular-nums">
                   {String(step + 1).padStart(2, "0")} / {String(ORDER.length).padStart(2, "0")}
                 </p>
                 <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl  leading-tight md:text-4xl">
@@ -127,7 +127,7 @@ export function ShootFinder() {
                       key={opt}
                       type="button"
                       onClick={() => pick(ORDER[step], opt)}
-                      className="group flex min-h-14 items-center justify-between bg-paper px-5 py-4 text-left transition-colors duration-500 hover:bg-paper-elevated"
+                      className="group flex min-h-14 items-center justify-between bg-paper px-5 sm:last:odd:col-span-2 py-4 text-left transition-colors duration-500 hover:bg-paper-elevated"
                     >
                       <span className="font-[family-name:var(--font-heading)] text-base font-medium tracking-tight">
                         {t(`${ORDER[step]}.options.${opt}` as "occasion.options.love")}
@@ -151,7 +151,7 @@ export function ShootFinder() {
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.6, ease }}
               >
-                <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("resultEyebrow")}</p>
+                <p className="text-sm text-muted">{t("resultEyebrow")}</p>
                 <p className="mt-2 text-sm text-muted">{summary}</p>
                 <div className="mt-6 border border-line bg-paper-elevated p-6 md:p-8">
                   <h3 className="font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-3xl">
@@ -186,7 +186,7 @@ export function ShootFinder() {
                 </div>
                 {alts.length ? (
                   <div className="mt-6">
-                    <p className="text-[0.62rem] uppercase tracking-[0.24em] text-muted">{t("alsoFits")}</p>
+                    <p className="text-sm text-muted">{t("alsoFits")}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {alts.map((s) => (
                         <Link
