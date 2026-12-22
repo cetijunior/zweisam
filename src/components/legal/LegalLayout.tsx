@@ -14,7 +14,7 @@ export function LegalLayout({
     <section className="mx-auto max-w-3xl px-5 pb-24 pt-32 md:px-8 md:pb-32 md:pt-40">
       <Reveal>
         <p className="text-sm text-muted">{eyebrow}</p>
-        <h1 className="mt-5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
+        <h1 className="mt-5 heading text-[clamp(2.2rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
           {title}
         </h1>
       </Reveal>

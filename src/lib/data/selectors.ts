@@ -121,65 +121,92 @@ export function mediaCategoryIds(data: SiteData, item: MediaItem): string[] {
   return data.projects.find((p) => p.id === item.projectId)?.categoryIds ?? [];
 }
 
-/** Published photos from the portfolio category a service draws on. */
+/**
+ * Real photos of a service: from the shoots listed as an example of it, narrowed
+ * to its own category when the shoot has photos tagged that way.
+ */
 export function serviceMedia(data: SiteData, service: Service) {
   const cat = data.categories.find((c) => c.slug === service.category);
-  if (!cat) return [];
-  const live = new Set(getPublishedProjects(data).map((p) => p.id));
-  return data.media
-    .filter((m) => m.published && live.has(m.projectId) && mediaCategoryIds(data, m).includes(cat.id))
-    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const all = getPublishedProjects(data)
+    .filter((p) => p.serviceSlugs?.includes(service.slug))
+    .flatMap((p) => getProjectMedia(data, p));
+  const own = cat ? all.filter((m) => mediaCategoryIds(data, m).includes(cat.id)) : [];
+  return own.length ? own : all;
 }
 
-/** Hand-picked cover per service: the photo that comes closest to the occasion. */
+/** Services with photos to show, and those still waiting for their first shoot. */
+export function splitServices(data: SiteData) {
+  const shown = SERVICES.filter((s) => serviceMedia(data, s).length > 0);
+  return { shown, open: SERVICES.filter((s) => !shown.includes(s)) };
+}
+
 const SERVICE_COVERS: Record<string, string> = {
   "paarshooting-berlin": "gender-reveal-picnic/17",
-  "verlobungsshooting-berlin": "gender-reveal-picnic/07",
-  "heiratsantrag-fotograf-berlin": "gender-reveal-picnic/11",
-  "standesamt-fotograf-berlin": "gender-reveal-picnic/05",
-  "jahrestag-fotoshooting-berlin": "gender-reveal-picnic/09",
   "gender-reveal-fotograf-berlin": "gender-reveal-picnic/13",
-  "babyparty-fotograf-berlin": "gender-reveal-picnic/16",
-  "babybauch-shooting-berlin": "gender-reveal-picnic/08",
+  "babybauch-shooting-berlin": "gender-reveal-picnic/11",
   "familienshooting-berlin": "autumn-family/01",
-  "taufe-fotograf-berlin": "autumn-family/11",
-  "geburtstag-fotograf-berlin": "gender-reveal-picnic/14",
-  "kindergeburtstag-fotograf-berlin": "autumn-family/08",
-  "runder-geburtstag-fotograf-berlin": "gender-reveal-picnic/12",
-  "jga-fotograf-berlin": "oktoberfest/01",
-  "dinnerparty-fotograf-berlin": "oktoberfest/03",
-  "firmenfeier-fotograf-berlin": "festival-of-lights/02",
-  "henna-abend-fotograf-berlin": "gender-reveal-picnic/10",
-  "einschulung-fotograf-berlin": "autumn-family/16",
-  "abschluss-fotoshooting-berlin": "museum-island-portraits/10",
+  "dinnerparty-fotograf-berlin": "oktoberfest/01",
   "outdoor-fotoshooting-berlin": "museum-island-portraits/06",
 };
 
-/** One cover per service, falling back to its category, then to any photo. */
-export function serviceCovers(data: SiteData): Record<string, MediaItem | undefined> {
-  return Object.fromEntries(
-    SERVICES.map((s) => [
-      s.slug,
-      mediaByUrl(data, `/work/${SERVICE_COVERS[s.slug]}.jpg`) ??
-        serviceMedia(data, s)[0] ??
-        data.media.find((m) => m.published),
-    ]),
-  );
+/** The photo that leads a service, or nothing when it has not been photographed yet. */
+export function serviceCover(data: SiteData, service: Service): MediaItem | undefined {
+  const own = serviceMedia(data, service);
+  return own.find((m) => m.url === `/work/${SERVICE_COVERS[service.slug]}.jpg`) ?? own[0];
+}
+
+/** Lead photo per category; strip = the part (0-100%) shown while its door is closed. */
+const CATEGORY_COVERS: Record<string, { photo: string; strip: number }> = {
+  couples: { photo: "gender-reveal-picnic/17", strip: 58 },
+  "gender-reveal": { photo: "gender-reveal-picnic/13", strip: 52 },
+  family: { photo: "autumn-family/01", strip: 45 },
+  kids: { photo: "autumn-family/08", strip: 51 },
+  portraits: { photo: "museum-island-portraits/06", strip: 40 },
+  gatherings: { photo: "oktoberfest/01", strip: 50 },
+  "berlin-night": { photo: "festival-of-lights/01", strip: 51 },
+};
+
+/** Categories that hold photos, in order. "Details" is a filter, not something people book. */
+export function categoryDoors(data: SiteData, locale: Locale) {
+  const client = new Set(getClientProjects(data).map((p) => p.id));
+  const live = new Set(getPublishedProjects(data).map((p) => p.id));
+  return [...data.categories]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .filter((c) => c.slug !== "details")
+    .flatMap((c) => {
+      const media = data.media.filter(
+        (m) => m.published && live.has(m.projectId) && mediaCategoryIds(data, m).includes(c.id),
+      );
+      if (!media.length) return [];
+      const pick = CATEGORY_COVERS[c.slug];
+      const cover = media.find((m) => m.url === `/work/${pick?.photo}.jpg`) ?? media[0];
+      const inPortfolio = media.some((m) => client.has(m.projectId));
+      return [{
+        slug: c.slug as string,
+        name: categoryName(c, locale),
+        count: media.length,
+        src: cover.url,
+        alt: mediaAlt(cover, locale),
+        strip: pick?.strip ?? 50,
+        // The portfolio leaves out the founders' own portraits; those live on the service page.
+        href: inPortfolio ? `/work?c=${c.slug}` : "/services/outdoor-fotoshooting-berlin",
+      }];
+    });
 }
 
 /**
  * Photos of the two founders (the couple behind the studio), used for the
- * brand-facing spots: hero collage, about, contact, craft and process.
+ * brand-facing spots: home and about.
  * Paths point at shoots in public/work; missing ones are skipped.
  */
 export const FOUNDER_PHOTOS = {
-  // One lens each: colour on the left, black and white on the right.
+  // One side each: colour on the left, black and white on the right.
   // focus = object-position that keeps the face in frame, also in a narrow crop.
   left: [
-    { url: "/work/museum-island-portraits/01.jpg", focus: "53% 40%" },
+    { url: "/work/museum-island-portraits/08.jpg", focus: "50% 22%" },
     { url: "/work/museum-island-portraits/04.jpg", focus: "50% 28%" },
-    { url: "/work/festival-of-lights/06.jpg", focus: "53% 35%" },
-    { url: "/work/museum-island-portraits/08.jpg", focus: "50% 32%" },
+    { url: "/work/museum-island-portraits/11.jpg", focus: "45% 30%" },
+    { url: "/work/museum-island-portraits/03.jpg", focus: "50% 45%" },
   ],
   right: [
     { url: "/work/black-white-portraits/01.jpg", focus: "50% 25%" },
@@ -187,21 +214,20 @@ export const FOUNDER_PHOTOS = {
     { url: "/work/black-white-portraits/08.jpg", focus: "52% 22%" },
     { url: "/work/black-white-portraits/06.jpg", focus: "46% 40%" },
   ],
-  about: "/work/museum-island-portraits/04.jpg",
-  aboutSecondary: "/work/black-white-portraits/08.jpg",
-  // The Brandenburg Gate with "Love" on it: what both lenses open into.
-  finale: { url: "/work/festival-of-lights/01.jpg", focus: "50% 42%" },
-  // Tighter portraits for the round crops.
+  pair: [
+    { url: "/work/museum-island-portraits/06.jpg", focus: "33% 30%" },
+    { url: "/work/black-white-portraits/05.jpg", focus: "49% 20%" },
+  ],
+  // The Brandenburg Gate in gold: what the hero opens onto.
+  finale: { url: "/work/festival-of-lights/03.jpg", focus: "50% 42%" },
+  // Tighter portraits.
   lenses: [
     { url: "/work/museum-island-portraits/08.jpg", focus: "50% 24%" },
     { url: "/work/black-white-portraits/06.jpg", focus: "45% 50%" },
   ],
-  craft: "/work/museum-island-portraits/06.jpg",
-  inquire: "/work/festival-of-lights/05.jpg",
-  contact: "/work/museum-island-portraits/09.jpg",
   // Alternates colour and black and white.
   strip: [
-    "/work/museum-island-portraits/02.jpg",
+    "/work/museum-island-portraits/04.jpg",
     "/work/black-white-portraits/04.jpg",
     "/work/museum-island-portraits/03.jpg",
     "/work/black-white-portraits/07.jpg",
@@ -211,14 +237,6 @@ export const FOUNDER_PHOTOS = {
     "/work/black-white-portraits/03.jpg",
     "/work/museum-island-portraits/11.jpg",
     "/work/black-white-portraits/06.jpg",
-  ],
-  process: [
-    "/work/museum-island-portraits/02.jpg",
-    "/work/black-white-portraits/05.jpg",
-    "/work/museum-island-portraits/05.jpg",
-    "/work/black-white-portraits/08.jpg",
-    "/work/museum-island-portraits/10.jpg",
-    "/work/festival-of-lights/07.jpg",
   ],
 } as const;
 

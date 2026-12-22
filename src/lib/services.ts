@@ -212,7 +212,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "familienshooting-berlin",
-    category: "gatherings",
+    category: "family",
     group: "family",
     nameDe: "Familienshooting",
     nameEn: "Family photoshoot",
@@ -231,7 +231,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "taufe-fotograf-berlin",
-    category: "gatherings",
+    category: "family",
     group: "family",
     nameDe: "Taufe & Namensfeier",
     nameEn: "Christening & naming day",
@@ -446,4 +446,12 @@ export function getService(slug: string) {
 
 export function serviceName(s: Service, locale: "de" | "en") {
   return locale === "de" ? s.nameDe : s.nameEn;
+}
+
+const BREAKS =
+  /(Verlobungs|Heirats|Standes|Familien|Zusammen|Kinder|Geburtstags|Jung|gesellinnen|Namens|Firmen|Foto|Ein|Baby|Paar|Cele|Gradu)(?=(shooting|antrag|amtliche|künfte|geburtstag|feier|gesell|abschied|schulung|bauch|party|bration|ation))/g;
+
+/** Marks where long German compounds may break in large headlines (invisible otherwise). */
+export function softHyphens(text: string) {
+  return text.replace(BREAKS, "$1\u00AD");
 }

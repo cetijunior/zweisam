@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Gilda_Display, Jost } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteUrl } from "@/lib/site";
 import "@/app/globals.css";
 
-// One pairing across the site: Cormorant Garamond for headings and
-// accents (editorial, photographic), Inter for body copy and UI labels.
-const heading = Cormorant_Garamond({
-  variable: "--font-heading",
+// The two hands of the logo: an old-style serif for "klick", a geometric sans for "berlin".
+const serif = Gilda_Display({
+  variable: "--font-gilda",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: "400",
 });
 
-const body = Inter({
-  variable: "--font-body",
+const sans = Jost({
+  variable: "--font-jost",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -31,8 +30,8 @@ export const baseMetadata: Metadata = {
 
 export const baseViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efeae4" },
-    { media: "(prefers-color-scheme: dark)", color: "#161613" },
+    { media: "(prefers-color-scheme: light)", color: "#f3eee7" },
+    { media: "(prefers-color-scheme: dark)", color: "#211813" },
   ],
   viewportFit: "cover",
 };
@@ -44,8 +43,8 @@ export const baseViewport: Viewport = {
  */
 export function Document({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
-    <html lang={lang} suppressHydrationWarning>
-      <body className={`${heading.variable} ${body.variable} antialiased`}>
+    <html lang={lang} className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <body className="antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

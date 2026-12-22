@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, ViewTransition } from "react";
 import { Link } from "@/i18n/navigation";
-import { Aperture } from "@/components/motion/lens";
+import { Unveil } from "@/components/motion/unveil";
 import { KineticWords } from "@/components/motion/primitives";
 import { Lightbox, type LightboxItem } from "@/components/work/Lightbox";
 import { PhotoRows } from "@/components/work/PhotoRows";
@@ -86,8 +86,7 @@ export function WorkGallery({ data }: { data: SiteData }) {
   return (
     <div className="pt-20 md:pt-24">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-5 pb-6 md:px-8 md:pb-8">
-        <KineticWords text={t("title")} className="display text-[clamp(4rem,13vw,12rem)] !leading-[0.8]" />
-        <p className="max-w-sm leading-relaxed md:text-lg">{t("intro")}</p>
+        <KineticWords text={t("title")} className="display text-[clamp(3.6rem,9vw,9.5rem)]" />
       </div>
 
       {/* Stories */}
@@ -104,7 +103,7 @@ export function WorkGallery({ data }: { data: SiteData }) {
               style={{ background: tone.bg, color: tone.fg }}
             >
               <ViewTransition name={`cover-${p.id}`} share="cover" default="none">
-                <Aperture delay={i * 0.09} className="relative aspect-[4/5]">
+                <Unveil delay={i * 0.09} className="relative aspect-[4/5]">
                   <Image
                     src={cover.url}
                     alt={mediaAlt(cover, locale)}
@@ -114,7 +113,7 @@ export function WorkGallery({ data }: { data: SiteData }) {
                     className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     style={{ objectPosition: tone.focus }}
                   />
-                </Aperture>
+                </Unveil>
               </ViewTransition>
               <span className="display block p-4 pb-6 text-[1.7rem] md:p-5 md:pb-7 md:text-[clamp(1.5rem,2.2vw,2.2rem)]">
                 {projectTitle(p, locale)}
@@ -131,7 +130,7 @@ export function WorkGallery({ data }: { data: SiteData }) {
           <select
             value={active}
             onChange={(e) => pick(e.target.value)}
-            className="w-full appearance-none rounded-full border border-line-strong bg-transparent py-2.5 pl-5 pr-10 text-base text-ink"
+            className="w-full appearance-none border border-line-strong bg-transparent py-2.5 pl-5 pr-10 text-base text-ink"
           >
             {options.map((o) => (
               <option key={o.slug} value={o.slug}>
@@ -150,14 +149,14 @@ export function WorkGallery({ data }: { data: SiteData }) {
               type="button"
               aria-pressed={active === o.slug}
               onClick={() => pick(o.slug)}
-              className={`relative rounded-full px-4 py-2 transition-colors duration-300 ${
+              className={`relative px-4 py-2 transition-colors duration-300 ${
                 active === o.slug ? "text-paper" : "hover:bg-line"
               }`}
             >
               {active === o.slug ? (
                 <motion.span
                   layoutId="work-filter"
-                  className="absolute inset-0 rounded-full bg-ink"
+                  className="absolute inset-0 bg-ink"
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               ) : null}
@@ -173,19 +172,19 @@ export function WorkGallery({ data }: { data: SiteData }) {
       </div>
 
       {/* The founders are not client work: they get a door to their own page. */}
-      <Link href="/about" className="group mt-10 grid items-center gap-5 px-5 md:mt-16 md:grid-cols-2 md:gap-10 md:px-8">
-        <span className="flex justify-center md:justify-end">
+      <Link href="/about" className="group mt-1 grid items-end gap-6 bg-sand pb-8 text-ink md:mt-2 md:grid-cols-2 md:gap-8 md:pb-0">
+        <span className="flex">
           {us.map((m, i) => (
-            <Aperture key={m.id} delay={i * 0.12} className={`relative w-[44%] max-w-[260px] ${i ? "-ml-[8%]" : "z-10"}`}>
-              <span className="relative block aspect-square overflow-hidden rounded-full">
-                <Image src={m.url} alt={mediaAlt(m, locale)} fill sizes="260px" className="object-cover" style={{ objectPosition: m.focus }} />
+            <Unveil key={m.id} delay={i * 0.12} className="relative w-1/2">
+              <span className="relative block aspect-[3/4] overflow-hidden">
+                <Image src={m.url} alt={mediaAlt(m, locale)} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover" style={{ objectPosition: m.focus }} />
               </span>
-            </Aperture>
+            </Unveil>
           ))}
         </span>
-        <span>
-          <span className="display block text-[clamp(2.1rem,4vw,4rem)]">{t("us")}</span>
-          <span className="mt-3 inline-block underline decoration-1 underline-offset-[6px]">{t("usCta")}</span>
+        <span className="px-5 md:px-0 md:pb-8 md:pr-8">
+          <span className="display block text-[clamp(2.2rem,4vw,4.2rem)]">{t("us")}</span>
+          <span className="mt-4 inline-block link-line">{t("usCta")}</span>
         </span>
       </Link>
 

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Reveal } from "@/components/motion/primitives";
-import { ShootFinder } from "@/components/features/ShootFinder";
-import { AreasBlock, ServiceCard, ServiceCta } from "@/components/services/ServiceBits";
+import { Fold } from "@/components/contact/Faq";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { FirstFrames } from "@/components/home/FirstFrames";
+import { KineticWords } from "@/components/motion/primitives";
+import { ServiceTile } from "@/components/services/ServiceTile";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/StudioJsonLd";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { mediaAlt, serviceCovers } from "@/lib/data/selectors";
+import { mediaAlt, serviceCover, splitServices } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
 import { GUIDES } from "@/lib/guides";
-import { SERVICE_GROUPS, SERVICES } from "@/lib/services";
+import { BERLIN_AREAS, SERVICES, serviceName } from "@/lib/services";
 import { pageMetadata, siteUrl } from "@/lib/site";
 
 type Params = Promise<{ locale: string }>;
@@ -35,9 +37,8 @@ export default async function ServicesPage({ params }: { params: Params }) {
   const loc = locale as AppLocale;
   const t = await getTranslations("services");
   const data = await readSiteData();
-  const { settings } = data;
-  const covers = serviceCovers(data);
-  const groups = Object.keys(SERVICE_GROUPS) as (keyof typeof SERVICE_GROUPS)[];
+  const { shown, open } = splitServices(data);
+  const tHome = await getTranslations("home");
 
   return (
     <>
@@ -59,62 +60,41 @@ export default async function ServicesPage({ params }: { params: Params }) {
           })),
         }}
       />
-      <section className="mx-auto max-w-[1600px] px-5 pb-6 pt-24 md:px-8 md:pt-36">
-        <Reveal>
-          <p className="text-sm text-muted">{t("eyebrow")}</p>
-          <h1 className="mt-5 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em]">
-            {t("indexTitle")}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-            {t("indexIntro", { count: SERVICES.length })}
-          </p>
-        </Reveal>
-      </section>
-
-      <ShootFinder />
-
-      {groups.map((g) => (
-        <section key={g} className="mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-10">
-          <h2 className="mb-5 text-sm text-muted">
-            {SERVICE_GROUPS[g][loc]}
-          </h2>
-          <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.filter((s) => s.group === g).map((s) => (
-              <ServiceCard
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                name={loc === "de" ? s.nameDe : s.nameEn}
-                short={loc === "de" ? s.shortDe : s.shortEn}
-                image={covers[s.slug] ? { src: covers[s.slug]!.url, alt: `${mediaAlt(covers[s.slug]!, loc)} – ${loc === "de" ? s.nameDe : s.nameEn}` } : undefined}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
-
-      <section className="mx-auto max-w-[1600px] px-5 py-6 md:px-8 md:py-10">
-        <h2 className="mb-5 text-sm text-muted">{t("guides")}</h2>
-        <ul className="space-y-3">
-          {GUIDES.map((g) => (
-            <li key={g.slug}>
-              <Link href={`/guides/${g.slug}`} className="font-medium underline underline-offset-4 hover:text-accent">
-                {loc === "de" ? g.de.title : g.en.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <AreasBlock title={t("areasTitle")} body={t("areasBody")} prefix={t("photographer")} />
-      <ServiceCta
-        title={t("ctaTitle")}
-        body={t("ctaBody")}
-        whatsapp={settings.whatsapp}
-        waText={t("waText", { studio: settings.studioName, service: t("eyebrow") })}
-        waLabel={t("ctaWhatsapp")}
-        formLabel={t("ctaForm")}
-        formHref={`/${loc}/contact`}
+      <div className="px-5 pb-5 pt-20 md:px-8 md:pb-7 md:pt-24">
+        <KineticWords text={t("title")} className="display text-[clamp(2.9rem,7vw,7.5rem)]" />
+      </div>
+      <div className="grid gap-1 md:grid-cols-3">
+        {shown.map((s, i) => {
+          const cover = serviceCover(data, s)!;
+          return (
+            <ServiceTile key={s.slug} href={`/services/${s.slug}`} name={serviceName(s, loc)} src={cover.url} alt={mediaAlt(cover, loc)} delay={(i % 3) * 0.1} />
+          );
+        })}
+      </div>
+      <FirstFrames
+        title={tHome("firstTitle")}
+        body={tHome("firstBody")}
+        cta={tHome("firstCta")}
+        items={open.map((s) => ({ href: `/services/${s.slug}`, name: serviceName(s, loc) }))}
       />
+      <section className="px-5 py-8 md:px-8 md:py-12">
+        <Fold title={t("areasTitle")}>
+          <p>{t("areasBody")}</p>
+          <p className="mt-3">{BERLIN_AREAS.join(", ")}</p>
+        </Fold>
+        <Fold title={t("guides")}>
+          <ul className="space-y-3">
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="underline underline-offset-4">
+                  {loc === "de" ? g.de.title : g.en.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+      </section>
+      <ClosingCta />
     </>
   );
 }

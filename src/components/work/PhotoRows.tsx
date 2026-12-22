@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { useLocale } from "next-intl";
 import type { CSSProperties } from "react";
-import { shutterEase } from "@/components/motion/lens";
+import { calmEase } from "@/components/motion/unveil";
 import { mediaAlt } from "@/lib/data/selectors";
 import type { MediaItem } from "@/lib/data/types";
 
@@ -28,7 +28,7 @@ export function PhotoRows({ media, onOpen }: { media: MediaItem[]; onOpen: (inde
           <motion.span
             className="enter absolute inset-0"
             variants={{ closed: { clipPath: "inset(0% 0% 100% 0%)" }, open: { clipPath: "inset(0% 0% 0% 0%)" } }}
-            transition={{ duration: 0.9, delay: (i % 3) * 0.08, ease: shutterEase }}
+            transition={{ duration: 0.9, delay: (i % 3) * 0.08, ease: calmEase }}
           >
           <Image
             src={m.url}

@@ -13,20 +13,18 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useBrand } from "@/components/brand/BrandProvider";
 import { ConsentLink } from "@/components/consent/Analytics";
-import { Skyline } from "@/components/motion/lens";
+import { Lockup } from "@/components/brand/Lockup";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { getTagline } from "@/lib/data/selectors";
 import { SERVICES, serviceName } from "@/lib/services";
 import { formatPhone } from "@/lib/contact";
 
-/** Most-searched occasions, linked from every page footer. */
+/** Occasions with photos to show, linked from every page footer. */
 const FOOTER_SERVICES = [
   "paarshooting-berlin",
   "gender-reveal-fotograf-berlin",
-  "kindergeburtstag-fotograf-berlin",
-  "geburtstag-fotograf-berlin",
   "familienshooting-berlin",
-  "heiratsantrag-fotograf-berlin",
+  "babybauch-shooting-berlin",
+  "outdoor-fotoshooting-berlin",
 ].map((slug) => SERVICES.find((s) => s.slug === slug)!);
 
 export function SiteHeader() {
@@ -96,11 +94,11 @@ export function SiteHeader() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="relative z-[70] flex items-center font-[family-name:var(--font-heading)] text-[0.95rem] font-medium tracking-[0.04em] transition-[color,text-shadow] duration-300 md:text-base"
+            className="relative z-[70] flex items-center heading text-[1.35rem] lowercase tracking-[0.08em] transition-[color,text-shadow] duration-300 md:text-base"
           >
             <BrandMark
               size={34}
-              nameClassName="whitespace-nowrap tracking-[0.04em]"
+              nameClassName="whitespace-nowrap"
               logoClassName="hidden md:block"
             />
           </Link>
@@ -116,7 +114,7 @@ export function SiteHeader() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     style={active ? chromeStyle : mutedStyle}
-                    className="text-[0.95rem] transition-[color,text-shadow] duration-300 hover:opacity-100"
+                    className="text-[1rem] tracking-[0.02em] transition-[color,text-shadow] duration-300 hover:opacity-100"
                   >
                     {link.label}
                   </Link>
@@ -141,7 +139,7 @@ export function SiteHeader() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="btn-signal relative z-[70] !hidden !min-h-9 !px-4 !py-1.5 !text-sm sm:!inline-flex"
+                  className="btn-solid relative z-[70] !hidden !min-h-9 !px-5 !py-1.5 !text-[0.95rem] sm:!inline-flex"
                 >
                   {t("inquire")}
                 </Link>
@@ -208,30 +206,12 @@ export function SiteFooter() {
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
   const year = new Date().getFullYear();
-  const tagline = getTagline(brand, locale);
 
   return (
-    <footer className="overflow-hidden pt-10 md:pt-16">
-      <Skyline />
-      <div className="mx-auto max-w-[1600px] px-5 py-10 md:px-8 md:py-14">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
-            <BrandMark
-              size={56}
-              nameClassName="font-[family-name:var(--font-heading)] text-3xl font-medium tracking-tight md:text-4xl"
-            />
-            <p className="mt-4 max-w-sm font-[family-name:var(--font-heading)] text-lg  leading-snug text-muted md:text-xl">
-              {tagline}
-            </p>
-            <p className="mt-5 text-sm text-muted">
-              {brand.location}
-            </p>
-            <Link href="/contact" className="btn-line mt-8 w-full sm:w-auto">
-              {t("cta")}
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7 md:grid-cols-3 md:gap-8">
+    <footer className="dark on-ink overflow-hidden bg-espresso text-bone">
+      <div className="px-5 pb-6 pt-10 md:px-8 md:pt-14">
+        <div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:gap-8">
             <div>
               <p className="mb-4 text-sm text-muted">
                 {t("explore")}
@@ -330,8 +310,11 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <div className="mt-12 text-center text-[clamp(5rem,13vw,13rem)] text-[#dfcfbd] md:mt-16">
+          <Lockup name={brand.studioName} />
+        </div>
         <div
-          className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-[0.68rem] tracking-wide text-muted md:mt-16 md:flex-row md:items-center md:justify-between md:pt-8"
+          className="mt-6 flex flex-col gap-2 pt-2 text-xs text-muted md:flex-row md:items-center md:justify-between md:pt-8"
           style={{ paddingBottom: "var(--safe-bottom)" }}
         >
           <p>
@@ -373,7 +356,10 @@ export function FloatingActions() {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 700));
+  useMotionValueEvent(scrollY, "change", (y) =>
+    // Out of the way at the top and over the footer.
+    setVisible(y > 700 && y < document.documentElement.scrollHeight - window.innerHeight - 420),
+  );
 
   return (
     <AnimatePresence>
@@ -390,7 +376,7 @@ export function FloatingActions() {
             type="button"
             aria-label={t("backToTop")}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-paper text-ink transition hover:border-ink"
+            className="flex h-11 w-11 items-center justify-center border border-line-strong bg-paper text-ink transition hover:border-ink"
           >
             <span aria-hidden>↑</span>
           </button>
@@ -400,7 +386,7 @@ export function FloatingActions() {
               target="_blank"
               rel="noreferrer"
               aria-label={t("whatsapp")}
-              className="flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-medium text-white shadow-lg shadow-black/15 transition hover:brightness-105"
+              className="flex h-12 items-center gap-2 bg-mocha px-4 text-sm font-medium text-bone transition hover:bg-espresso"
             >
               <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 fill-current">
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />

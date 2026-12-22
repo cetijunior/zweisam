@@ -18,7 +18,7 @@ AGENTS.md is the Next.js boilerplate block. Project rules are below.
 | Brand | Default **Klick Berlin**. The name is replaceable in Dashboard → Brand and flows through `site_settings` / `BrandProvider`. Never hardcode it |
 | Status | Live at www.klickberlin.com (Cloudflare Worker, `npm run deploy`) |
 | Content | The studio's own photos in `public/work/` |
-| Design | "Two lenses": one founder in colour, the other in black and white. Photos open like an aperture (`motion/lens.tsx`), the logo's skyline draws itself above the footer, client stories take their colour from their photos (`lib/storyTones.ts`). Yellow `--signal` is for fills only |
+| Design | "The business card": bone, sand and brown ink taken from `public/business_card_*.png`; Gilda Display for headings, Jost for the rest, like the two words of the logo (`brand/Lockup.tsx`). The hero is the card at full size and opens onto the Brandenburg Gate (`home/CardHero.tsx`). Slow, even motion (`motion/unveil.tsx`), the logo's skyline drawn as a line (`motion/Skyline.tsx`). Quiet: no loud colours, very little copy, details in dropdowns (`Fold`) |
 
 ## 2. Stack & methods
 
@@ -54,6 +54,7 @@ npm run build && npm run lint
 - Production must set `DASHBOARD_PASSWORD`. Without it, login returns 503 (the "studio" default only works in dev).
 - New public pages: use `pageMetadata()` and add the path to `PUBLIC_PATHS`.
 
+- A service counts as photographed only when a shoot lists it in `serviceSlugs` (dashboard: "Shown as an example of"). All others appear as empty "be our first" frames; never borrow photos for them. Home category doors appear by themselves once a category has photos.
 - Founder shoots carry `role: "founders"`: About and brand spots only, never the client portfolio. Photo categories come from `tagIds` per photo, else from the shoot.
 - Without Supabase keys production serves `defaults.ts`; keep it in sync with the git-ignored `data/site-data.json`.
 - Entrance animations need the `.enter` class (reduced motion is resolved in CSS). Observe an unclipped wrapper, never the clipped element.

@@ -2,29 +2,22 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ImageReveal, Reveal } from "@/components/motion/primitives";
-import { EditCompare } from "@/components/features/EditCompare";
-import { GoldenHour } from "@/components/features/GoldenHour";
-import { AreasBlock, ServiceCard, ServiceCta } from "@/components/services/ServiceBits";
+import { Fold } from "@/components/contact/Faq";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { Viewfinder } from "@/components/home/FirstFrames";
+import { KineticWords } from "@/components/motion/primitives";
+import { Unveil } from "@/components/motion/unveil";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/StudioJsonLd";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { whatsappUrl } from "@/lib/contact";
-import { mediaAlt, serviceCovers, serviceMedia } from "@/lib/data/selectors";
+import { mediaAlt, serviceCover, serviceMedia } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
 import { GUIDES } from "@/lib/guides";
-import { BERLIN_AREAS, SERVICES, getService } from "@/lib/services";
+import { BERLIN_AREAS, SERVICES, getService, softHyphens } from "@/lib/services";
 import { pageMetadata, siteUrl } from "@/lib/site";
 
 type Params = Promise<{ locale: string; slug: string }>;
-
-/** Maps a service's portfolio category to the contact form's event type. */
-const EVENT_TYPE: Record<string, string> = {
-  couples: "couples",
-  "gender-reveal": "gender-reveal",
-  birthdays: "birthdays",
-  kids: "kids",
-};
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -63,15 +56,10 @@ export default async function ServicePage({ params }: { params: Params }) {
   const url = `${siteUrl}/${loc}/services/${svc.slug}`;
   const waText = t("waText", { studio: settings.studioName, service: name });
 
-  const covers = serviceCovers(data);
-  const cover = covers[svc.slug];
-  // Cover leads the page; the rest show what the session looks like.
-  const photos = serviceMedia(data, svc)
-    .filter((m) => m.id !== cover?.id)
-    .slice(0, 7);
-  const related = SERVICES.filter((s) => s.group === svc.group && s.slug !== svc.slug).slice(0, 3);
+  // No photos means the service has not been shot yet: the page says so instead of borrowing pictures.
+  const cover = serviceCover(data, svc);
+  const photos = serviceMedia(data, svc).filter((m) => m.id !== cover?.id).slice(0, 8);
   const guides = GUIDES.filter((g) => g.serviceSlugs.includes(svc.slug));
-  const eventType = EVENT_TYPE[svc.category] ?? "other";
 
   return (
     <>
@@ -110,147 +98,58 @@ export default async function ServicePage({ params }: { params: Params }) {
         ])}
       />
 
-      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-8 pt-24 md:grid-cols-12 md:items-end md:gap-10 md:px-8 md:pt-36">
-        <Reveal className="md:col-span-7">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/" className="hover:text-ink">{t("home")}</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-ink">{t("eyebrow")}</Link>
-            <span className="mx-2">/</span>
-            <span className="text-ink">{name}</span>
-          </nav>
-          <h1 className="mt-6 max-w-4xl font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5.4vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em]">
-            {title}
-          </h1>
-          <p className="mt-6 max-w-2xl font-[family-name:var(--font-heading)] text-xl  leading-snug text-ink-soft md:text-2xl">
-            {de ? svc.shortDe : svc.shortEn}
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-            {settings.whatsapp ? (
-              <a
-                href={whatsappUrl(settings.whatsapp, waText)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#25D366] px-6 text-sm font-medium text-white transition hover:brightness-105"
-              >
-                {t("ctaWhatsapp")}
-              </a>
-            ) : null}
-            <Link href={{ pathname: "/contact", query: { type: eventType } }} className="btn-ghost">
-              {t("ctaForm")}
+      <section className="grid pt-[calc(3.5rem+var(--safe-top))] md:min-h-[88svh] md:grid-cols-2">
+        {cover ? (
+          <Unveil className="relative h-[50svh] md:order-2 md:h-full">
+            <Image src={cover.url} alt={`${mediaAlt(cover, loc)} – ${title}`} fill priority sizes="(max-width:768px) 130vw, 75vw" className="object-cover object-[50%_35%]" />
+          </Unveil>
+        ) : (
+          <div className="relative flex h-[38svh] items-center justify-center bg-sand p-10 text-center text-ink md:order-2 md:h-full">
+            <Viewfinder />
+            <p className="display text-[clamp(1.9rem,3.2vw,3.4rem)]">{t("firstLabel").split(/(?<=\.)\s+/).map((line) => (
+                <span key={line} className="block">{line}</span>
+              ))}</p>
+          </div>
+        )}
+        <div className="flex flex-col justify-between gap-8 px-5 py-8 md:px-8 md:py-10">
+          <div>
+            <KineticWords text={softHyphens(title)} className="display text-[clamp(2.5rem,4.4vw,5rem)]" />
+            <p className="mt-5 max-w-lg text-lg leading-snug md:text-xl">{de ? svc.shortDe : svc.shortEn}</p>
+            <Link href={{ pathname: "/contact", query: { type: svc.slug } }} className="btn-solid mt-6">
+              {t("ctaRequest")}
             </Link>
           </div>
-        </Reveal>
-        {cover ? (
-          <ImageReveal className="md:col-span-5">
-            <div className="relative aspect-[4/3] bg-line md:aspect-[4/5]">
-              <Image
-                src={cover.url}
-                alt={`${mediaAlt(cover, loc)} – ${title}`}
-                fill
-                priority
-                sizes="(max-width:768px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-          </ImageReveal>
-        ) : null}
-      </section>
-
-      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-8 md:grid-cols-12 md:px-8">
-        <Reveal className="md:col-span-7">
-          <p className="text-base leading-relaxed text-ink-soft md:text-lg">{de ? svc.bodyDe : svc.bodyEn}</p>
-          <h2 className="mt-10 font-[family-name:var(--font-heading)] text-xl font-medium">{t("faq")}</h2>
-          <div className="mt-4 border-t border-line pt-4">
-            <h3 className="font-medium">{faq.q}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{faq.a}</p>
-          </div>
-          {guides.map((g) => (
-            <p key={g.slug} className="mt-4 text-sm">
-              {t("guide")}:{" "}
-              <Link href={`/guides/${g.slug}`} className="underline underline-offset-2 hover:text-accent">
-                {de ? g.de.title : g.en.title}
+          <div className="border-t border-line-strong">
+            <Fold title={t("includes")}>
+              <p>{de ? svc.bodyDe : svc.bodyEn}</p>
+              <ul className="mt-3 list-disc space-y-1 pl-5">
+                {(de ? svc.includesDe : svc.includesEn).map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </Fold>
+            <Fold title={t("spots")}>{svc.spots.join(", ")}</Fold>
+            <Fold title={faq.q}>{faq.a}</Fold>
+            {guides.map((g) => (
+              <Link key={g.slug} href={`/guides/${g.slug}`} className="heading flex items-center justify-between gap-6 border-b border-line-strong py-4 text-xl md:text-2xl">
+                {de ? g.de.title : g.en.title} <span aria-hidden>→</span>
               </Link>
-            </p>
-          ))}
-        </Reveal>
-        <Reveal delay={0.08} className="space-y-10 md:col-span-4 md:col-start-9">
-          <div>
-            <h2 className="text-sm text-muted">{t("includes")}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {(de ? svc.includesDe : svc.includesEn).map((i) => (
-                <li key={i} className="flex gap-2.5">
-                  <span aria-hidden className="text-accent">—</span>
-                  {i}
-                </li>
-              ))}
-            </ul>
+            ))}
           </div>
-          <div>
-            <h2 className="text-sm text-muted">{t("spots")}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">{svc.spots.join(" · ")}</p>
-          </div>
-          <GoldenHour compact />
-        </Reveal>
+        </div>
       </section>
 
       {photos.length ? (
-        <section className="mx-auto max-w-[1600px] px-5 py-10 md:px-8">
-          <Reveal className="mb-5 md:mb-8">
-            <p className="text-sm text-muted">{t("expectEyebrow")}</p>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-medium tracking-tight md:text-4xl">
-              {t("expectTitle", { service: name })}
-            </h2>
-          </Reveal>
-          <Reveal className="mb-3 md:mb-4">
-            <EditCompare src={photos[0].url} alt={`${mediaAlt(photos[0], loc)} – ${title}`} />
-          </Reveal>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-            {photos.slice(1).map((m, i) => (
-              <ImageReveal key={m.id} delay={(i % 3) * 0.05}>
-                <div className="relative aspect-[4/5] bg-line">
-                  <Image
-                    src={m.url}
-                    alt={`${mediaAlt(m, loc)} – ${title}`}
-                    fill
-                    sizes="(max-width:768px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-              </ImageReveal>
-            ))}
-          </div>
-          <Link href="/work" className="btn-ghost mt-6">{t("work")} →</Link>
-        </section>
+        <div className="grid grid-cols-2 gap-1 py-1 md:grid-cols-4">
+          {photos.map((m, i) => (
+            <Unveil key={m.id} delay={(i % 4) * 0.08} className="relative aspect-[4/5]">
+              <Image src={m.url} alt={`${mediaAlt(m, loc)} – ${title}`} fill sizes="(max-width:768px) 90vw, 45vw" className="object-cover object-[50%_35%]" />
+            </Unveil>
+          ))}
+        </div>
       ) : null}
 
-      {related.length ? (
-        <section className="mx-auto max-w-[1600px] px-5 py-12 md:px-8">
-          <h2 className="mb-5 text-sm text-muted">{t("related")}</h2>
-          <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
-            {related.map((s) => (
-              <ServiceCard
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                name={de ? s.nameDe : s.nameEn}
-                short={de ? s.shortDe : s.shortEn}
-                image={covers[s.slug] ? { src: covers[s.slug]!.url, alt: `${mediaAlt(covers[s.slug]!, loc)} – ${de ? s.nameDe : s.nameEn}` } : undefined}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <AreasBlock title={t("areasTitle")} body={t("areasBody")} prefix={t("photographer")} />
-      <ServiceCta
-        title={t("ctaTitle")}
-        body={t("ctaBody")}
-        whatsapp={settings.whatsapp}
-        waText={waText}
-        waLabel={t("ctaWhatsapp")}
-        formLabel={t("ctaForm")}
-        formHref={`/${loc}/contact?type=${eventType}`}
-      />
+      <ClosingCta waText={waText} type={svc.slug} />
     </>
   );
 }

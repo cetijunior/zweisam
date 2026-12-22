@@ -70,6 +70,8 @@ export interface Project {
   published: boolean;
   categoryIds: string[];
   coverMediaId: string | null;
+  /** Services (slugs in lib/services.ts) this shoot is a real example of. A service without one is offered as "be our first". */
+  serviceSlugs?: string[];
   /** Short story shown on the shoot page */
   storyDe?: string;
   storyEn?: string;

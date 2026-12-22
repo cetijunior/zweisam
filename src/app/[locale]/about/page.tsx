@@ -1,3 +1,4 @@
+import { ClosingCta } from "@/components/home/ClosingCta";
 import { FOUNDER_PHOTOS, mediaByUrl } from "@/lib/data/selectors";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,7 +7,6 @@ import {
   getAboutBody,
   getAboutHeadline,
   getFounderProjects,
-  getPhotographersLine,
   mediaAlt,
   projectSlug,
   projectTitle,
@@ -57,16 +57,10 @@ export default async function AboutPage({
     return m ? [photo(m)] : [];
   });
 
-  const values = [
-    { label: t("values.v1.label"), text: t("values.v1.text") },
-    { label: t("values.v2.label"), text: t("values.v2.text") },
-    { label: t("values.v3.label"), text: t("values.v3.text") },
-  ];
-
   return (
+    <>
     <AboutContent
       headline={getAboutHeadline(data.settings, loc)}
-      photographers={getPhotographersLine(data.settings, loc)}
       body={getAboutBody(data.settings, loc)}
       left={left}
       right={right}
@@ -76,8 +70,8 @@ export default async function AboutPage({
         href: `/work/${projectSlug(p)}`,
         label: projectTitle(p, loc),
       }))}
-      values={values}
-      cta={t("cta")}
     />
+    <ClosingCta />
+    </>
   );
 }

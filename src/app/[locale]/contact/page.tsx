@@ -1,9 +1,9 @@
-import { FOUNDER_PHOTOS, mediaByUrl } from "@/lib/data/selectors";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/site";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { Faq } from "@/components/contact/Faq";
 import { BusinessCard } from "@/components/features/BusinessCard";
 import { readSiteData } from "@/lib/data/store";
 
@@ -32,17 +32,11 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const data = await readSiteData();
-  const loc = locale as "de" | "en";
-  const side =
-    mediaByUrl(data, FOUNDER_PHOTOS.contact) ?? data.media[0];
 
   return (
     <>
-      <ContactForm
-        sideImageUrl={side.url}
-        sideImageAlt={loc === "de" ? side.altDe : side.altEn}
-      />
+      <ContactForm />
+      <Faq />
       <BusinessCard />
     </>
   );

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { SERVICES } from "@/lib/services";
 import type { Category, Project } from "@/lib/data/types";
 
 const NEW = "__new__";
@@ -131,7 +132,7 @@ export default function DashboardUploadPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+      <h1 className="heading text-3xl font-bold">
         Photoshoots
       </h1>
       <p className="mt-2 text-ink/55">
@@ -205,6 +206,33 @@ export default function DashboardUploadPage() {
                   }`}
                 >
                   {c.nameEn}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className={label}>Shown as an example of (moves the service out of “Be our first”)</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {SERVICES.map((s) => {
+              const on = draft.serviceSlugs?.includes(s.slug) ?? false;
+              return (
+                <button
+                  key={s.slug}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() =>
+                    setDraft((d) => {
+                      const now = d.serviceSlugs ?? [];
+                      return { ...d, serviceSlugs: on ? now.filter((x) => x !== s.slug) : [...now, s.slug] };
+                    })
+                  }
+                  className={`rounded-full border px-3 py-1.5 text-sm ${
+                    on ? "border-ink bg-ink text-white" : "border-black/15 bg-white"
+                  }`}
+                >
+                  {s.nameEn}
                 </button>
               );
             })}

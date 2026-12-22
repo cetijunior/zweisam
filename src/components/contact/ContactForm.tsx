@@ -1,48 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useState } from "react";
 import { useQueryParam } from "@/lib/useQueryParam";
-import {
-  motion,
-  useMotionTemplate,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { useBrand } from "@/components/brand/BrandProvider";
+import { getService, SERVICES, serviceName } from "@/lib/services";
 import { formatPhone, mailtoUrl, whatsappUrl } from "@/lib/contact";
 import {
-  DrawLine,
-  ImageReveal,
-  ParallaxFrame,
   Reveal,
   ScrollWords,
 } from "@/components/motion/primitives";
 
-const EVENT_KEYS = [
-  "couples",
-  "gender-reveal",
-  "birthdays",
-  "kids",
-  "gatherings",
-  "other",
-] as const;
+/** Event types used in links before every service had its own entry. */
+const LEGACY_TYPES: Record<string, string> = {
+  couples: "paarshooting-berlin",
+  "gender-reveal": "gender-reveal-fotograf-berlin",
+  birthdays: "geburtstag-fotograf-berlin",
+  kids: "kindergeburtstag-fotograf-berlin",
+};
 
-export function ContactForm({
-  sideImageUrl,
-  sideImageAlt,
-}: {
-  sideImageUrl?: string;
-  sideImageAlt?: string;
-}) {
+export function ContactForm() {
   const t = useTranslations("contact");
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
-  const initialType = useQueryParam("type");
+  const typeParam = useQueryParam("type") ?? "";
+  const initialType = LEGACY_TYPES[typeParam] ?? typeParam;
   const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
   const hasWhatsapp = Boolean(brand.whatsapp);
 
@@ -55,7 +38,8 @@ export function ContactForm({
     if (form.get("company")) return; // honeypot
 
     const eventKey = String(form.get("eventType") ?? "other");
-    const eventLabel = t(`eventTypes.${eventKey}` as "eventTypes.other");
+    const service = getService(eventKey);
+    const eventLabel = service ? serviceName(service, locale) : t("eventTypes.other");
     const date = String(form.get("eventDate") ?? "");
     const lines = [
       t("compose.greeting", { studio: brand.studioName }),
@@ -98,28 +82,17 @@ export function ContactForm({
 
   return (
     <div className="overflow-hidden">
-      <section className="mx-auto grid max-w-[1600px] gap-12 px-5 pb-12 pt-24 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
+      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-12 pt-20 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
         {/* Left panel */}
         <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
           <Reveal>
-            <p className="text-sm text-muted">
-              {t("title")}
-            </p>
-            <DrawLine className="mt-5 max-w-12" />
-            <ScrollWords
-              as="h1"
-              text={t("subtitle")}
-              className="mt-7 font-[family-name:var(--font-heading)] text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em]"
-            />
-            <p className="mt-6 max-w-sm text-base leading-relaxed text-ink-soft">
-              {t("intro")}
-            </p>
+            <ScrollWords as="h1" text={t("subtitle")} className="display text-[clamp(2.7rem,4.8vw,5.4rem)]" />
             <p className="mt-4 flex items-center gap-2.5 text-sm text-muted">
               {t("response")}
             </p>
           </Reveal>
 
-          <Reveal delay={0.1} className="mt-12 space-y-6 border-t border-line pt-10">
+          <Reveal delay={0.1} className="mt-6 space-y-5">
             {hasWhatsapp ? (
               <div>
                 <p className="text-sm text-muted">
@@ -129,7 +102,7 @@ export function ContactForm({
                   href={whatsappUrl(brand.whatsapp, t("compose.quick", { studio: brand.studioName }))}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-sm font-medium text-white transition hover:brightness-105"
+                  className="mt-3 inline-flex items-center gap-2.5 bg-mocha px-5 py-3 text-sm font-medium text-bone transition hover:bg-espresso"
                 >
                   <WhatsappIcon />
                   {formatPhone(brand.whatsapp)}
@@ -144,7 +117,6 @@ export function ContactForm({
                 href={`tel:${brand.phone.replace(/\s/g, "")}`}
               />
             ) : null}
-            <InfoRow label={t("labelLocation")} value={brand.location} />
             <InfoRow
               label={t("labelSocial")}
               value={brand.handle}
@@ -152,23 +124,6 @@ export function ContactForm({
               external
             />
           </Reveal>
-
-          {sideImageUrl ? (
-            <ImageReveal delay={0.15} className="mt-12 hidden md:block">
-              <ParallaxFrame
-                className="relative aspect-[4/5] overflow-hidden bg-line"
-                strength={36}
-              >
-                <Image
-                  src={sideImageUrl}
-                  alt={sideImageAlt ?? ""}
-                  fill
-                  className="scale-110 object-cover"
-                  sizes="40vw"
-                />
-              </ParallaxFrame>
-            </ImageReveal>
-          ) : null}
         </div>
 
         {/* Form */}
@@ -179,7 +134,7 @@ export function ContactForm({
                 role="status"
                 className="border border-line bg-paper-elevated px-8 py-14"
               >
-                <p className="font-[family-name:var(--font-heading)] text-3xl  text-ink">
+                <p className="heading text-3xl  text-ink">
                   {sentVia === "whatsapp" ? t("openedWhatsapp") : t("openedEmail")}
                 </p>
                 <p className="mt-4 text-sm text-ink-soft">{t("notOpened")}</p>
@@ -211,7 +166,7 @@ export function ContactForm({
             <Reveal delay={0.08}>
               <form
                 onSubmit={onSubmit}
-                className="relative space-y-8 border border-line bg-paper-elevated px-6 py-10 md:px-10 md:py-12"
+                className="relative space-y-8 bg-paper-elevated px-5 py-8 md:px-10 md:py-12"
               >
                 <div className="grid gap-8 sm:grid-cols-2">
                   <Field label={t("name")} name="name" autoComplete="name" required />
@@ -235,19 +190,21 @@ export function ContactForm({
                       id="field-eventType"
                       name="eventType"
                       required
-                      key={initialType ?? ""}
-                      defaultValue={
-                        EVENT_KEYS.includes(initialType as (typeof EVENT_KEYS)[number])
-                          ? initialType!
-                          : undefined
-                      }
+                      key={initialType}
+                      defaultValue={getService(initialType) ? initialType : ""}
                       className="w-full border-b border-line bg-transparent py-3 text-ink outline-none transition-colors focus:border-ink"
                     >
-                      {EVENT_KEYS.map((key) => (
-                        <option key={key} value={key} className="bg-paper text-ink">
-                          {t(`eventTypes.${key}`)}
+                      <option value="" disabled className="bg-paper text-ink">
+                        {t("choose")}
+                      </option>
+                      {SERVICES.map((svc) => (
+                        <option key={svc.slug} value={svc.slug} className="bg-paper text-ink">
+                          {serviceName(svc, locale)}
                         </option>
                       ))}
+                      <option value="other" className="bg-paper text-ink">
+                        {t("eventTypes.other")}
+                      </option>
                     </select>
                   </div>
                   <Field
@@ -303,7 +260,7 @@ export function ContactForm({
                     <button
                       type="submit"
                       value="whatsapp"
-                      className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 text-sm font-medium text-white transition hover:brightness-105"
+                      className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-mocha px-6 text-sm font-medium text-bone transition hover:bg-espresso"
                     >
                       <WhatsappIcon />
                       {t("sendWhatsapp")}
@@ -323,85 +280,6 @@ export function ContactForm({
         </div>
       </section>
     </div>
-  );
-}
-
-/** Compact inquire fragment for the landing page */
-export function InquireTeaser({
-  imageUrl,
-  imageAlt,
-}: {
-  imageUrl: string;
-  imageAlt: string;
-}) {
-  const t = useTranslations("home");
-  const tc = useTranslations("contact");
-  const brand = useBrand();
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  // The lens opens to a full frame as the section scrolls in.
-  const radius = useTransform(scrollYProgress, [0.1, 0.5], reduce ? [71, 71] : [16, 71]);
-  const clipPath = useMotionTemplate`circle(${radius}% at 50% 50%)`;
-
-  return (
-    <section ref={ref} className="on-ink grid overflow-hidden bg-[#161613] text-[#efeae4] md:min-h-[80svh] md:grid-cols-2">
-      <motion.div
-        style={{ clipPath }}
-        className="relative aspect-[4/3] md:order-2 md:aspect-auto"
-      >
-        <Image
-          src={imageUrl}
-          alt={imageAlt}
-          fill
-          className="object-cover object-[55%_50%]"
-          sizes="(max-width:768px) 100vw, 50vw"
-        />
-      </motion.div>
-
-      <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-16">
-        <Reveal>
-          <p className="text-sm text-white/65">
-            {tc("title")}
-          </p>
-          <ScrollWords
-            text={t("inquireHeadline")}
-            className="mt-5 max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(2rem,8vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:mt-6"
-          />
-          <p className="mt-4 max-w-md font-[family-name:var(--font-heading)] text-lg  text-white/75 sm:mt-5 sm:text-xl md:text-2xl">
-            {t("inquireSub")}
-          </p>
-          <div className="mt-8 flex w-full flex-col gap-4 sm:mt-12 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
-            {brand.whatsapp ? (
-              <a
-                href={whatsappUrl(brand.whatsapp, tc("compose.quick", { studio: brand.studioName }))}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 text-sm font-medium text-white transition hover:brightness-105 sm:w-auto"
-              >
-                <WhatsappIcon />
-                {tc("chatWhatsapp")}
-              </a>
-            ) : null}
-            <Link
-              href="/contact"
-              className="btn-line btn-line-light w-full justify-center sm:w-auto"
-            >
-              {t("ctaSecondary")}
-            </Link>
-            <a
-              href={`mailto:${brand.email}`}
-              className="btn-ghost justify-center text-white sm:justify-start"
-            >
-              {brand.email}
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </section>
   );
 }
 

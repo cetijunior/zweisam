@@ -5,7 +5,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useBrand } from "@/components/brand/BrandProvider";
-import { DrawLine, Reveal } from "@/components/motion/primitives";
+import { Reveal } from "@/components/motion/primitives";
 import { whatsappUrl } from "@/lib/contact";
 
 const spring = { stiffness: 160, damping: 18, mass: 0.6 };
@@ -73,12 +73,9 @@ export function BusinessCard() {
     <section id="card" className="scroll-mt-16 overflow-hidden border-t border-line bg-paper-elevated py-8 md:py-14">
       <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 md:gap-12 md:grid-cols-12 md:px-8">
         <Reveal className="order-2 md:order-none md:col-span-4">
-          <p className="mb-3 text-sm text-muted">{t("eyebrow")}</p>
-          <h2 className="font-[family-name:var(--font-heading)] text-[1.85rem] font-medium leading-[1.08] tracking-tight sm:text-3xl md:text-5xl">
+          <h2 className="display text-[clamp(2.6rem,4.4vw,4.6rem)]">
             {t("title")}
           </h2>
-          <DrawLine className="mt-6 hidden max-w-16 md:block" />
-          <p className="mt-4 text-base leading-relaxed text-ink-soft md:mt-6">{t("body")}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8">
             <button type="button" onClick={download} className="btn-line">
               {t("save")} ↓

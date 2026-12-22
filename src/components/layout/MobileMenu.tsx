@@ -2,9 +2,7 @@
 
 import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import { useBrand } from "@/components/brand/BrandProvider";
-import { goldenWindows } from "@/components/features/GoldenHour";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { formatPhone, whatsappUrl } from "@/lib/contact";
@@ -18,22 +16,6 @@ const rise = (delay: number) => ({
 });
 
 type NavLink = { href: "/work" | "/services" | "/about" | "/contact"; label: string };
-
-/** Live "golden hour in …" line for the menu tile; recomputed every minute. */
-function useGoldenLabel() {
-  const t = useTranslations("golden");
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(id);
-  }, []);
-  const next = goldenWindows(now)[0];
-  if (!next) return { live: false, label: "" };
-  const live = next.start <= now;
-  const mins = Math.max(0, Math.round(((live ? next.end : next.start) - now) / 60_000));
-  const time = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
-  return { live, label: live ? t("now", { time }) : t("next", { time }) };
-}
 
 function Icon({ name }: { name: "instagram" | "tiktok" | "mail" | "phone" }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, "aria-hidden": true } as const;
@@ -66,7 +48,7 @@ function Icon({ name }: { name: "instagram" | "tiktok" | "mail" | "phone" }) {
   );
 }
 
-/** Full-screen phone menu: pages, the interactive features, then every way to reach the studio. */
+/** Full-screen phone menu: pages, then every way to reach the studio. */
 export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () => void }) {
   const t = useTranslations("menu");
   const tNav = useTranslations("nav");
@@ -74,13 +56,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
   const pathname = usePathname();
   const locale = useLocale();
   const otherLocale = locale === "de" ? "en" : "de";
-  const golden = useGoldenLabel();
 
-  const features = [
-    { href: "/#finder", eyebrow: t("finderEyebrow"), title: t("finderTitle") },
-    { href: "/#craft", eyebrow: t("goldenEyebrow"), title: golden.label || t("goldenTitle"), golden: true },
-    { href: "/contact#card", eyebrow: t("cardEyebrow"), title: t("cardTitle") },
-  ];
   const socials = [
     brand.instagram ? { href: brand.instagram, label: "Instagram", icon: "instagram" as const } : null,
     brand.tiktok ? { href: brand.tiktok, label: "TikTok", icon: "tiktok" as const } : null,
@@ -107,41 +83,14 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
                 aria-current={active ? "page" : undefined}
                 className="group flex items-baseline gap-4 border-b border-line py-3.5"
               >
-                <span className="w-6 text-[0.62rem] tabular-nums tracking-[0.2em] text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={`font-[family-name:var(--font-heading)] text-[2rem] font-medium leading-none tracking-tight ${active ? "" : "text-ink/80"}`}>
+                <span className={`display text-[2.7rem] ${active ? "underline decoration-1 underline-offset-8" : ""}`}>
                   {link.label}
                 </span>
-                {active ? (
-                  <span className="ml-auto font-[family-name:var(--font-heading)] text-lg  text-accent">●</span>
-                ) : (
-                  <span aria-hidden className="ml-auto text-muted transition-transform group-active:translate-x-1">→</span>
-                )}
               </Link>
             </motion.div>
           );
         })}
       </nav>
-
-      <motion.div {...rise(0.35)} className="mt-7">
-        <p className="px-5 text-sm text-muted">{t("discover")}</p>
-        <div className="h-scroll mt-3 px-5">
-          {features.map((f) => (
-            <Link
-              key={f.href}
-              href={f.href}
-              onClick={onClose}
-              className="flex w-[62vw] max-w-[240px] shrink-0 flex-col justify-between gap-6 rounded-2xl border border-line bg-paper-elevated p-4"
-            >
-              <span className="flex items-center gap-2 text-sm text-muted">
-                {f.eyebrow}
-              </span>
-              <span className="font-[family-name:var(--font-heading)] text-xl  leading-snug">{f.title}</span>
-            </Link>
-          ))}
-        </div>
-      </motion.div>
 
       <motion.div {...rise(0.45)} className="mt-7 px-5">
         <p className="text-sm text-muted">{t("contact")}</p>
@@ -150,7 +99,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
             href={whatsappUrl(brand.whatsapp, t("waText", { studio: brand.studioName }))}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 flex min-h-12 items-center justify-between rounded-full bg-[#25D366] px-5 text-sm font-medium text-white"
+            className="mt-3 flex min-h-12 items-center justify-between bg-mocha px-5 text-sm font-medium text-bone"
           >
             WhatsApp · {formatPhone(brand.whatsapp)}
             <span aria-hidden>→</span>
@@ -158,13 +107,13 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
         ) : null}
         <div className="mt-2 grid gap-2">
           {brand.email ? (
-            <a href={`mailto:${brand.email}`} className="flex min-h-11 items-center gap-3 rounded-full border border-line px-5 text-sm">
+            <a href={`mailto:${brand.email}`} className="flex min-h-11 items-center gap-3 border border-line px-5 text-sm">
               <Icon name="mail" />
               <span className="truncate">{brand.email}</span>
             </a>
           ) : null}
           {brand.phone ? (
-            <a href={`tel:+${brand.phone.replace(/\D/g, "")}`} className="flex min-h-11 items-center gap-3 rounded-full border border-line px-5 text-sm">
+            <a href={`tel:+${brand.phone.replace(/\D/g, "")}`} className="flex min-h-11 items-center gap-3 border border-line px-5 text-sm">
               <Icon name="phone" />
               {formatPhone(brand.phone)}
             </a>
@@ -179,7 +128,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
                 target="_blank"
                 rel="noreferrer"
                 aria-label={s.label}
-                className="flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm"
+                className="flex h-11 items-center gap-2 border border-line px-4 text-sm"
               >
                 <Icon name={s.icon} />
                 {s.icon === "instagram" && brand.handle ? `@${brand.handle.replace(/^@/, "")}` : s.label}
@@ -201,7 +150,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
             href={pathname}
             locale={otherLocale}
             onClick={onClose}
-            className="rounded-full border border-line px-3 py-1.5 text-sm"
+            className="border border-line px-3 py-1.5 text-sm"
           >
             {otherLocale === "de" ? "Deutsch" : "English"}
           </Link>

@@ -17,16 +17,17 @@
   "home": {
     "cta": "View work",
     "ctaSecondary": "Inquire",
-    "viewAllWork": "View all work",
     "aboutCta": "More about us",
-    "inquireHeadline": "Ready for your next celebration?",
-    "inquireSub": "Small gatherings. Real moments. We’re here.",
-    "kicker": "Photographer in Berlin",
+    "inquireHeadline": "When’s the party?",
     "nextPhoto": "Next photo",
     "pause": "Pause photos",
     "play": "Play photos",
-    "storyCta": "See the story",
-    "storiesTitle": "Days that stayed with us"
+    "inquireForm": "Send an inquiry",
+    "doorsTitle": "What we photograph",
+    "photos": "photos",
+    "firstTitle": "Be our first.",
+    "firstBody": "These occasions are still missing from our portfolio. Yours becomes the first picture.",
+    "firstCta": "Still open"
   },
   "work": {
     "title": "Work",
@@ -34,26 +35,11 @@
     "empty": "No images in this category yet.",
     "us": "And who is behind the camera?",
     "usCta": "Meet us",
-    "filter": "Filter photos",
-    "intro": "Real shoots, real people. Pick a story or browse every photo."
+    "filter": "Filter photos"
   },
   "about": {
     "title": "About",
     "cta": "Send an inquiry",
-    "values": {
-      "v1": {
-        "label": "Close",
-        "text": "We stay close to the moment — unposed, warm, eye-level."
-      },
-      "v2": {
-        "label": "Light",
-        "text": "Natural light, quiet composition, images that breathe."
-      },
-      "v3": {
-        "label": "Celebration",
-        "text": "From gender reveals to kids’ parties — the gatherings in between."
-      }
-    },
     "strip": "In front of the camera for once"
   },
   "contact": {
@@ -73,11 +59,6 @@
     "labelLocation": "Location",
     "labelSocial": "Social",
     "eventTypes": {
-      "couples": "Couple session",
-      "gender-reveal": "Gender reveal",
-      "birthdays": "Birthday",
-      "kids": "Kids party",
-      "gatherings": "Gathering",
       "other": "Other"
     },
     "error": "Something went wrong. Please try again or email us directly.",
@@ -98,7 +79,8 @@
       "greeting": "Hi {studio}! New inquiry via the website:",
       "subject": "Inquiry: {event}",
       "quick": "Hi {studio}! I'd like to ask about a shoot."
-    }
+    },
+    "choose": "Please choose"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -116,112 +98,24 @@
   },
   "services": {
     "eyebrow": "Services",
-    "title": "What we can photograph for you",
-    "intro": "Every session is shaped around your day. These are starting points — tell us what you have in mind and we’ll put together an offer.",
-    "cta": "Ask for availability",
-    "onRequest": "Price on request",
-    "items": {
-      "couples": {
-        "title": "Couple session",
-        "text": "A relaxed walk through your favourite corner of Berlin — golden hour, quiet streets or your own home.",
-        "points": [
-          "1–2 hours",
-          "Location of your choice",
-          "Edited online gallery"
-        ]
-      },
-      "reveal": {
-        "title": "Gender reveal",
-        "text": "The build-up, the moment, the reactions. We stay in the background and catch every face.",
-        "points": [
-          "Before, during & after",
-          "Family and guest portraits",
-          "Quick sneak peek"
-        ]
-      },
-      "party": {
-        "title": "Birthdays & kids parties",
-        "text": "Candles, cake, chaos and joy — documented honestly, with patience for the little ones.",
-        "points": [
-          "2–4 hours",
-          "Indoor or outdoor",
-          "Candid & group photos"
-        ]
-      },
-      "gathering": {
-        "title": "Gatherings",
-        "text": "Family brunches, engagements, small get-togethers — the in-between celebrations that deserve to be remembered.",
-        "points": [
-          "Flexible duration",
-          "Details & atmosphere",
-          "Print-ready files"
-        ]
-      }
-    },
-    "indexTitle": "Photography for every celebration in Berlin",
-    "indexIntro": "From proposals to kids' parties – {count} occasions we photograph across all of Berlin's districts. Pick yours to see what's included, typical locations and answers to common questions.",
+    "title": "What are you celebrating?",
     "metaIndex": "Celebration photographer in Berlin: couples, gender reveals, birthdays, kids' parties, christenings, henna nights and more.",
-    "allServices": "All {count} services",
     "includes": "What's included",
     "spots": "Popular spots",
     "faq": "Good to know",
     "related": "Related services",
     "areasTitle": "Where we photograph",
     "areasBody": "We travel to every Berlin district and the surrounding area – no travel fee within Berlin.",
-    "ctaTitle": "Planning something?",
-    "ctaBody": "Message us on WhatsApp with your date and idea – we usually reply within 24 hours.",
     "ctaWhatsapp": "Ask on WhatsApp",
-    "ctaForm": "Send an inquiry",
     "home": "Home",
     "work": "See our work",
     "photographer": "Photographer in Berlin",
     "waText": "Hi {studio}! I'm interested in: {service}.",
-    "guide": "Guide",
     "guides": "Guides: common questions",
     "sources": "Sources",
-    "expectEyebrow": "What to expect",
-    "expectTitle": "{service}: what it looks like with us"
-  },
-  "process": {
-    "eyebrow": "How it works",
-    "title": "From first message to final gallery",
-    "steps": {
-      "s1": {
-        "title": "Tell us about it",
-        "text": "Send a short inquiry with date, place and occasion. We answer personally, usually within 24 hours."
-      },
-      "s2": {
-        "title": "We plan together",
-        "text": "A quick call or chat about mood, timing and the people who matter. No stiff posing, promise."
-      },
-      "s3": {
-        "title": "The day itself",
-        "text": "We arrive early, stay unobtrusive and let the moments happen — you just celebrate."
-      },
-      "s4": {
-        "title": "Your gallery",
-        "text": "A curated, edited online gallery to download, share and print — delivered within about two weeks."
-      }
-    },
-    "demo": {
-      "online": "online",
-      "msg1": "Hi! We're planning a gender reveal on 14 June in Treptower Park 🎈",
-      "msg2": "How lovely! We're free that day. Afternoon or golden hour?",
-      "msg3": "Golden hour sounds perfect ✨",
-      "planTitle": "Your shoot plan",
-      "planDate": "Date",
-      "planDateValue": "Sat, 14 June",
-      "planPlace": "Place",
-      "planPlaceValue": "Treptower Park",
-      "planLight": "Light",
-      "planLightValue": "Golden hour · 20:40",
-      "planWho": "Who",
-      "planWhoValue": "Couple + 12 guests",
-      "mood": "Moodboard",
-      "galleryTitle": "Anna & Jonas – Reveal",
-      "download": "Download all",
-      "galleryMeta": "148 edited photos · delivered in 12 days"
-    }
+    "firstLabel": "No photo yet. Yours becomes the first.",
+    "details": "Good to know",
+    "ctaRequest": "Inquire"
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -288,65 +182,6 @@
     "decline": "Decline",
     "settings": "Cookie settings"
   },
-  "finder": {
-    "eyebrow": "Shoot finder",
-    "title": "Which shoot fits you?",
-    "intro": "Three quick taps and we'll point you to the session that fits your occasion – with a WhatsApp message already written for you.",
-    "back": "Back",
-    "restart": "Start over",
-    "resultEyebrow": "Our suggestion",
-    "alsoFits": "Also a good fit",
-    "details": "See what's included",
-    "whatsapp": "Ask about this on WhatsApp",
-    "waText": "Hi {studio}! The shoot finder suggested: {service}. ({answers}) Do you have a date free?",
-    "occasion": {
-      "q": "What are you celebrating?",
-      "options": {
-        "love": "Love – the two of us",
-        "baby": "A baby on the way or a new one",
-        "party": "A party",
-        "milestone": "A milestone or ceremony",
-        "justUs": "No reason, just photos"
-      }
-    },
-    "who": {
-      "q": "Who'll be in front of the camera?",
-      "options": {
-        "two": "Just two of us",
-        "family": "Family & kids",
-        "friends": "A group of friends",
-        "crowd": "Lots of guests"
-      }
-    },
-    "mood": {
-      "q": "What should it feel like?",
-      "options": {
-        "golden": "Calm, warm, golden light",
-        "playful": "Playful and a bit wild",
-        "evening": "Elegant evening atmosphere",
-        "secret": "A surprise – nobody knows"
-      }
-    }
-  },
-  "golden": {
-    "eyebrow": "Golden hour in Berlin",
-    "now": "Golden hour now – {time} left",
-    "next": "Next golden hour in {time}",
-    "morning": "Morning",
-    "evening": "Evening",
-    "nowLabel": "Now",
-    "loading": "Checking the sun…",
-    "note": "Calculated live for Berlin. Most of our outdoor sessions are timed around this light."
-  },
-  "craft": {
-    "eyebrow": "How we work",
-    "title": "Good light, honest moments, a careful edit",
-    "raw": "Straight from camera",
-    "edit": "Our edit",
-    "sliderLabel": "Drag to compare the unedited and edited photo",
-    "editBody": "Drag the line: every image is edited by hand – warm, natural skin tones, nothing plastic.",
-    "lightBody": "We plan outdoor shoots around golden hour, when Berlin's light is softest. Here's when it happens next."
-  },
   "card": {
     "eyebrow": "Keep in touch",
     "title": "Our card, in your pocket",
@@ -362,10 +197,6 @@
   },
   "menu": {
     "discover": "Try it",
-    "finderEyebrow": "Shoot finder",
-    "finderTitle": "Which shoot fits you?",
-    "goldenEyebrow": "Golden hour",
-    "goldenTitle": "Berlin's best light",
     "cardEyebrow": "Our card",
     "cardTitle": "Save us to your contacts",
     "contact": "Get in touch",

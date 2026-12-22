@@ -70,7 +70,7 @@ export function Lightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-[#0d0c0b]/[0.97] text-white"
+          className="fixed inset-0 z-[100] flex flex-col bg-[#0d0c0b]/[0.97] text-bone"
           onClick={() => onChange(null)}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
@@ -84,7 +84,7 @@ export function Lightbox({
             className="flex items-center justify-between px-5 py-3 md:px-8"
             style={{ paddingTop: "calc(0.75rem + var(--safe-top))" }}
           >
-            <p className="text-sm text-white/60 tabular-nums">
+            <p className="text-sm text-bone/60 tabular-nums">
               {String((index ?? 0) + 1).padStart(2, "0")} {t("of")}{" "}
               {String(count).padStart(2, "0")}
             </p>
@@ -92,7 +92,7 @@ export function Lightbox({
               ref={closeRef}
               type="button"
               onClick={() => onChange(null)}
-              className="min-h-11 min-w-11 text-sm text-white/70 hover:text-white"
+              className="min-h-11 min-w-11 text-sm text-bone/70 hover:text-bone"
             >
               {t("close")}
             </button>
@@ -135,14 +135,14 @@ export function Lightbox({
             onClick={(e) => e.stopPropagation()}
           >
             {item.caption ? (
-              <p className="font-[family-name:var(--font-heading)] text-sm font-medium">
+              <p className="heading text-sm font-medium">
                 {item.caption}
               </p>
             ) : null}
             {item.href ? (
               <Link
                 href={item.href}
-                className="btn-ghost text-[0.65rem] text-white/80"
+                className="btn-ghost text-[0.65rem] text-bone/80"
                 onClick={() => onChange(null)}
               >
                 {t("viewShoot")} →
@@ -172,7 +172,7 @@ function NavButton({
         e.stopPropagation();
         onClick();
       }}
-      className={`absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-white hover:text-white md:flex ${
+      className={`absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-bone/80 transition hover:border-white hover:text-bone md:flex ${
         side === "left" ? "left-4" : "right-4"
       }`}
     >

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/primitives";
-import { ServiceCard, ServiceCta } from "@/components/services/ServiceBits";
+import { ClosingCta } from "@/components/home/ClosingCta";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/StudioJsonLd";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -92,7 +92,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             <span className="mx-2">/</span>
             <span className="text-ink">{t("guide")}</span>
           </nav>
-          <h1 className="mt-6 font-[family-name:var(--font-heading)] text-[clamp(2rem,4.6vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+          <h1 className="mt-6 display text-[clamp(2.4rem,5vw,4.6rem)]">
             {text.title}
           </h1>
           <p className="mt-6 border-l-2 border-accent pl-5 text-base leading-relaxed text-ink md:text-lg">
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
         {text.sections.map((s) => (
           <section key={s.heading} className="mt-10">
-            <h2 className="font-[family-name:var(--font-heading)] text-xl font-medium md:text-2xl">{s.heading}</h2>
+            <h2 className="heading text-xl font-medium md:text-2xl">{s.heading}</h2>
             {s.paragraphs.map((p) => (
               <p key={p} className="mt-3 leading-relaxed text-ink-soft">{p}</p>
             ))}
@@ -120,7 +120,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         ))}
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl font-medium md:text-2xl">{t("faq")}</h2>
+          <h2 className="heading text-xl font-medium md:text-2xl">{t("faq")}</h2>
           {text.faq.map((f) => (
             <div key={f.q} className="mt-4 border-t border-line pt-4">
               <h3 className="font-medium">{f.q}</h3>
@@ -147,29 +147,18 @@ export default async function GuidePage({ params }: { params: Params }) {
         ) : null}
       </article>
 
-      <section className="mx-auto max-w-[1600px] px-5 py-12 md:px-8">
-        <h2 className="mb-5 text-sm text-muted">{t("related")}</h2>
-        <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+      <section className="px-5 pb-12 md:px-8">
+        <h2 className="sr-only">{t("related")}</h2>
+        <div className="flex flex-wrap gap-2">
           {services.map((s) => (
-            <ServiceCard
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              name={de ? s.nameDe : s.nameEn}
-              short={de ? s.shortDe : s.shortEn}
-            />
+            <Link key={s.slug} href={`/services/${s.slug}`} className="display bg-ink px-3 pb-2 pt-2.5 text-[clamp(1.3rem,2vw,2rem)] text-paper transition-colors hover:bg-accent">
+              {de ? s.nameDe : s.nameEn}
+            </Link>
           ))}
         </div>
       </section>
 
-      <ServiceCta
-        title={t("ctaTitle")}
-        body={t("ctaBody")}
-        whatsapp={settings.whatsapp}
-        waText={t("waText", { studio: settings.studioName, service: text.title })}
-        waLabel={t("ctaWhatsapp")}
-        formLabel={t("ctaForm")}
-        formHref={`/${loc}/contact`}
-      />
+      <ClosingCta waText={t("waText", { studio: settings.studioName, service: text.title })} />
     </>
   );
 }

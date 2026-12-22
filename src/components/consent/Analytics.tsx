@@ -74,22 +74,20 @@ export function Analytics() {
           <motion.div
             role="dialog"
             aria-label={t("title")}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
+            exit={{ opacity: 0, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 z-[90] mx-auto max-w-xl border border-line-strong bg-paper-elevated p-5 text-ink shadow-2xl shadow-black/20 md:inset-x-auto md:left-6 md:p-6"
-            style={{ bottom: "calc(0.75rem + var(--safe-bottom))" }}
+            className="dark fixed inset-x-0 bottom-0 z-[45] pb-[calc(0.75rem+var(--safe-bottom))] md:bottom-auto md:top-[calc(3.5rem+var(--safe-top))] md:pb-3 flex flex-col gap-3 bg-espresso px-5 pt-3 text-bone md:flex-row md:items-center md:justify-between md:gap-8 md:px-8"
           >
-            <p className="font-[family-name:var(--font-heading)] text-base font-medium">{t("title")}</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            <p className="text-xs leading-snug md:text-sm">
               {t("body")}{" "}
               <Link href="/datenschutz" className="underline underline-offset-2">
                 {t("more")}
               </Link>
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" onClick={() => decide("granted")} className="btn-line border-ink">
+            <div className="flex shrink-0 gap-2 [&>button]:!min-h-11 [&>button]:flex-1 [&>button]:!py-1.5 [&>button]:text-sm">
+              <button type="button" onClick={() => decide("granted")} className="btn-line">
                 {t("accept")}
               </button>
               <button type="button" onClick={() => decide("denied")} className="btn-line">

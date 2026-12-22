@@ -1,16 +1,10 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Soft section entrance — rises + clears as it enters */
+/** Section entrance — rises + clears as it enters */
 export function Reveal({
   children,
   className,
@@ -36,95 +30,6 @@ export function Reveal({
   );
 }
 
-/** Image reveals with clip wipe + slight scale settle */
-export function ImageReveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={`enter overflow-hidden ${className ?? ""}`}
-      initial={
-        reduce
-          ? false
-          : {
-              clipPath: "inset(14% 14% 14% 14%)",
-              opacity: 0.45,
-              scale: 1.06,
-            }
-      }
-      whileInView={{
-        clipPath: "inset(0% 0% 0% 0%)",
-        opacity: 1,
-        scale: 1,
-      }}
-      viewport={{ once: true, margin: "-6%" }}
-      transition={{ duration: 1.25, delay, ease }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** Scroll-linked parallax on an image layer */
-export function ParallaxFrame({
-  children,
-  className,
-  strength = 56,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  strength?: number;
-}) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduce ? [0, 0] : [strength, -strength],
-  );
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    reduce ? [1, 1, 1] : [1.08, 1.02, 1.08],
-  );
-
-  return (
-    <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
-      <motion.div
-        style={{ y, scale }}
-        className="h-full w-full will-change-transform"
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
-}
-
-/** Thin hairline that draws on scroll into view */
-export function DrawLine({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={`enter hairline ${className ?? ""}`}
-      initial={reduce ? false : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 1.15, ease }}
-    />
-  );
-}
-
 /** Load-time kinetic words (hero) */
 export function KineticWords({
   text,
@@ -140,13 +45,13 @@ export function KineticWords({
       <motion.span
         initial="hidden"
         animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.06 } } }}
+        variants={{ show: { transition: { staggerChildren: 0.09 } } }}
         className="inline"
       >
         {words.map((word, i) => (
           <span
             key={`${word}-${i}`}
-            className="-mb-[0.2em] inline-flex overflow-hidden pb-[0.2em] align-bottom"
+            className="-mb-[0.25em] -mt-[0.15em] inline-flex overflow-hidden pb-[0.25em] pt-[0.15em] align-bottom"
           >
             <motion.span
               className="enter inline-block"
@@ -155,7 +60,7 @@ export function KineticWords({
                 show: {
                   y: "0%",
                   opacity: 1,
-                  transition: { duration: 0.9, ease },
+                  transition: { duration: 1.2, ease },
                 },
               }}
             >
@@ -193,7 +98,7 @@ export function ScrollWords({
         {words.map((word, i) => (
           <span
             key={`${word}-${i}`}
-            className="-mb-[0.2em] inline-flex overflow-hidden pb-[0.2em] align-bottom"
+            className="-mb-[0.25em] -mt-[0.15em] inline-flex overflow-hidden pb-[0.25em] pt-[0.15em] align-bottom"
           >
             <motion.span
               className="enter inline-block"
@@ -202,7 +107,7 @@ export function ScrollWords({
                 show: {
                   y: "0%",
                   opacity: 1,
-                  transition: { duration: 0.85, ease },
+                  transition: { duration: 1.15, ease },
                 },
               }}
             >

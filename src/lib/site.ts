@@ -10,11 +10,11 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 /**
- * Branded 1200×630 link-preview image: the founders' portraits beside the tagline.
+ * Branded 1200×630 link-preview image: the studio name on sand between the founders' portraits.
  * /brand/ is served with an immutable one-year cache, so a new image needs a new filename.
  */
 export const DEFAULT_OG_IMAGE = {
-  url: "/brand/og-founders.jpg",
+  url: "/brand/og-card.jpg",
   width: 1200,
   height: 630,
   alt: "Klick Berlin — the two photographers behind the studio, portraits in Berlin",
