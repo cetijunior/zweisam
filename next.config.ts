@@ -19,15 +19,32 @@ const securityHeaders = [
 const LEGACY_HOSTS = ["zweisam-dusky.vercel.app", "klickberlin.vercel.app", "klickberlin.com"];
 const CANONICAL_ORIGIN = "https://www.klickberlin.com";
 
+/** Placeholder shoots removed on 30 Nov 2026; Google still asks for them, so they lead to the portfolio. */
+const REMOVED_SHOOTS = [
+  "golden-hour-at-tempelhofer-feld",
+  "summer-party-in-the-park",
+  "around-the-oberbaumbrucke",
+  "museum-island-gendarmenmarkt",
+  "sunday-by-the-spree",
+  "evening-light-in-tiergarten",
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return LEGACY_HOSTS.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host }],
-      destination: `${CANONICAL_ORIGIN}/:path*`,
-      permanent: true,
-    }));
+    return [
+      ...LEGACY_HOSTS.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      })),
+      {
+        source: `/:locale(de|en)/work/:slug(${REMOVED_SHOOTS.join("|")})`,
+        destination: "/:locale/work",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
