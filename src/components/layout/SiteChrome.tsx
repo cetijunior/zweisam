@@ -369,8 +369,7 @@ export function FloatingActions() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed right-4 z-40 flex flex-col items-end gap-2.5 md:right-6"
-          style={{ bottom: "calc(1rem + var(--safe-bottom))" }}
+          className="fixed right-4 z-40 flex flex-col items-end gap-2.5 bottom-[calc(1rem+max(var(--safe-bottom),var(--consent-h,0px)))] md:bottom-[calc(1rem+var(--safe-bottom))] md:right-6"
         >
           <button
             type="button"

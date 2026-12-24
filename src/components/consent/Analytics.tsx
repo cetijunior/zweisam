@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-MVTBXEQFV5";
@@ -27,6 +27,7 @@ export function Analytics() {
   const t = useTranslations("consent");
   const [choice, setChoice] = useState<Choice>(null);
   const [open, setOpen] = useState(false);
+  const banner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const c = readChoice();
@@ -37,6 +38,19 @@ export function Analytics() {
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
   }, []);
+
+  // On phones the banner lies along the bottom edge; buttons down there move up by its height.
+  useEffect(() => {
+    const el = banner.current;
+    if (!open || !el) return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty("--consent-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--consent-h");
+    };
+  }, [open]);
 
   function decide(c: "granted" | "denied") {
     try {
@@ -72,6 +86,7 @@ export function Analytics() {
       <AnimatePresence>
         {open ? (
           <motion.div
+            ref={banner}
             role="dialog"
             aria-label={t("title")}
             initial={{ opacity: 0, y: 0 }}

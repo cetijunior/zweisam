@@ -129,7 +129,7 @@ export function CardHero({ left, right, finale }: { left: HeroPhoto[]; right: He
           </motion.div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 p-3 md:hidden">
+        <div className="relative z-10 flex shrink-0 -translate-y-[var(--consent-h,0px)] items-center gap-3 bg-sand p-3 transition-transform duration-300 motion-reduce:transition-none md:hidden">
           <Link href="/contact" className="btn-solid flex-1">{t("ctaSecondary")}</Link>
           <Link href="/work" className="btn-line flex-1 whitespace-nowrap !px-3">{t("cta")}</Link>
           <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} label={paused ? t("play") : t("pause")} />
