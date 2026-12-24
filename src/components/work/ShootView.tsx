@@ -16,7 +16,7 @@ import {
   projectStory,
   projectTitle,
 } from "@/lib/data/selectors";
-import type { MediaItem, Project, SiteData } from "@/lib/data/types";
+import type { MediaItem, Project, PublicSiteData } from "@/lib/data/types";
 
 /** One photoshoot as a story: cover, details, full gallery, and the next shoot. */
 export function ShootView({
@@ -25,7 +25,7 @@ export function ShootView({
   media,
   next,
 }: {
-  data: SiteData;
+  data: PublicSiteData;
   project: Project;
   media: MediaItem[];
   next?: Project;

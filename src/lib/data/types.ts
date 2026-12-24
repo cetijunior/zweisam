@@ -91,6 +91,9 @@ export interface Inquiry {
   createdAt: string;
 }
 
+/** What a public page may hand to the browser: everything but the inquiries. */
+export type PublicSiteData = Omit<SiteData, "inquiries">;
+
 export interface SiteData {
   settings: SiteSettings;
   categories: Category[];

@@ -5,6 +5,7 @@ import type {
   Inquiry,
   MediaItem,
   Project,
+  PublicSiteData,
   SiteData,
   SiteSettings,
 } from "./types";
@@ -103,6 +104,12 @@ export async function readSiteData(): Promise<SiteData> {
     await writeSiteData(memoryCache);
     return memoryCache;
   }
+}
+
+/** For client components: their props end up in the page source, so inquiries must stay out. */
+export async function readPublicSiteData(): Promise<PublicSiteData> {
+  const { settings, categories, projects, media } = await readSiteData();
+  return { settings, categories, projects, media };
 }
 
 export async function writeSiteData(data: SiteData): Promise<void> {

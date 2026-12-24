@@ -23,7 +23,7 @@ import {
 } from "@/lib/data/selectors";
 import { useQueryParam } from "@/lib/useQueryParam";
 import { storyTone } from "@/lib/storyTones";
-import type { MediaItem, SiteData } from "@/lib/data/types";
+import type { MediaItem, PublicSiteData } from "@/lib/data/types";
 
 /** Takes one photo from each shoot in turn, so neighbouring photos differ. */
 function interleave(lists: MediaItem[][]) {
@@ -31,7 +31,7 @@ function interleave(lists: MediaItem[][]) {
   return Array.from({ length: longest }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat();
 }
 
-export function WorkGallery({ data }: { data: SiteData }) {
+export function WorkGallery({ data }: { data: PublicSiteData }) {
   const t = useTranslations("work");
   const locale = useLocale() as "de" | "en";
   const [lightbox, setLightbox] = useState<number | null>(null);

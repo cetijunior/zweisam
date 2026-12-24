@@ -45,7 +45,7 @@ supabase/migrations/  001_initial.sql, 002_seed.sql
 
 ```bash
 npm run dev    # /de and /dashboard (default password "studio")
-npm run build && npm run lint
+npm run build && npm run lint && npm test
 ```
 
 ## 5. Rules
@@ -53,6 +53,7 @@ npm run build && npm run lint
 - Every string exists in both DE and EN under `messages/`.
 - Production must set `DASHBOARD_PASSWORD`. Without it, login returns 503 (the "studio" default only works in dev).
 - New public pages: use `pageMetadata()` and add the path to `PUBLIC_PATHS`.
+- Pages that hand site data to client components use `readPublicSiteData()`: those props end up in the page source, and `readSiteData()` includes the inquiries.
 
 - A service counts as photographed only when a shoot lists it in `serviceSlugs` (dashboard: "Shown as an example of"). All others appear as empty "be our first" frames; never borrow photos for them. Home category doors appear by themselves once a category has photos.
 - Founder shoots carry `role: "founders"`: About and brand spots only, never the client portfolio. Photo categories come from `tagIds` per photo, else from the shoot.

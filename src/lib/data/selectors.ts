@@ -1,6 +1,6 @@
 import { createDefaultData } from "./defaults";
 import { SERVICES, type Service } from "@/lib/services";
-import type { Locale, MediaItem, Project, SiteData } from "./types";
+import type { Locale, MediaItem, Project, PublicSiteData, SiteData } from "./types";
 
 export function getTagline(settings: SiteData["settings"], locale: Locale) {
   return locale === "de" ? settings.taglineDe : settings.taglineEn;
@@ -44,7 +44,7 @@ export function mediaAlt(item: MediaItem, locale: Locale) {
 }
 
 export function getCover(
-  data: SiteData,
+  data: PublicSiteData,
   project: Project,
 ): MediaItem | undefined {
   if (project.coverMediaId) {
@@ -55,17 +55,17 @@ export function getCover(
     .sort((a, b) => a.sortOrder - b.sortOrder)[0];
 }
 
-export function getPublishedProjects(data: SiteData) {
+export function getPublishedProjects(data: PublicSiteData) {
   return data.projects
     .filter((p) => p.published)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function getFeaturedProjects(data: SiteData) {
+export function getFeaturedProjects(data: PublicSiteData) {
   return getPublishedProjects(data).filter((p) => p.featured);
 }
 
-export function getHeroImage(data: SiteData): MediaItem {
+export function getHeroImage(data: PublicSiteData): MediaItem {
   const featured = getFeaturedProjects(data)[0];
   if (featured) {
     const cover = getCover(data, featured);
@@ -86,13 +86,13 @@ export function projectSlug(project: Project) {
   return base || project.id;
 }
 
-export function getProjectBySlug(data: SiteData, slug: string) {
+export function getProjectBySlug(data: PublicSiteData, slug: string) {
   return getPublishedProjects(data).find(
     (p) => projectSlug(p) === slug || p.id === slug,
   );
 }
 
-export function getProjectMedia(data: SiteData, project: Project) {
+export function getProjectMedia(data: PublicSiteData, project: Project) {
   return data.media
     .filter((m) => m.projectId === project.id && m.published)
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -103,12 +103,12 @@ export function projectStory(project: Project, locale: Locale) {
 }
 
 /** Shoots of the two founders themselves. */
-export function getFounderProjects(data: SiteData) {
+export function getFounderProjects(data: PublicSiteData) {
   return getPublishedProjects(data).filter((p) => p.role === "founders");
 }
 
 /** Client work, largest story first. */
-export function getClientProjects(data: SiteData) {
+export function getClientProjects(data: PublicSiteData) {
   const size = (p: Project) => getProjectMedia(data, p).length;
   return getPublishedProjects(data)
     .filter((p) => p.role !== "founders")
@@ -116,7 +116,7 @@ export function getClientProjects(data: SiteData) {
 }
 
 /** A photo's own categories, or those of its shoot when it has none. */
-export function mediaCategoryIds(data: SiteData, item: MediaItem): string[] {
+export function mediaCategoryIds(data: PublicSiteData, item: MediaItem): string[] {
   if (item.tagIds?.length) return item.tagIds;
   return data.projects.find((p) => p.id === item.projectId)?.categoryIds ?? [];
 }
@@ -125,7 +125,7 @@ export function mediaCategoryIds(data: SiteData, item: MediaItem): string[] {
  * Real photos of a service: from the shoots listed as an example of it, narrowed
  * to its own category when the shoot has photos tagged that way.
  */
-export function serviceMedia(data: SiteData, service: Service) {
+export function serviceMedia(data: PublicSiteData, service: Service) {
   const cat = data.categories.find((c) => c.slug === service.category);
   const all = getPublishedProjects(data)
     .filter((p) => p.serviceSlugs?.includes(service.slug))
@@ -135,7 +135,7 @@ export function serviceMedia(data: SiteData, service: Service) {
 }
 
 /** Services with photos to show, and those still waiting for their first shoot. */
-export function splitServices(data: SiteData) {
+export function splitServices(data: PublicSiteData) {
   const shown = SERVICES.filter((s) => serviceMedia(data, s).length > 0);
   return { shown, open: SERVICES.filter((s) => !shown.includes(s)) };
 }
@@ -150,7 +150,7 @@ const SERVICE_COVERS: Record<string, string> = {
 };
 
 /** The photo that leads a service, or nothing when it has not been photographed yet. */
-export function serviceCover(data: SiteData, service: Service): MediaItem | undefined {
+export function serviceCover(data: PublicSiteData, service: Service): MediaItem | undefined {
   const own = serviceMedia(data, service);
   return own.find((m) => m.url === `/work/${SERVICE_COVERS[service.slug]}.jpg`) ?? own[0];
 }
@@ -167,7 +167,7 @@ const CATEGORY_COVERS: Record<string, { photo: string; strip: number }> = {
 };
 
 /** Categories that hold photos, in order. "Details" is a filter, not something people book. */
-export function categoryDoors(data: SiteData, locale: Locale) {
+export function categoryDoors(data: PublicSiteData, locale: Locale) {
   const client = new Set(getClientProjects(data).map((p) => p.id));
   const live = new Set(getPublishedProjects(data).map((p) => p.id));
   return [...data.categories]
@@ -240,6 +240,6 @@ export const FOUNDER_PHOTOS = {
   ],
 } as const;
 
-export function mediaByUrl(data: SiteData, url: string): MediaItem | undefined {
+export function mediaByUrl(data: PublicSiteData, url: string): MediaItem | undefined {
   return data.media.find((m) => m.url === url && m.published);
 }

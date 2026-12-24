@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { WorkGallery } from "@/components/work/WorkGallery";
-import { readSiteData } from "@/lib/data/store";
+import { readPublicSiteData } from "@/lib/data/store";
 import { getTagline } from "@/lib/data/selectors";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/site";
@@ -11,7 +11,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const data = await readSiteData();
+  const data = await readPublicSiteData();
   const { locale } = await params;
   const loc = locale as AppLocale;
   return pageMetadata({
@@ -30,7 +30,7 @@ export default async function WorkPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const data = await readSiteData();
+  const data = await readPublicSiteData();
 
   return <WorkGallery data={data} />;
 }

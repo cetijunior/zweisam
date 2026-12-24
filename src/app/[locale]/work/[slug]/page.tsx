@@ -14,11 +14,11 @@ import {
   projectStory,
   projectTitle,
 } from "@/lib/data/selectors";
-import { readSiteData } from "@/lib/data/store";
+import { readPublicSiteData } from "@/lib/data/store";
 import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
-  const data = await readSiteData();
+  const data = await readPublicSiteData();
   return [...getClientProjects(data), ...getFounderProjects(data)].map((p) => ({ slug: projectSlug(p) }));
 }
 
@@ -26,7 +26,7 @@ type Params = Promise<{ locale: string; slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const data = await readSiteData();
+  const data = await readPublicSiteData();
   const project = getProjectBySlug(data, slug);
   if (!project) return {};
   const loc = locale as AppLocale;
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ShootPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const data = await readSiteData();
+  const data = await readPublicSiteData();
   const project = getProjectBySlug(data, slug);
   if (!project) notFound();
   const media = getProjectMedia(data, project);
