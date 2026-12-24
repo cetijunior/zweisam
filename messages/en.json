@@ -12,7 +12,9 @@
     "privacy": "Privacy",
     "whatsapp": "Chat on WhatsApp",
     "backToTop": "Back to top",
-    "services": "Services"
+    "services": "Services",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   },
   "home": {
     "cta": "View work",
@@ -112,6 +114,7 @@
     "photographer": "Photographer in Berlin",
     "waText": "Hi {studio}! I'm interested in: {service}.",
     "guides": "Guides: common questions",
+    "guide": "Guide",
     "sources": "Sources",
     "firstLabel": "No photo yet. Yours becomes the first.",
     "details": "Good to know",

@@ -158,7 +158,11 @@ export default async function GuidePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <ClosingCta waText={t("waText", { studio: settings.studioName, service: text.title })} />
+      <ClosingCta
+        // Guide titles are questions, so the sentence needs no full stop of its own.
+        waText={t("waText", { studio: settings.studioName, service: text.title }).replace("?.", "?")}
+        type={guide.serviceSlugs[0]}
+      />
     </>
   );
 }

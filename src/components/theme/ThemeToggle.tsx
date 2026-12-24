@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/lib/useMounted";
 
@@ -10,11 +11,12 @@ export function ThemeToggle({
   className?: string;
   style?: React.CSSProperties;
 }) {
+  const t = useTranslations("nav");
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
 
   const isDark = mounted && resolvedTheme === "dark";
-  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+  const label = isDark ? t("toLight") : t("toDark");
 
   return (
     <button

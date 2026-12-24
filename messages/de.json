@@ -12,7 +12,9 @@
     "privacy": "Datenschutz",
     "whatsapp": "Auf WhatsApp schreiben",
     "backToTop": "Nach oben",
-    "services": "Leistungen"
+    "services": "Leistungen",
+    "toDark": "Dunkle Ansicht einschalten",
+    "toLight": "Helle Ansicht einschalten"
   },
   "home": {
     "cta": "Arbeit ansehen",
@@ -112,6 +114,7 @@
     "photographer": "Fotograf in Berlin",
     "waText": "Hallo {studio}! Ich interessiere mich für: {service}.",
     "guides": "Ratgeber: häufige Fragen",
+    "guide": "Ratgeber",
     "sources": "Quellen",
     "firstLabel": "Noch kein Foto. Eures wird das erste.",
     "details": "Gut zu wissen",
