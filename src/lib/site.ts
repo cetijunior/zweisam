@@ -52,7 +52,7 @@ export function pageMetadata({
   title: string;
   description: string;
   settings: SiteSettings;
-  image?: { url: string; alt: string };
+  image?: { url: string; alt: string; width: number; height: number };
   noindex?: boolean;
   keywords?: string[];
 }): Metadata {
@@ -74,7 +74,7 @@ export function pageMetadata({
       description,
       url: `/${locale}${path}`,
       locale: locale === "de" ? "de_DE" : "en_US",
-      images: [image ? { url: image.url, alt: image.alt } : DEFAULT_OG_IMAGE],
+      images: [image ?? DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",

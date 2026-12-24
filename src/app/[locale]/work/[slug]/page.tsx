@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       projectStory(project, loc) ||
       `${projectTitle(project, loc)} · ${project.location}`,
     settings: data.settings,
-    image: cover ? { url: cover.url, alt: mediaAlt(cover, loc) } : undefined,
+    image: cover ? { url: cover.url, alt: mediaAlt(cover, loc), width: cover.width, height: cover.height } : undefined,
   });
 }
 

@@ -98,7 +98,10 @@ export function ShootView({
         <div className="flex flex-col justify-center px-5 py-12 md:px-8 md:py-16">
           <Reveal>
             <p className="display text-[clamp(2.1rem,3.6vw,3.8rem)]">{t("cta")}</p>
-            <Link href="/contact" className="btn-solid mt-6">
+            <Link
+              href={project.serviceSlugs?.length ? { pathname: "/contact", query: { type: project.serviceSlugs[0] } } : "/contact"}
+              className="btn-solid mt-6"
+            >
               {t("ctaButton")}
             </Link>
           </Reveal>
