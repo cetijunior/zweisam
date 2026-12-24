@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 
 export interface LightboxItem {
@@ -28,41 +28,45 @@ export function Lightbox({
   onChange: (index: number | null) => void;
 }) {
   const t = useTranslations("lightbox");
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
   const item = index !== null ? items[index] : undefined;
   const count = items.length;
 
-  const go = useCallback(
-    (delta: number) => {
-      if (index === null || count === 0) return;
-      onChange((index + delta + count) % count);
-    },
-    [count, index, onChange],
-  );
+  function go(delta: number) {
+    if (index === null || count === 0) return;
+    onChange((index + delta + count) % count);
+  }
 
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape") onChange(null);
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "Tab" && dialogRef.current) keepFocusInside(dialogRef.current, e);
+  });
+
+  // Runs on opening and closing only, so changing the photo leaves the focus where it is.
+  const isOpen = index !== null;
   useEffect(() => {
-    if (index === null) return;
+    if (!isOpen) return;
     const prevFocus = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     document.body.style.overflow = "hidden";
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onChange(null);
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    }
-    window.addEventListener("keydown", onKey);
+    const handler = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", handler);
     return () => {
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", handler);
       document.body.style.overflow = "";
       prevFocus?.focus?.();
     };
-  }, [go, index, onChange]);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
       {item ? (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={item.alt}
@@ -153,6 +157,20 @@ export function Lightbox({
       ) : null}
     </AnimatePresence>
   );
+}
+
+/** Tab moves round inside the open viewer instead of into the page behind it. */
+function keepFocusInside(dialog: HTMLElement, e: KeyboardEvent) {
+  const stops = [...dialog.querySelectorAll<HTMLElement>("a[href], button")].filter(
+    (el) => getComputedStyle(el).display !== "none",
+  );
+  const first = stops[0];
+  const last = stops[stops.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey ? active === first : active === last) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
 }
 
 function NavButton({

@@ -55,9 +55,19 @@ export function SiteHeader() {
   }
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // The page behind the full-screen menu is out of reach until the menu closes.
+    const behind = document.querySelectorAll<HTMLElement>("#main, #main ~ footer");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    behind.forEach((el) => (el.inert = true));
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
