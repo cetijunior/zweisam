@@ -1,7 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { useMounted } from "@/lib/useMounted";
 import { useQueryParam } from "@/lib/useQueryParam";
 import { Link } from "@/i18n/navigation";
 import { useBrand } from "@/components/brand/BrandProvider";
@@ -26,8 +27,15 @@ export function ContactForm() {
   const locale = useLocale() as "de" | "en";
   const typeParam = useQueryParam("type") ?? "";
   const initialType = LEGACY_TYPES[typeParam] ?? typeParam;
-  const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
+  const [sent, setSent] = useState<{ via: "whatsapp" | "email"; subject: string; text: string } | null>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+  const mounted = useMounted();
   const hasWhatsapp = Boolean(brand.whatsapp);
+
+  // The note replaces a long form: bring it into view and have it read out.
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+  }, [sent]);
 
   /** Opens WhatsApp (primary) or the email app with the inquiry pre-written. */
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -52,17 +60,14 @@ export function ContactForm() {
       String(form.get("message") ?? ""),
     ].filter((l) => l !== null);
     const text = lines.join("\n").trim();
+    const subject = t("compose.subject", { event: eventLabel });
 
     if (via === "whatsapp") {
       window.open(whatsappUrl(brand.whatsapp, text), "_blank", "noopener");
     } else {
-      window.location.href = mailtoUrl(
-        brand.email,
-        t("compose.subject", { event: eventLabel }),
-        text,
-      );
+      window.location.href = mailtoUrl(brand.email, subject, text);
     }
-    setSentVia(via);
+    setSent({ via, subject, text });
 
     // Keep a copy in the dashboard too (best effort; needs a valid email).
     void fetch("/api/inquiries", {
@@ -128,20 +133,22 @@ export function ContactForm() {
 
         {/* Form */}
         <div className="md:col-span-6 md:col-start-7">
-          {sentVia ? (
+          {sent ? (
             <Reveal>
               <div
+                ref={sentRef}
+                tabIndex={-1}
                 role="status"
-                className="border border-line bg-paper-elevated px-8 py-14"
+                className="scroll-mt-24 border border-line bg-paper-elevated px-8 py-14 outline-none"
               >
                 <p className="heading text-3xl  text-ink">
-                  {sentVia === "whatsapp" ? t("openedWhatsapp") : t("openedEmail")}
+                  {sent.via === "whatsapp" ? t("openedWhatsapp") : t("openedEmail")}
                 </p>
                 <p className="mt-4 text-sm text-ink-soft">{t("notOpened")}</p>
                 <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
                   {hasWhatsapp ? (
                     <a
-                      href={whatsappUrl(brand.whatsapp)}
+                      href={whatsappUrl(brand.whatsapp, sent.text)}
                       target="_blank"
                       rel="noreferrer"
                       className="btn-ghost text-ink"
@@ -149,20 +156,22 @@ export function ContactForm() {
                       WhatsApp {formatPhone(brand.whatsapp)}
                     </a>
                   ) : null}
-                  <a href={`mailto:${brand.email}`} className="btn-ghost text-ink">
+                  <a href={mailtoUrl(brand.email, sent.subject, sent.text)} className="btn-ghost text-ink">
                     {brand.email}
                   </a>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSentVia(null)}
+                  onClick={() => setSent(null)}
                   className="mt-8 text-xs text-muted hover:text-ink"
                 >
                   ← {t("back")}
                 </button>
               </div>
             </Reveal>
-          ) : (
+          ) : null}
+          {/* Hidden rather than removed, so "back to the form" finds everything still filled in. */}
+          <div hidden={Boolean(sent)}>
             <Reveal delay={0.08}>
               <form
                 onSubmit={onSubmit}
@@ -211,7 +220,7 @@ export function ContactForm() {
                     label={t("eventDate")}
                     name="eventDate"
                     type="date"
-                    min={new Date().toISOString().slice(0, 10)}
+                    min={mounted ? new Date().toLocaleDateString("sv") : undefined}
                   />
                 </div>
                 <div>
@@ -276,7 +285,7 @@ export function ContactForm() {
                 </div>
               </form>
             </Reveal>
-          )}
+          </div>
         </div>
       </section>
     </div>
