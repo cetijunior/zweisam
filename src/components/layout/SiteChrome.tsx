@@ -17,6 +17,7 @@ import { Lockup } from "@/components/brand/Lockup";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { SERVICES, serviceName } from "@/lib/services";
 import { formatPhone } from "@/lib/contact";
+import { useMounted } from "@/lib/useMounted";
 
 /** Occasions with photos to show, linked from every page footer. */
 const FOOTER_SERVICES = [
@@ -205,7 +206,8 @@ export function SiteFooter() {
   const tc = useTranslations("consent");
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
-  const year = new Date().getFullYear();
+  // Filled in the browser: a year baked in at build time would no longer match after New Year.
+  const year = useMounted() ? `${new Date().getFullYear()} ` : "";
 
   return (
     <footer className="dark on-ink overflow-hidden bg-espresso text-bone">
@@ -318,7 +320,7 @@ export function SiteFooter() {
           style={{ paddingBottom: "var(--safe-bottom)" }}
         >
           <p>
-            © {year} {brand.studioName}. {t("rights")}
+            © {year}{brand.studioName}. {t("rights")}
           </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/impressum" className="hover:text-ink">
