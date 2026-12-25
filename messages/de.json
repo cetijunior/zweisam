@@ -125,7 +125,8 @@
     "details": "Gut zu wissen",
     "ctaRequest": "Anfragen",
     "metaEnd": "Fotografenpaar in Berlin, Antwort meist in 24 Stunden.",
-    "metaEndShort": "Fotografenpaar in Berlin."
+    "metaEndShort": "Fotografenpaar in Berlin.",
+    "breadcrumb": "Seitenpfad"
   },
   "faq": {
     "eyebrow": "FAQ",

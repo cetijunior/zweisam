@@ -84,8 +84,8 @@ export default async function GuidePage({ params }: { params: Params }) {
       />
 
       <article className="mx-auto max-w-3xl px-5 pb-12 pt-24 md:px-8 md:pt-36">
-        <Reveal>
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <Reveal now>
+          <nav aria-label={t("breadcrumb")} className="text-sm text-muted">
             <Link href="/" className="hover:text-ink">{t("home")}</Link>
             <span className="mx-2">/</span>
             <Link href="/services" className="hover:text-ink">{t("eyebrow")}</Link>

@@ -150,6 +150,13 @@ body {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: none; }
+}
+.word-rise {
+  animation: word-rise 1.2s var(--ease-out) backwards;
+}
 .hero-unveil {
   animation: hero-unveil 1.5s cubic-bezier(0.65, 0, 0.15, 1) backwards;
 }
@@ -171,6 +178,7 @@ body {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  .word-rise,
   .hero-unveil,
   .hero-rise {
     animation: none;

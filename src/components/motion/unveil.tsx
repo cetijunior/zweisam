@@ -4,17 +4,31 @@ import { motion, useReducedMotion } from "motion/react";
 
 export const calmEase = [0.65, 0, 0.15, 1] as const;
 
-/** A photo is unveiled from below while it settles into its frame. Slow and even. */
+/**
+ * A photo is unveiled from below while it settles into its frame. Slow and even.
+ * `now`: for the top of a page, in CSS from the first paint instead of when the scripts arrive.
+ */
 export function Unveil({
   children,
   className,
   delay = 0,
+  now = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  now?: boolean;
 }) {
   const reduce = useReducedMotion();
+  if (now) {
+    return (
+      <div className={className}>
+        <div className="hero-unveil relative h-full w-full overflow-hidden" style={{ animationDelay: `${delay}s` }}>
+          {children}
+        </div>
+      </div>
+    );
+  }
   // The wrapper is observed: a fully clipped element would never count as visible.
   return (
     <motion.div className={className} initial={reduce ? false : "closed"} whileInView="open" viewport={{ once: true, amount: 0.15 }}>

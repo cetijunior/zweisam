@@ -31,7 +31,7 @@ export function AboutContent({
       <section className="grid pt-[calc(3.5rem+var(--safe-top))] md:min-h-[100svh] md:grid-cols-2">
         <div className="grid grid-cols-2 md:order-2">
           {[left, right].map((p, i) => (
-            <Unveil key={p.src} delay={i * 0.15} className="relative h-[52svh] md:h-full">
+            <Unveil now key={p.src} delay={i * 0.15} className="relative h-[52svh] md:h-full">
               <Image src={p.src} alt={p.alt} fill priority sizes="(max-width:768px) 80vw, 50vw" className="object-cover" style={{ objectPosition: p.focus }} />
             </Unveil>
           ))}

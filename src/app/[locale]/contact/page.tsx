@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/site";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Faq } from "@/components/contact/Faq";
 import { BusinessCard } from "@/components/features/BusinessCard";
+import { serviceLinks } from "@/lib/services";
 import { readSiteData } from "@/lib/data/store";
 
 export async function generateMetadata({
@@ -35,7 +36,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <ContactForm />
+      <ContactForm services={serviceLinks(locale as AppLocale)} />
       <Faq />
       <BusinessCard />
     </>

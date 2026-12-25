@@ -34,7 +34,8 @@ export function PhotoRows({ media, onOpen }: { media: MediaItem[]; onOpen: (inde
             src={m.url}
             alt={mediaAlt(m, locale)}
             fill
-            sizes="(max-width:768px) 100vw, 45vw"
+            // Phones show two or three photos a row.
+            sizes="(max-width:768px) 50vw, 45vw"
             className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
           />
           </motion.span>

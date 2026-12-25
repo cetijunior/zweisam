@@ -12,8 +12,18 @@ import {
 import { baseMetadata, baseViewport, Document } from "@/components/layout/Document";
 import { routing } from "@/i18n/routing";
 import { readSiteData } from "@/lib/data/store";
+import { serviceLinks } from "@/lib/services";
 
 export const viewport = baseViewport;
+
+/** Occasions with photos to show, linked from every page footer. */
+const FOOTER_SERVICES = [
+  "paarshooting-berlin",
+  "gender-reveal-fotograf-berlin",
+  "familienshooting-berlin",
+  "babybauch-shooting-berlin",
+  "outdoor-fotoshooting-berlin",
+];
 
 /** Pages set their own title and description; these stand in where one has none, such as the 404 page. */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -54,7 +64,7 @@ export default async function LocaleLayout({
         <main id="main" tabIndex={-1} className="min-h-screen outline-none">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter services={serviceLinks(locale, FOOTER_SERVICES)} />
         <FloatingActions />
         <Analytics />
       </BrandProvider>

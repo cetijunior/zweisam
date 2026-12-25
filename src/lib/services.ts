@@ -94,7 +94,7 @@ export const SERVICES: Service[] = [
     bodyEn: "You said yes – now come the photos. An engagement shoot shows you exactly as you are right now: excited, in love, full of plans. Perfect for save-the-date cards and wedding websites.",
     includesDe: ["1–2 Stunden Shooting", "Hilfe bei der Ortswahl in Berlin", "Bilder auch im Querformat für Karten"],
     includesEn: ["1–2 hour session", "Help choosing a Berlin location", "Images in landscape for cards too"],
-    spots: ["Museumsinsel", "Gendarmenmarkt", ...PARKS.slice(0, 3)],
+    spots: ["Museumsinsel", "Gendarmenmarkt", "Tiergarten", "Tempelhofer Feld", "Treptower Park"],
     faqDe: { q: "Wann sollte das Verlobungsshooting stattfinden?", a: "Idealerweise 6–12 Monate vor der Hochzeit, damit die Bilder rechtzeitig für Save-the-Date-Karten fertig sind." },
     faqEn: { q: "When should we do the engagement shoot?", a: "Ideally 6–12 months before the wedding so the images are ready in time for save-the-date cards." },
     keywordsDe: ["Verlobungsshooting Berlin", "Engagement Shooting Berlin", "Save the Date Fotos Berlin"],
@@ -209,7 +209,7 @@ export const SERVICES: Service[] = [
     bodyEn: "Pregnancy is a short, special time. Maternity photos are loveliest between weeks 28 and 34. With partner, sibling or pet if you like – none of the studio stiffness.",
     includesDe: ["Ca. 1 Stunde in ruhigem Tempo", "Mit Partner und Familie möglich", "Outfit-Tipps vorab"],
     includesEn: ["About 1 hour at a gentle pace", "Partner and family welcome", "Outfit tips beforehand"],
-    spots: ["Zuhause", ...PARKS.slice(0, 3)],
+    spots: ["Zuhause", "Tiergarten", "Tempelhofer Feld", "Treptower Park"],
     faqDe: { q: "Wann ist der beste Zeitpunkt für Babybauchfotos?", a: "Meist zwischen der 28. und 34. Schwangerschaftswoche – der Bauch ist schön rund und es ist noch bequem." },
     faqEn: { q: "When is the best time for maternity photos?", a: "Usually between weeks 28 and 34 – the bump is round and it's still comfortable." },
     keywordsDe: ["Babybauch Shooting Berlin", "Schwangerschaftsfotos Berlin", "Babybauchfotograf Berlin"],
@@ -448,6 +448,14 @@ export const SERVICES: Service[] = [
 
 export function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
+}
+
+/** All that client components get to know about a service. */
+export type ServiceLink = { slug: string; name: string };
+
+/** Slug and name of every service, or of these ones in this order. */
+export function serviceLinks(locale: "de" | "en", slugs = SERVICES.map((s) => s.slug)): ServiceLink[] {
+  return slugs.map((slug) => ({ slug, name: serviceName(getService(slug)!, locale) }));
 }
 
 export function serviceName(s: Service, locale: "de" | "en") {

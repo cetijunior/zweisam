@@ -106,7 +106,7 @@ export default async function ServicePage({ params }: { params: Params }) {
 
       <section className="grid pt-[calc(3.5rem+var(--safe-top))] md:min-h-[88svh] md:grid-cols-2">
         {cover ? (
-          <Unveil className="relative h-[50svh] md:order-2 md:h-full">
+          <Unveil now className="relative h-[50svh] md:order-2 md:h-full">
             <Image src={cover.url} alt={`${mediaAlt(cover, loc)} – ${title}`} fill priority sizes="(max-width:768px) 130vw, 75vw" className="object-cover object-[50%_35%]" />
           </Unveil>
         ) : (

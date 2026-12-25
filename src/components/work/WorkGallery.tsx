@@ -104,7 +104,7 @@ export function WorkGallery({ data }: { data: PublicSiteData }) {
               style={{ background: tone.bg, color: tone.fg }}
             >
               <ViewTransition name={`cover-${p.id}`} share="cover" default="none">
-                <Unveil delay={i * 0.09} className="relative aspect-[4/5]">
+                <Unveil now delay={i * 0.09} className="relative aspect-[4/5]">
                   <Image
                     src={cover.url}
                     alt={mediaAlt(cover, locale)}

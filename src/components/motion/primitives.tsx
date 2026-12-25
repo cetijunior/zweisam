@@ -4,17 +4,20 @@ import { motion, useReducedMotion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Section entrance — rises + clears as it enters */
+/** Section entrance — rises + clears as it enters. `now`: at the top of a page, in CSS from the first paint. */
 export function Reveal({
   children,
   className,
   delay = 0,
+  now = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  now?: boolean;
 }) {
   const reduce = useReducedMotion();
+  if (now) return <div className={`hero-rise ${className ?? ""}`} style={{ animationDelay: `${delay}s` }}>{children}</div>;
   return (
     <motion.div
       className={`enter ${className ?? ""}`}
@@ -30,7 +33,7 @@ export function Reveal({
   );
 }
 
-/** Load-time kinetic words (hero) */
+/** The page headline, word by word. CSS only: it starts with the first paint, not when the scripts arrive. */
 export function KineticWords({
   text,
   className,
@@ -42,34 +45,17 @@ export function KineticWords({
 
   return (
     <h1 className={className}>
-      <motion.span
-        initial="hidden"
-        animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.09 } } }}
-        className="inline"
-      >
-        {words.map((word, i) => (
-          <span
-            key={`${word}-${i}`}
-            className="-mb-[0.25em] -mt-[0.15em] inline-flex overflow-hidden pb-[0.25em] pt-[0.15em] align-bottom"
-          >
-            <motion.span
-              className="enter inline-block"
-              variants={{
-                hidden: { y: "110%", opacity: 0 },
-                show: {
-                  y: "0%",
-                  opacity: 1,
-                  transition: { duration: 1.2, ease },
-                },
-              }}
-            >
-              {word}
-              {i < words.length - 1 ? "\u00A0" : ""}
-            </motion.span>
+      {words.map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          className="-mb-[0.25em] -mt-[0.15em] inline-flex overflow-hidden pb-[0.25em] pt-[0.15em] align-bottom"
+        >
+          <span className="word-rise inline-block" style={{ animationDelay: `${i * 0.09}s` }}>
+            {word}
+            {i < words.length - 1 ? "\u00A0" : ""}
           </span>
-        ))}
-      </motion.span>
+        </span>
+      ))}
     </h1>
   );
 }
@@ -82,7 +68,7 @@ export function ScrollWords({
 }: {
   text: string;
   className?: string;
-  as?: "h1" | "h2" | "h3" | "p";
+  as?: "h2" | "h3" | "p";
 }) {
   const words = text.split(" ");
 

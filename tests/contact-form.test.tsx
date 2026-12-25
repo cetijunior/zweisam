@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { serviceLinks } from "@/lib/services";
 import { messages, site, type Locale } from "./setup";
 
 const open = vi.fn();
@@ -12,7 +13,7 @@ beforeEach(() => {
 
 test.each<Locale>(["de", "en"])("an inquiry survives when WhatsApp does not open (%s)", async (locale) => {
   const m = messages[locale].contact;
-  render(site(<ContactForm />, locale));
+  render(site(<ContactForm services={serviceLinks(locale)} />, locale));
   const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label);
   fireEvent.change(field(m.name), { target: { value: "Mira & Tom" } });
   fireEvent.change(field(m.eventType), { target: { value: "gender-reveal-fotograf-berlin" } });

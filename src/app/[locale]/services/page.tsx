@@ -67,7 +67,7 @@ export default async function ServicesPage({ params }: { params: Params }) {
         {shown.map((s, i) => {
           const cover = serviceCover(data, s)!;
           return (
-            <ServiceTile key={s.slug} href={`/services/${s.slug}`} name={serviceName(s, loc)} src={cover.url} alt={mediaAlt(cover, loc)} delay={(i % 3) * 0.1} />
+            <ServiceTile key={s.slug} href={`/services/${s.slug}`} name={serviceName(s, loc)} src={cover.url} alt={mediaAlt(cover, loc)} delay={(i % 3) * 0.1} first={i === 0} now={i < 3} />
           );
         })}
       </div>

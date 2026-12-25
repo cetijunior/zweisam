@@ -6,11 +6,11 @@ import { useMounted } from "@/lib/useMounted";
 import { useQueryParam } from "@/lib/useQueryParam";
 import { Link } from "@/i18n/navigation";
 import { useBrand } from "@/components/brand/BrandProvider";
-import { getService, SERVICES, serviceName } from "@/lib/services";
+import type { ServiceLink } from "@/lib/services";
 import { formatPhone, mailtoUrl, whatsappUrl } from "@/lib/contact";
 import {
   Reveal,
-  ScrollWords,
+  KineticWords,
 } from "@/components/motion/primitives";
 
 /** Event types used in links before every service had its own entry. */
@@ -21,7 +21,7 @@ const LEGACY_TYPES: Record<string, string> = {
   kids: "kindergeburtstag-fotograf-berlin",
 };
 
-export function ContactForm() {
+export function ContactForm({ services }: { services: ServiceLink[] }) {
   const t = useTranslations("contact");
   const brand = useBrand();
   const locale = useLocale() as "de" | "en";
@@ -47,8 +47,7 @@ export function ContactForm() {
     if (form.get("company")) return; // honeypot
 
     const eventKey = String(form.get("eventType") ?? "other");
-    const service = getService(eventKey);
-    const eventLabel = service ? serviceName(service, locale) : t("eventTypes.other");
+    const eventLabel = services.find((s) => s.slug === eventKey)?.name ?? t("eventTypes.other");
     const date = String(form.get("eventDate") ?? "");
     const lines = [
       t("compose.greeting", { studio: brand.studioName }),
@@ -92,14 +91,14 @@ export function ContactForm() {
       <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-12 pt-20 md:grid-cols-12 md:gap-10 md:px-8 md:pb-16 md:pt-28">
         {/* Left panel */}
         <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
-          <Reveal>
-            <ScrollWords as="h1" text={t("subtitle")} className="display text-[clamp(2.7rem,4.8vw,5.4rem)]" />
+          <Reveal now>
+            <KineticWords text={t("subtitle")} className="display text-[clamp(2.7rem,4.8vw,5.4rem)]" />
             <p className="mt-4 flex items-center gap-2.5 text-sm text-muted">
               {t("response")}
             </p>
           </Reveal>
 
-          <Reveal delay={0.1} className="mt-6 space-y-5">
+          <Reveal now delay={0.1} className="mt-6 space-y-5">
             {hasWhatsapp ? (
               <div>
                 <p className="text-sm text-muted">
@@ -181,7 +180,7 @@ export function ContactForm() {
           ) : null}
           {/* Hidden rather than removed, so "back to the form" finds everything still filled in. */}
           <div hidden={Boolean(sent)}>
-            <Reveal delay={0.08}>
+            <Reveal now delay={0.08}>
               <form
                 onSubmit={onSubmit}
                 className="relative space-y-8 bg-paper-elevated px-5 py-8 md:px-10 md:py-12"
@@ -209,15 +208,15 @@ export function ContactForm() {
                       name="eventType"
                       required
                       key={initialType}
-                      defaultValue={getService(initialType) ? initialType : ""}
-                      className="w-full border-b border-line bg-transparent py-3 text-ink outline-none transition-colors focus:border-ink"
+                      defaultValue={services.some((s) => s.slug === initialType) ? initialType : ""}
+                      className="w-full border-b border-muted bg-transparent py-3 text-ink transition-colors focus:border-ink"
                     >
                       <option value="" disabled className="bg-paper text-ink">
                         {t("choose")}
                       </option>
-                      {SERVICES.map((svc) => (
+                      {services.map((svc) => (
                         <option key={svc.slug} value={svc.slug} className="bg-paper text-ink">
-                          {serviceName(svc, locale)}
+                          {svc.name}
                         </option>
                       ))}
                       <option value="other" className="bg-paper text-ink">
@@ -246,7 +245,7 @@ export function ContactForm() {
                     required
                     rows={6}
                     placeholder={t("messagePlaceholder")}
-                    className="w-full resize-none border-b border-line bg-transparent py-3 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
+                    className="w-full resize-none border-b border-muted bg-transparent py-3 text-ink transition-colors placeholder:text-muted focus:border-ink"
                   />
                 </div>
                 {/* Honeypot for bots; hidden from people and assistive tech */}
@@ -373,7 +372,7 @@ function Field({
         type={type}
         required={required}
         min={min}
-        className="w-full border-b border-line bg-transparent py-3 text-ink outline-none transition-colors focus:border-ink"
+        className="w-full border-b border-muted bg-transparent py-3 text-ink transition-colors focus:border-ink"
       />
     </div>
   );

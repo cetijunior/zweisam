@@ -15,19 +15,10 @@ import { useBrand } from "@/components/brand/BrandProvider";
 import { ConsentLink } from "@/components/consent/Analytics";
 import { Lockup } from "@/components/brand/Lockup";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { SERVICES, serviceName } from "@/lib/services";
+import type { ServiceLink } from "@/lib/services";
 import { formatPhone } from "@/lib/contact";
 import { useQuery } from "@/lib/useQueryParam";
 import { useMounted } from "@/lib/useMounted";
-
-/** Occasions with photos to show, linked from every page footer. */
-const FOOTER_SERVICES = [
-  "paarshooting-berlin",
-  "gender-reveal-fotograf-berlin",
-  "familienshooting-berlin",
-  "babybauch-shooting-berlin",
-  "outdoor-fotoshooting-berlin",
-].map((slug) => SERVICES.find((s) => s.slug === slug)!);
 
 export function SiteHeader() {
   const t = useTranslations("nav");
@@ -214,12 +205,12 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+/** `services` comes from the server: the catalogue with all its texts would weigh down every page. */
+export function SiteFooter({ services }: { services: ServiceLink[] }) {
   const t = useTranslations("footer");
   const tn = useTranslations("nav");
   const tc = useTranslations("consent");
   const brand = useBrand();
-  const locale = useLocale() as "de" | "en";
   // Filled in the browser: a year baked in at build time would no longer match after New Year.
   const year = useMounted() ? `${new Date().getFullYear()} ` : "";
 
@@ -256,13 +247,13 @@ export function SiteFooter() {
                 {t("services")}
               </p>
               <ul className="space-y-3.5 text-sm">
-                {FOOTER_SERVICES.map((svc) => (
+                {services.map((svc) => (
                   <li key={svc.slug}>
                     <Link
                       href={`/services/${svc.slug}`}
                       className="text-ink/80 hover:text-ink"
                     >
-                      {serviceName(svc, locale)}
+                      {svc.name}
                     </Link>
                   </li>
                 ))}
