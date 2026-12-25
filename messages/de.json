@@ -1,6 +1,6 @@
 {
   "nav": {
-    "work": "Arbeit",
+    "work": "Portfolio",
     "about": "Über uns",
     "contact": "Anfragen",
     "inquire": "Anfragen",
@@ -17,7 +17,7 @@
     "toLight": "Helle Ansicht einschalten"
   },
   "home": {
-    "cta": "Arbeit ansehen",
+    "cta": "Fotos ansehen",
     "ctaSecondary": "Anfragen",
     "aboutCta": "Mehr über uns",
     "inquireHeadline": "Wann feiert ihr?",
@@ -34,7 +34,7 @@
     "metaDescription": "Fotografenpaar in Berlin für Paarshootings, Gender Reveals, Familien- und Babybauchfotos und private Feiern. Natürlich, nah und ohne steifes Posieren."
   },
   "work": {
-    "title": "Arbeit",
+    "title": "Portfolio",
     "all": "Alle",
     "empty": "Noch keine Bilder in dieser Kategorie.",
     "us": "Und wer steht hinter der Kamera?",
@@ -93,13 +93,13 @@
     "explore": "Entdecken",
     "services": "Leistungen",
     "connect": "Kontakt",
-    "cta": "Erzähl uns von eurer Feier",
+    "cta": "Erzählt uns von eurer Feier",
     "studio": "Studio",
     "madeBy": "Made by"
   },
   "notFound": {
     "title": "Diese Seite gibt es nicht.",
-    "body": "Vielleicht wurde sie verschoben. Schau dir stattdessen unsere Arbeiten an.",
+    "body": "Vielleicht wurde sie verschoben. Schaut euch stattdessen unsere Fotos an.",
     "cta": "Zur Startseite"
   },
   "services": {
@@ -114,7 +114,7 @@
     "areasBody": "Wir kommen in jeden Berliner Bezirk und ins Umland – innerhalb Berlins ohne Anfahrtskosten.",
     "ctaWhatsapp": "Auf WhatsApp anfragen",
     "home": "Start",
-    "work": "Unsere Arbeiten ansehen",
+    "work": "Unsere Fotos ansehen",
     "photographer": "Fotograf in Berlin",
     "waText": "Hallo {studio}! Ich interessiere mich für: {service}.",
     "guides": "Ratgeber: häufige Fragen",
@@ -157,7 +157,7 @@
     }
   },
   "shoot": {
-    "back": "Alle Arbeiten",
+    "back": "Zum Portfolio",
     "photos": "{count} Fotos",
     "next": "Nächste Geschichte",
     "cta": "Wollt ihr so eine Geschichte?",

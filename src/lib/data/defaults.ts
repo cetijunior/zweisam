@@ -66,7 +66,7 @@ export function createDefaultData(): SiteData {
     cat("cat-gender", "gender-reveal", "Gender Reveal", "Gender Reveal", 2),
     cat("cat-family", "family", "Familie", "Family", 3),
     cat("cat-kids", "kids", "Baby & Kinder", "Baby & kids", 4),
-    cat("cat-gatherings", "gatherings", "Zusammenkünfte", "Gatherings", 5),
+    cat("cat-gatherings", "gatherings", "Feiern & Treffen", "Gatherings", 5),
     cat("cat-details", "details", "Details", "Details", 6),
     cat("cat-berlin", "berlin-night", "Berlin bei Nacht", "Berlin at night", 7),
     cat("cat-birthdays", "birthdays", "Geburtstage", "Birthdays", 8),
@@ -76,7 +76,7 @@ export function createDefaultData(): SiteData {
   const projects: SiteData["projects"] = [
     {
       id: "proj-1",
-      titleDe: "Gender Reveal Picknick im Park",
+      titleDe: "Gender-Reveal-Picknick im Park",
       titleEn: "Gender Reveal Picnic in the Park",
       location: "Berlin",
       date: "2026-10-05",
