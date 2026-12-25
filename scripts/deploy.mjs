@@ -108,6 +108,10 @@ for (const file of readdirSync(".next/server/app", { recursive: true })) {
     cpSync(from, `${PAGES}/${data[1]}/_rsc.txt`);
   }
 }
+// robots.txt, sitemap.xml, icons and the like: also made at build time, also sent by worker.ts.
+for (const file of readdirSync(".next/server/app")) {
+  if (file.endsWith(".body")) cpSync(`.next/server/app/${file}`, `${BUILD}/assets/cdn-cgi/_files/${file.slice(0, -5)}.txt`);
+}
 console.log(`[deploy] ${pages} prebuilt pages`);
 
 // To try the Worker locally: node scripts/deploy.mjs --build-only, then

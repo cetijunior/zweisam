@@ -1,6 +1,8 @@
 // Entry Worker: sits in front of the OpenNext worker to keep Next.js SSR off the free-tier CPU budget.
-// 1. Scanner/probe paths get a cheap 404 and never reach Next.
+// 1. Scanner/probe paths get a cheap 404 and never reach Next. So does every other address with a dot in it that is
+//    not a file of the site: pages never have one, and scanners invent new names every day.
 // 2. Prebuilt pages and their navigation data are sent as files (copied by scripts/deploy.mjs), without Next.js.
+//    So are robots.txt, sitemap.xml and the like, and "/" is sent to the visitor's language here.
 // 3. Resized photos are kept at the edge and in the browser.
 // 4. Anything else: anonymous public GET pages are cached at the edge for a few minutes.
 //
@@ -29,6 +31,36 @@ const PAGE_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
 };
 
+/** Files Next.js makes at build time (copied by scripts/deploy.mjs), by ending. */
+const FILE_TYPES: Record<string, string> = {
+  txt: "text/plain; charset=utf-8",
+  xml: "application/xml",
+  webmanifest: "application/manifest+json",
+  png: "image/png",
+  ico: "image/x-icon",
+};
+
+const notFound = () =>
+  new Response("Not found", {
+    status: 404,
+    headers: { "Cache-Control": "public, max-age=3600", "Content-Type": "text/plain" },
+  });
+
+/** The visitor's language, chosen as next-intl does (src/i18n/routing.ts): their last choice, then the browser's, then German. */
+function localeOf(request: Request): string {
+  const chosen = request.headers.get("cookie")?.match(/(?:^|;\s*)NEXT_LOCALE=(de|en)(?:;|$)/)?.[1];
+  if (chosen) return chosen;
+  const wanted = (request.headers.get("accept-language") ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, q] = part.trim().split(/;\s*q=/);
+      return { lang: tag.toLowerCase().split("-")[0], q: q === undefined ? 1 : Number(q) || 0 };
+    })
+    .filter((x) => x.q > 0 && (x.lang === "de" || x.lang === "en"))
+    .sort((a, b) => b.q - a.q);
+  return wanted[0]?.lang ?? "de";
+}
+
 interface ExecutionContext {
   waitUntil(promise: Promise<unknown>): void;
 }
@@ -37,18 +69,15 @@ interface Env {
   [key: string]: unknown;
 }
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (PROBE.test(url.pathname)) {
-      return new Response("Not found", {
-        status: 404,
-        headers: { "Cache-Control": "public, max-age=3600", "Content-Type": "text/plain" },
-      });
-    }
+    if (PROBE.test(url.pathname)) return notFound();
 
-    if (url.hostname === CANONICAL_HOST.slice(4)) {
+    // Cloudflare says how the visitor connected; url.protocol is not reliable in local runs.
+    const plainHttp = request.headers.get("cf-visitor")?.includes('"http"');
+    if (url.hostname === CANONICAL_HOST.slice(4) || (plainHttp && url.hostname === CANONICAL_HOST)) {
       url.hostname = CANONICAL_HOST;
       url.protocol = "https:";
       return Response.redirect(url.toString(), 308);
@@ -83,6 +112,38 @@ export default {
         return new Response(request.method === "HEAD" ? null : page.body, { headers });
       }
       await page.body?.cancel();
+    }
+
+    // The site's own files (/work, /_next/static, ...) are sent by Cloudflare before this Worker runs, so what gets here
+    // with a dot is either made by Next.js at build time or does not exist.
+    if (read && url.pathname.includes(".")) {
+      const type = FILE_TYPES[url.pathname.match(/^\/[\w-]+\.(\w+)$/)?.[1] ?? ""];
+      if (!type) return notFound();
+      const file = await (env.ASSETS as { fetch(r: string): Promise<Response> }).fetch(
+        `http://assets.local/cdn-cgi/_files${url.pathname}.txt`,
+      );
+      if (file.status !== 200) {
+        await file.body?.cancel();
+        return notFound();
+      }
+      const headers = new Headers(PAGE_HEADERS);
+      headers.set("Content-Type", type);
+      const etag = file.headers.get("etag");
+      if (etag) headers.set("ETag", etag);
+      const same = etag && request.headers.get("if-none-match") === etag;
+      if (same || request.method === "HEAD") {
+        await file.body?.cancel();
+        return new Response(null, { status: same ? 304 : 200, headers });
+      }
+      return new Response(file.body, { headers });
+    }
+
+    // "/" and addresses without a language: /contact -> /de/contact.
+    if (read && !request.headers.has("rsc") && !/^\/(de|en|api|dashboard|_next|cdn-cgi)(\/|$)/i.test(url.pathname) && !/.\/$|\/\//.test(url.pathname)) {
+      return new Response(null, {
+        status: 307,
+        headers: { ...PAGE_HEADERS, "Cache-Control": "private, no-store", Location: `/${localeOf(request)}${url.pathname === "/" ? "" : url.pathname}${url.search}` },
+      });
     }
 
     // Resized photos: resizing takes about a second, so each size and format is kept.
@@ -156,3 +217,5 @@ export default {
     return out;
   },
 };
+
+export default worker;
