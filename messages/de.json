@@ -29,7 +29,9 @@
     "photos": "Fotos",
     "firstTitle": "Seid die Ersten.",
     "firstBody": "Diese Anlässe fehlen noch in unserem Portfolio. Eurer wird das erste Bild.",
-    "firstCta": "Noch frei"
+    "firstCta": "Noch frei",
+    "metaTitle": "Fotograf in Berlin für Paare, Gender Reveals & Feiern",
+    "metaDescription": "Fotografenpaar in Berlin für Paarshootings, Gender Reveals, Familien- und Babybauchfotos und private Feiern. Natürlich, nah und ohne steifes Posieren."
   },
   "work": {
     "title": "Arbeit",
@@ -37,17 +39,20 @@
     "empty": "Noch keine Bilder in dieser Kategorie.",
     "us": "Und wer steht hinter der Kamera?",
     "usCta": "Uns kennenlernen",
-    "filter": "Fotos filtern"
+    "filter": "Fotos filtern",
+    "metaTitle": "Portfolio – Paare, Familien & Feiern in Berlin",
+    "metaDescription": "Echte Fotogeschichten aus Berlin: {stories} und mehr."
   },
   "about": {
     "title": "Über uns",
     "cta": "Anfrage senden",
-    "strip": "Diesmal vor der Kamera"
+    "strip": "Diesmal vor der Kamera",
+    "metaTitle": "Über uns – Fotografenpaar in Berlin"
   },
   "contact": {
     "title": "Anfragen",
     "subtitle": "Erzählt uns von eurer Feier.",
-    "intro": "Ob Paarshooting, Geburtstag oder Zusammenkunft — schreibt uns kurz, was ihr plant. Wir antworten persönlich.",
+    "intro": "Ob Paarshooting, Geburtstag oder Familienfest: Schreibt uns kurz, was ihr plant. Wir antworten meist innerhalb von 24 Stunden, auf Deutsch oder Englisch.",
     "name": "Name",
     "email": "E-Mail",
     "eventType": "Art der Feier",
@@ -82,7 +87,8 @@
       "subject": "Anfrage: {event}",
       "quick": "Hallo {studio}! Ich hätte gern Infos zu einem Shooting."
     },
-    "choose": "Bitte wählen"
+    "choose": "Bitte wählen",
+    "metaTitle": "Fotograf in Berlin anfragen"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
@@ -118,7 +124,9 @@
     "sources": "Quellen",
     "firstLabel": "Noch kein Foto. Eures wird das erste.",
     "details": "Gut zu wissen",
-    "ctaRequest": "Anfragen"
+    "ctaRequest": "Anfragen",
+    "metaEnd": "Fotografenpaar in Berlin, Antwort meist in 24 Stunden.",
+    "metaEndShort": "Fotografenpaar in Berlin."
   },
   "faq": {
     "eyebrow": "FAQ",

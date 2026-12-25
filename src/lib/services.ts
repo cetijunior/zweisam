@@ -11,6 +11,8 @@ export interface Service {
   /** Search-style headline, e.g. "Gender Reveal Fotograf in Berlin" */
   titleDe: string;
   titleEn: string;
+  /** Page title for search where people also look for another word than the headline's */
+  metaDe?: string;
   shortDe: string;
   shortEn: string;
   bodyDe: string;
@@ -66,6 +68,7 @@ export const SERVICES: Service[] = [
     nameEn: "Couple photoshoot",
     titleDe: "Paarshooting in Berlin",
     titleEn: "Couple photoshoot in Berlin",
+    metaDe: "Paarshooting in Berlin – natürliche Paarfotos",
     shortDe: "Entspannte Paarfotos an euren Lieblingsorten in Berlin – natürlich, nah und ohne steifes Posieren.",
     shortEn: "Relaxed couple photos at your favourite places in Berlin – natural, close and never stiff.",
     bodyDe: "Ob goldene Stunde im Tiergarten, Spaziergang am Landwehrkanal oder ein gemütlicher Abend bei euch zu Hause: Wir begleiten euch als Paar und halten fest, wie ihr miteinander seid. Wir geben sanfte Impulse statt starrer Posen, damit die Bilder nach euch aussehen.",
@@ -199,6 +202,7 @@ export const SERVICES: Service[] = [
     nameEn: "Maternity shoot",
     titleDe: "Babybauch-Shooting in Berlin",
     titleEn: "Maternity photoshoot in Berlin",
+    metaDe: "Babybauch-Shooting & Schwangerschaftsfotos in Berlin",
     shortDe: "Schwangerschaftsfotos im Park, im Licht eurer Wohnung oder am Wasser – natürlich und warm.",
     shortEn: "Pregnancy photos in a park, the light of your home or by the water – natural and warm.",
     bodyDe: "Die Schwangerschaft ist eine kurze, besondere Zeit. Am schönsten sind Babybauch-Fotos zwischen der 28. und 34. Woche. Gern mit Partner, Geschwisterkind oder Haustier – ganz ohne Studio-Steifheit.",
@@ -218,6 +222,7 @@ export const SERVICES: Service[] = [
     nameEn: "Family photoshoot",
     titleDe: "Familienshooting in Berlin",
     titleEn: "Family photoshoot in Berlin",
+    metaDe: "Familienshooting in Berlin – Familienfotograf",
     shortDe: "Echte Familienfotos statt Studiolächeln – beim Spielen im Park oder zu Hause.",
     shortEn: "Real family photos instead of studio smiles – playing in the park or at home.",
     bodyDe: "Kinder posieren nicht gern – müssen sie auch nicht. Wir lassen eure Familie spielen, toben und kuscheln und fotografieren dabei die Momente, die ihr in zehn Jahren sehen wollt. Gern mit Großeltern.",
@@ -427,6 +432,7 @@ export const SERVICES: Service[] = [
     nameEn: "Outdoor portraits",
     titleDe: "Outdoor-Fotoshooting in Berlin",
     titleEn: "Outdoor photoshoot in Berlin",
+    metaDe: "Outdoor-Fotoshooting & Porträts in Berlin",
     shortDe: "Porträts für dich, deine Freunde oder Social Media – an Berlins schönsten Orten.",
     shortEn: "Portraits for you, your friends or social media – at Berlin's most beautiful places.",
     bodyDe: "Kein Anlass nötig: Ein Outdoor-Shooting mit Freundinnen, für dein Profil oder einfach für dich. Wir kennen die schönsten Spots der Stadt und das beste Licht zu jeder Jahreszeit.",
@@ -446,6 +452,32 @@ export function getService(slug: string) {
 
 export function serviceName(s: Service, locale: "de" | "en") {
   return locale === "de" ? s.nameDe : s.nameEn;
+}
+
+/** Spots that are kinds of places; the names of real places stay as they are. */
+const SPOTS_EN: Record<string, string> = {
+  "Zuhause": "Your home",
+  "Café oder Restaurant": "Café or restaurant",
+  "Gemieteter Raum": "Rented venue",
+  "Garten": "Garden",
+  "Kirche": "Church",
+  "Eventlocation": "Event venue",
+  "Indoor-Spielplatz": "Indoor playground",
+  "Kindercafé": "Children's café",
+  "Dachterrasse": "Roof terrace",
+  "Büro": "Office",
+  "Festsaal": "Banquet hall",
+  "Vor der Schule": "In front of the school",
+  "Berliner Dom": "Berlin Cathedral",
+  "Fernsehturm-Umgebung": "Around the TV Tower",
+  "Museumsinsel": "Museum Island",
+  "Brandenburger Tor": "Brandenburg Gate",
+  "Standesamt Mitte": "Mitte registry office",
+  "Schloss Charlottenburg": "Charlottenburg Palace",
+};
+
+export function serviceSpots(s: Service, locale: "de" | "en") {
+  return locale === "de" ? s.spots : s.spots.map((spot) => SPOTS_EN[spot] ?? spot);
 }
 
 const BREAKS =

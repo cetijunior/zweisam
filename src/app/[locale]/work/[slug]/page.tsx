@@ -15,7 +15,7 @@ import {
   projectTitle,
 } from "@/lib/data/selectors";
 import { readPublicSiteData } from "@/lib/data/store";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, shareImage } from "@/lib/site";
 
 export async function generateStaticParams() {
   const data = await readPublicSiteData();
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       projectStory(project, loc) ||
       `${projectTitle(project, loc)} · ${project.location}`,
     settings: data.settings,
-    image: cover ? { url: cover.url, alt: mediaAlt(cover, loc), width: cover.width, height: cover.height } : undefined,
+    image: cover ? shareImage(cover, mediaAlt(cover, loc)) : undefined,
   });
 }
 

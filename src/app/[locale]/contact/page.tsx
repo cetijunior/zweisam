@@ -19,7 +19,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale: loc,
     path: "/contact",
-    title: `${loc === "de" ? "Anfragen" : "Inquire"} — ${data.settings.studioName}`,
+    title: `${t("metaTitle")} | ${data.settings.studioName}`,
     description: t("intro"),
     settings: data.settings,
   });

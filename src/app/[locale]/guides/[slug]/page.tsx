@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${text.metaTitle} | ${settings.studioName}`,
     description: text.description,
     settings,
-    keywords: guide.keywordsDe,
+    keywords: loc === "de" ? guide.keywordsDe : undefined,
   });
 }
 

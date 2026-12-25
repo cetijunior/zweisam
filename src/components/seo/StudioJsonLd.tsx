@@ -7,17 +7,19 @@ import { BERLIN_AREAS, SERVICES, serviceName } from "@/lib/services";
 export function StudioJsonLd({
   settings,
   locale,
+  description,
   image,
 }: {
   settings: SiteSettings;
   locale: "de" | "en";
+  description: string;
   image?: string;
 }) {
   const json = {
     "@context": "https://schema.org",
     "@type": ["ProfessionalService", "LocalBusiness"],
     "@id": `${siteUrl}/#business`,
-    additionalType: "https://schema.org/Photographer",
+    additionalType: "https://www.wikidata.org/wiki/Q33231", // photographer
     name: settings.studioName,
     alternateName: [`${settings.studioName} Fotografie`, `${settings.studioName} Photography`, settings.handle].filter(Boolean),
     slogan: getTagline(settings, locale),
@@ -25,7 +27,7 @@ export function StudioJsonLd({
     priceRange: "€€",
     knowsLanguage: ["de", "en"],
     geo: { "@type": "GeoCoordinates", latitude: 52.52, longitude: 13.405 },
-    description: getTagline(settings, locale),
+    description,
     url: `${siteUrl}/${locale}`,
     email: settings.email,
     image: image ? new URL(image, siteUrl).toString() : undefined,

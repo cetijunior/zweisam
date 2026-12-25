@@ -1,7 +1,7 @@
 import { getPublishedProjects, projectSlug } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
 import { GUIDES } from "@/lib/guides";
-import { BERLIN_AREAS, SERVICES } from "@/lib/services";
+import { BERLIN_AREAS, SERVICES, serviceSpots } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 /** Markdown summary of the studio for AI assistants (llmstxt.org). `full` adds every service's details. */
@@ -62,7 +62,7 @@ export async function buildLlmsTxt(full: boolean) {
         s.bodyEn,
         "",
         `Included: ${s.includesEn.join("; ")}.`,
-        `Popular spots: ${s.spots.join(", ")}.`,
+        `Popular spots: ${serviceSpots(s, "en").join(", ")}.`,
         `Q: ${s.faqEn.q} A: ${s.faqEn.a}`,
         `German search terms: ${s.keywordsDe.join(", ")}.`,
         `URL: ${siteUrl}/en/services/${s.slug}`,

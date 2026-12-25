@@ -14,8 +14,8 @@ import { whatsappUrl } from "@/lib/contact";
 import { mediaAlt, serviceCover, serviceMedia } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
 import { GUIDES } from "@/lib/guides";
-import { BERLIN_AREAS, SERVICES, getService, softHyphens } from "@/lib/services";
-import { pageMetadata, siteUrl } from "@/lib/site";
+import { BERLIN_AREAS, SERVICES, getService, serviceSpots, softHyphens } from "@/lib/services";
+import { fitDescription, pageMetadata, shareImage, siteUrl } from "@/lib/site";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -28,14 +28,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const svc = getService(slug);
   if (!svc) return {};
   const loc = locale as AppLocale;
-  const { settings } = await readSiteData();
+  const data = await readSiteData();
+  const { settings } = data;
+  const t = await getTranslations({ locale: loc, namespace: "services" });
+  const cover = serviceCover(data, svc);
   return pageMetadata({
     locale: loc,
     path: `/services/${svc.slug}`,
-    title: `${loc === "de" ? svc.titleDe : svc.titleEn} | ${settings.studioName}`,
-    description: loc === "de" ? svc.shortDe : svc.shortEn,
+    title: `${loc === "de" ? svc.metaDe ?? svc.titleDe : svc.titleEn} | ${settings.studioName}`,
+    description: fitDescription(loc === "de" ? svc.shortDe : svc.shortEn, [t("metaEnd"), t("metaEndShort")]),
     settings,
-    keywords: svc.keywordsDe,
+    image: cover ? shareImage(cover, mediaAlt(cover, loc)) : undefined,
+    keywords: loc === "de" ? svc.keywordsDe : undefined,
   });
 }
 
@@ -71,6 +75,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           serviceType: name,
           description: de ? svc.bodyDe : svc.bodyEn,
           url,
+          image: cover ? new URL(shareImage(cover, "").url, siteUrl).toString() : undefined,
           provider: { "@id": `${siteUrl}/#business`, name: settings.studioName },
           areaServed: [
             { "@type": "City", name: "Berlin" },
@@ -128,7 +133,7 @@ export default async function ServicePage({ params }: { params: Params }) {
                 ))}
               </ul>
             </Fold>
-            <Fold title={t("spots")}>{svc.spots.join(", ")}</Fold>
+            <Fold title={t("spots")}>{serviceSpots(svc, loc).join(", ")}</Fold>
             <Fold title={faq.q}>{faq.a}</Fold>
             {guides.map((g) => (
               <Link key={g.slug} href={`/guides/${g.slug}`} className="heading flex items-center justify-between gap-6 border-b border-line-strong py-4 text-xl md:text-2xl">

@@ -24,11 +24,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const data = await readSiteData();
   const loc = locale as AppLocale;
+  const t = await getTranslations({ locale: loc, namespace: "about" });
   return pageMetadata({
     locale: loc,
     path: "/about",
-    title: `${loc === "de" ? "Über uns" : "About"} — ${data.settings.studioName}`,
-    description: getAboutHeadline(data.settings, loc),
+    title: `${t("metaTitle")} | ${data.settings.studioName}`,
+    description: `${getAboutHeadline(data.settings, loc)} ${getAboutBody(data.settings, loc)}`,
     settings: data.settings,
   });
 }

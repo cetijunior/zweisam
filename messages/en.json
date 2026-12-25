@@ -29,7 +29,9 @@
     "photos": "photos",
     "firstTitle": "Be our first.",
     "firstBody": "These occasions are still missing from our portfolio. Yours becomes the first picture.",
-    "firstCta": "Still open"
+    "firstCta": "Still open",
+    "metaTitle": "Photographer in Berlin for couples, gender reveals & celebrations",
+    "metaDescription": "A photographer couple in Berlin for couple shoots, gender reveals, family and maternity photos and private parties. Natural, close and never stiff."
   },
   "work": {
     "title": "Work",
@@ -37,17 +39,20 @@
     "empty": "No images in this category yet.",
     "us": "And who is behind the camera?",
     "usCta": "Meet us",
-    "filter": "Filter photos"
+    "filter": "Filter photos",
+    "metaTitle": "Portfolio – couples, families & celebrations in Berlin",
+    "metaDescription": "Real photo stories from Berlin: {stories} and more."
   },
   "about": {
     "title": "About",
     "cta": "Send an inquiry",
-    "strip": "In front of the camera for once"
+    "strip": "In front of the camera for once",
+    "metaTitle": "About us – a photographer couple in Berlin"
   },
   "contact": {
     "title": "Inquire",
     "subtitle": "Tell us about your celebration.",
-    "intro": "Whether a couple session, birthday, or gathering — send a short note about what you’re planning. We reply personally.",
+    "intro": "Couple shoot, birthday or family party: send us a short note about your plans. We usually reply within 24 hours, in German or English.",
     "name": "Name",
     "email": "Email",
     "eventType": "Event type",
@@ -82,7 +87,8 @@
       "subject": "Inquiry: {event}",
       "quick": "Hi {studio}! I'd like to ask about a shoot."
     },
-    "choose": "Please choose"
+    "choose": "Please choose",
+    "metaTitle": "Contact a photographer in Berlin"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -118,7 +124,9 @@
     "sources": "Sources",
     "firstLabel": "No photo yet. Yours becomes the first.",
     "details": "Good to know",
-    "ctaRequest": "Inquire"
+    "ctaRequest": "Inquire",
+    "metaEnd": "A photographer couple in Berlin, usually replying within 24 hours.",
+    "metaEndShort": "A photographer couple in Berlin."
   },
   "faq": {
     "eyebrow": "FAQ",

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${loc === "de" ? "Leistungen – Fotograf für Feiern in Berlin" : "Services – celebration photographer in Berlin"} | ${settings.studioName}`,
     description: t("metaIndex"),
     settings,
-    keywords: SERVICES.flatMap((s) => s.keywordsDe.slice(0, 1)),
+    keywords: loc === "en" ? undefined : SERVICES.flatMap((s) => s.keywordsDe.slice(0, 1)),
   });
 }
 

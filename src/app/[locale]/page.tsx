@@ -29,17 +29,12 @@ export async function generateMetadata({
   const data = await readSiteData();
   const { settings } = data;
   const loc = locale as AppLocale;
+  const t = await getTranslations({ locale: loc, namespace: "home" });
   return pageMetadata({
     locale: loc,
     path: "",
-    title:
-      loc === "de"
-        ? `${settings.studioName} – Fotograf in Berlin für Paare, Gender Reveals & Feiern`
-        : `${settings.studioName} – Photographer in Berlin for couples, gender reveals & celebrations`,
-    description:
-      loc === "de"
-        ? `${settings.studioName}: Fotografen-Paar in Berlin. Porträts, Paarshootings, Gender Reveals, Familien- und Babyfotos, Geburtstage und Feiern – über 20 Anlässe, drinnen und draußen. Natürlich, nah, ohne steifes Posieren.`
-        : `${settings.studioName}: a photographer couple in Berlin. Portraits, couple shoots, gender reveals, family and baby photos, birthdays and celebrations – 20+ occasions, indoors and out. Natural, close, never stiff.`,
+    title: `${settings.studioName} – ${t("metaTitle")}`,
+    description: t("metaDescription"),
     settings,
   });
 }
@@ -62,8 +57,9 @@ export default async function HomePage({
 
   return (
     <>
-      <StudioJsonLd settings={data.settings} locale={loc} image={getHeroImage(data).url} />
+      <StudioJsonLd settings={data.settings} locale={loc} description={t("metaDescription")} image={getHeroImage(data).url} />
       <CardHero
+        headline={`${data.settings.studioName} – ${t("metaTitle")}`}
         left={photos(FOUNDER_PHOTOS.left)}
         right={photos(FOUNDER_PHOTOS.right)}
         finale={photos([FOUNDER_PHOTOS.finale])[0]}

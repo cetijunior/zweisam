@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { routing, type AppLocale } from "@/i18n/routing";
-import type { SiteSettings } from "@/lib/data/types";
+import type { MediaItem, SiteSettings } from "@/lib/data/types";
+import SHARE_PICTURES from "@/lib/share-pictures.json";
 
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -19,6 +20,23 @@ export const DEFAULT_OG_IMAGE = {
   height: 630,
   alt: "Klick Berlin — the two photographers behind the studio, portraits in Berlin",
 };
+
+/**
+ * The link-preview picture for a page led by this photo: its 1200×630 cut if there is one
+ * (scripts/share-pictures.mjs), else the photo. Messengers skip pictures of several megabytes.
+ */
+export function shareImage(photo: MediaItem, alt: string) {
+  const name = photo.url.match(/^\/work\/(.+)\.jpg$/)?.[1];
+  return name && name in SHARE_PICTURES
+    ? { url: `/share/${name.replace("/", "-")}.jpg`, alt, width: 1200, height: 630 }
+    : { url: photo.url, alt, width: photo.width, height: photo.height };
+}
+
+/** Adds the first ending that still fits: search engines cut descriptions at about 160 characters. */
+export function fitDescription(text: string, endings: string[]) {
+  const end = endings.find((e) => text.length + e.length < 160);
+  return end ? `${text} ${end}` : text;
+}
 
 export const PUBLIC_PATHS = [
   "",
@@ -73,7 +91,7 @@ export function pageMetadata({
       title,
       description,
       url: `/${locale}${path}`,
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: locale === "de" ? "de_DE" : "en_GB",
       images: [image ?? DEFAULT_OG_IMAGE],
     },
     twitter: {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { WorkGallery } from "@/components/work/WorkGallery";
 import { readPublicSiteData } from "@/lib/data/store";
-import { getTagline } from "@/lib/data/selectors";
+import { getClientProjects, projectTitle } from "@/lib/data/selectors";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/site";
 
@@ -14,11 +14,14 @@ export async function generateMetadata({
   const data = await readPublicSiteData();
   const { locale } = await params;
   const loc = locale as AppLocale;
+  const t = await getTranslations({ locale: loc, namespace: "work" });
   return pageMetadata({
     locale: loc,
     path: "/work",
-    title: `${loc === "de" ? "Arbeit" : "Work"} — ${data.settings.studioName}`,
-    description: getTagline(data.settings, loc),
+    title: `${t("metaTitle")} | ${data.settings.studioName}`,
+    description: t("metaDescription", {
+      stories: getClientProjects(data).slice(0, 3).map((p) => projectTitle(p, loc)).join(", "),
+    }),
     settings: data.settings,
   });
 }

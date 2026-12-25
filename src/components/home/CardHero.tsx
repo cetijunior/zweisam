@@ -27,7 +27,7 @@ const HOLD_MS = 4500;
  * on either side. On desktop, scrolling opens the card down the middle onto the
  * Brandenburg Gate at night. Phones keep the picture changes only.
  */
-export function CardHero({ left, right, finale }: { left: HeroPhoto[]; right: HeroPhoto[]; finale?: HeroPhoto }) {
+export function CardHero({ headline, left, right, finale }: { headline: string; left: HeroPhoto[]; right: HeroPhoto[]; finale?: HeroPhoto }) {
   const t = useTranslations("home");
   const locale = useLocale() as "de" | "en";
   const brand = useBrand();
@@ -71,7 +71,7 @@ export function CardHero({ left, right, finale }: { left: HeroPhoto[]; right: He
         className="flex h-[100svh] min-h-[580px] flex-col overflow-hidden bg-sand md:sticky md:top-0"
         style={{ paddingTop: "calc(3.5rem + var(--safe-top))" }}
       >
-        <h1 className="sr-only">{`${brand.studioName}. ${tagline}`}</h1>
+        <h1 className="sr-only">{headline}</h1>
         <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
           {finale ? (
             <motion.div style={{ scale: finaleScale }} className="absolute inset-0 hidden will-change-transform motion-safe:md:block">

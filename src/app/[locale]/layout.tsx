@@ -1,5 +1,6 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Analytics } from "@/components/consent/Analytics";
 import { BrandProvider } from "@/components/brand/BrandProvider";
@@ -12,8 +13,21 @@ import { baseMetadata, baseViewport, Document } from "@/components/layout/Docume
 import { routing } from "@/i18n/routing";
 import { readSiteData } from "@/lib/data/store";
 
-export const metadata = baseMetadata;
 export const viewport = baseViewport;
+
+/** Pages set their own title and description; these stand in where one has none, such as the 404 page. */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return baseMetadata;
+  const t = await getTranslations({ locale, namespace: "home" });
+  const { settings } = await readSiteData();
+  return {
+    ...baseMetadata,
+    title: `${settings.studioName} – ${t("metaTitle")}`,
+    description: t("metaDescription"),
+    applicationName: settings.studioName,
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
