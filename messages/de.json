@@ -59,16 +59,12 @@
     "eventDate": "Datum",
     "message": "Nachricht",
     "messagePlaceholder": "Ort, Stimmung, was euch wichtig ist…",
-    "submit": "Nachricht senden",
-    "sending": "Wird gesendet…",
-    "success": "Danke — wir melden uns bald.",
     "labelEmail": "E-Mail",
     "labelLocation": "Standort",
     "labelSocial": "Social",
     "eventTypes": {
       "other": "Anderes"
     },
-    "error": "Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns direkt eine E-Mail.",
     "consent": "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Mehr in der",
     "consentLink": "Datenschutzerklärung",
     "labelWhatsapp": "WhatsApp",
@@ -77,10 +73,7 @@
     "preferred": "schnellste Antwort",
     "sendWhatsapp": "Per WhatsApp senden",
     "sendEmail": "Per E-Mail senden",
-    "chatWhatsapp": "Auf WhatsApp schreiben",
-    "openedWhatsapp": "WhatsApp ist geöffnet — einfach auf Senden tippen.",
-    "openedEmail": "Dein E-Mail-Programm ist geöffnet — einfach auf Senden klicken.",
-    "notOpened": "Nichts geöffnet? Schreib uns direkt:",
+    "notOpened": "Erst dann kommt eure Nachricht bei uns an. Nichts aufgegangen? Hier geht’s weiter:",
     "back": "Zurück zum Formular",
     "compose": {
       "greeting": "Hallo {studio}! Neue Anfrage über die Website:",
@@ -88,7 +81,12 @@
       "quick": "Hallo {studio}! Ich hätte gern Infos zu einem Shooting."
     },
     "choose": "Bitte wählen",
-    "metaTitle": "Fotograf in Berlin anfragen"
+    "metaTitle": "Fotograf in Berlin anfragen",
+    "optional": "optional",
+    "sentWhatsapp": "Fast geschafft. Tippt in WhatsApp noch auf Senden.",
+    "sentEmail": "Fast geschafft. Schickt die E-Mail noch ab.",
+    "copy": "Nachricht kopieren",
+    "copied": "Kopiert"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",

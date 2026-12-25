@@ -28,6 +28,7 @@ export function ContactForm() {
   const typeParam = useQueryParam("type") ?? "";
   const initialType = LEGACY_TYPES[typeParam] ?? typeParam;
   const [sent, setSent] = useState<{ via: "whatsapp" | "email"; subject: string; text: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const sentRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
   const hasWhatsapp = Boolean(brand.whatsapp);
@@ -67,6 +68,7 @@ export function ContactForm() {
     } else {
       window.location.href = mailtoUrl(brand.email, subject, text);
     }
+    setCopied(false);
     setSent({ via, subject, text });
 
     // Keep a copy in the dashboard too (best effort; needs a valid email).
@@ -142,7 +144,7 @@ export function ContactForm() {
                 className="scroll-mt-24 border border-line bg-paper-elevated px-8 py-14 outline-none"
               >
                 <p className="heading text-3xl  text-ink">
-                  {sent.via === "whatsapp" ? t("openedWhatsapp") : t("openedEmail")}
+                  {sent.via === "whatsapp" ? t("sentWhatsapp") : t("sentEmail")}
                 </p>
                 <p className="mt-4 text-sm text-ink-soft">{t("notOpened")}</p>
                 <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
@@ -159,6 +161,13 @@ export function ContactForm() {
                   <a href={mailtoUrl(brand.email, sent.subject, sent.text)} className="btn-ghost text-ink">
                     {brand.email}
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard.writeText(sent.text).then(() => setCopied(true), () => undefined)}
+                    className="btn-ghost text-ink"
+                  >
+                    <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
+                  </button>
                 </div>
                 <button
                   type="button"
@@ -180,7 +189,7 @@ export function ContactForm() {
                 <div className="grid gap-8 sm:grid-cols-2">
                   <Field label={t("name")} name="name" autoComplete="name" required />
                   <Field
-                    label={t("email")}
+                    label={hasWhatsapp ? `${t("email")} (${t("optional")})` : t("email")}
                     name="email"
                     type="email"
                     autoComplete="email"
@@ -217,7 +226,7 @@ export function ContactForm() {
                     </select>
                   </div>
                   <Field
-                    label={t("eventDate")}
+                    label={`${t("eventDate")} (${t("optional")})`}
                     name="eventDate"
                     type="date"
                     min={mounted ? new Date().toLocaleDateString("sv") : undefined}

@@ -17,6 +17,7 @@ import { Lockup } from "@/components/brand/Lockup";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { SERVICES, serviceName } from "@/lib/services";
 import { formatPhone } from "@/lib/contact";
+import { useQuery } from "@/lib/useQueryParam";
 import { useMounted } from "@/lib/useMounted";
 
 /** Occasions with photos to show, linked from every page footer. */
@@ -32,6 +33,7 @@ export function SiteHeader() {
   const t = useTranslations("nav");
   const brand = useBrand();
   const pathname = usePathname();
+  const query = useQuery();
   const locale = useLocale();
   const [open, setOpen] = useState(false);
 
@@ -141,10 +143,12 @@ export function SiteHeader() {
                   className="relative z-[70] transition-[color,text-shadow] duration-300"
                 />
                 <Link
-                  href={pathname}
+                  href={`${pathname}${query}`}
                   locale={otherLocale}
+                  lang={otherLocale}
+                  aria-label={otherLocale === "de" ? "DE: Deutsch" : "EN: English"}
                   style={mutedStyle}
-                  className="relative z-[70] px-1 text-sm transition-[color,text-shadow] duration-300"
+                  className="relative z-[70] flex h-11 min-w-9 items-center justify-center text-sm transition-[color,text-shadow] duration-300"
                 >
                   {otherLocale}
                 </Link>

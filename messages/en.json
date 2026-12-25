@@ -59,16 +59,12 @@
     "eventDate": "Date",
     "message": "Message",
     "messagePlaceholder": "Place, mood, what matters to you…",
-    "submit": "Send message",
-    "sending": "Sending…",
-    "success": "Thank you — we’ll be in touch soon.",
     "labelEmail": "Email",
     "labelLocation": "Location",
     "labelSocial": "Social",
     "eventTypes": {
       "other": "Other"
     },
-    "error": "Something went wrong. Please try again or email us directly.",
     "consent": "I agree that my details will be used to answer my inquiry. More in the",
     "consentLink": "privacy policy",
     "labelWhatsapp": "WhatsApp",
@@ -77,10 +73,7 @@
     "preferred": "fastest reply",
     "sendWhatsapp": "Send via WhatsApp",
     "sendEmail": "Send via email",
-    "chatWhatsapp": "Chat on WhatsApp",
-    "openedWhatsapp": "WhatsApp is open — just press send.",
-    "openedEmail": "Your email app is open — just press send.",
-    "notOpened": "Nothing opened? Reach us directly:",
+    "notOpened": "Your message only reaches us once you do. Nothing opened? Carry on here:",
     "back": "Back to the form",
     "compose": {
       "greeting": "Hi {studio}! New inquiry via the website:",
@@ -88,7 +81,12 @@
       "quick": "Hi {studio}! I'd like to ask about a shoot."
     },
     "choose": "Please choose",
-    "metaTitle": "Contact a photographer in Berlin"
+    "metaTitle": "Contact a photographer in Berlin",
+    "optional": "optional",
+    "sentWhatsapp": "Almost there. Now press send in WhatsApp.",
+    "sentEmail": "Almost there. Now send the email.",
+    "copy": "Copy message",
+    "copied": "Copied"
   },
   "footer": {
     "rights": "All rights reserved.",

@@ -6,6 +6,7 @@ import { useBrand } from "@/components/brand/BrandProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { formatPhone, whatsappUrl } from "@/lib/contact";
+import { useQuery } from "@/lib/useQueryParam";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const rise = (delay: number) => ({
@@ -54,6 +55,7 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
   const tNav = useTranslations("nav");
   const brand = useBrand();
   const pathname = usePathname();
+  const query = useQuery();
   const locale = useLocale();
   const otherLocale = locale === "de" ? "en" : "de";
 
@@ -147,8 +149,9 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <Link
-            href={pathname}
+            href={`${pathname}${query}`}
             locale={otherLocale}
+            lang={otherLocale}
             onClick={onClose}
             className="border border-line px-3 py-1.5 text-sm"
           >

@@ -32,3 +32,10 @@ test.each<Locale>(["de", "en"])("the phone menu closes with Escape and shuts off
   expect(main.inert).toBe(false);
   screen.getByRole("button", { name: nav.openMenu });
 });
+
+test("switching the language keeps the chosen occasion", () => {
+  window.history.replaceState(null, "", "/de/contact?type=paarshooting-berlin");
+  render(site(<SiteHeader />, "de"));
+  expect(screen.getByRole("link", { name: /English/ }).getAttribute("href")).toContain("?type=paarshooting-berlin");
+  window.history.replaceState(null, "", "/");
+});

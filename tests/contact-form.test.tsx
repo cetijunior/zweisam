@@ -10,7 +10,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response()));
 });
 
-test.each<Locale>(["de", "en"])("an inquiry survives when WhatsApp does not open (%s)", (locale) => {
+test.each<Locale>(["de", "en"])("an inquiry survives when WhatsApp does not open (%s)", async (locale) => {
   const m = messages[locale].contact;
   render(site(<ContactForm />, locale));
   const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label);
@@ -31,6 +31,15 @@ test.each<Locale>(["de", "en"])("an inquiry survives when WhatsApp does not open
   expect(whatsapp).toBe(sent);
   expect(email).toContain("mailto:");
   expect(email).toContain("Tiergarten, 12 guests");
+
+  // Opening an app is not sending: the note must say so and offer the text itself.
+  expect(note.textContent).toContain(m.sentWhatsapp);
+  expect(note.textContent).toContain(m.notOpened);
+  const copy = vi.fn(async () => {});
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText: copy } });
+  fireEvent.click(screen.getByRole("button", { name: m.copy }));
+  await screen.findByText(m.copied);
+  expect(copy).toHaveBeenCalledWith(expect.stringContaining("Tiergarten, 12 guests"));
 
   fireEvent.click(screen.getByRole("button", { name: new RegExp(m.back) }));
   expect(screen.queryByRole("status")).toBeNull();

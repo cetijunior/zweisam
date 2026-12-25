@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, ViewTransition } from "react";
 import { Link } from "@/i18n/navigation";
+import { ClosingCta } from "@/components/home/ClosingCta";
 import { Unveil } from "@/components/motion/unveil";
 import { KineticWords } from "@/components/motion/primitives";
 import { Lightbox, type LightboxItem } from "@/components/work/Lightbox";
@@ -172,7 +173,7 @@ export function WorkGallery({ data }: { data: PublicSiteData }) {
       </div>
 
       {/* The founders are not client work: they get a door to their own page. */}
-      <Link href="/about" className="group mt-1 grid items-end gap-6 bg-sand pb-8 text-ink md:mt-2 md:grid-cols-2 md:gap-8 md:pb-0">
+      <Link href="/about" className="group mt-1 grid items-end gap-6 bg-paper-elevated pb-8 text-ink md:mt-2 md:grid-cols-2 md:gap-8 md:pb-0">
         <span className="flex">
           {us.map((m, i) => (
             <Unveil key={m.id} delay={i * 0.12} className="relative w-1/2">
@@ -187,6 +188,8 @@ export function WorkGallery({ data }: { data: PublicSiteData }) {
           <span className="mt-4 inline-block link-line">{t("usCta")}</span>
         </span>
       </Link>
+
+      <ClosingCta />
 
       <Lightbox items={items} index={lightbox} onChange={setLightbox} />
     </div>
