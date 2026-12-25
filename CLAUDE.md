@@ -58,6 +58,8 @@ npm run build && npm run lint && npm test
 - A service counts as photographed only when a shoot lists it in `serviceSlugs` (dashboard: "Shown as an example of"). All others appear as empty "be our first" frames; never borrow photos for them. Home category doors appear by themselves once a category has photos.
 - Founder shoots carry `role: "founders"`: About and brand spots only, never the client portfolio. Photo categories come from `tagIds` per photo, else from the shoot.
 - Without Supabase keys production serves `defaults.ts`; keep it in sync with the git-ignored `data/site-data.json`.
+- Link previews: a photo that leads a page needs a line in `src/lib/share-pictures.json`, then `node scripts/share-pictures.mjs` cuts it to 1200×630.
+- At the top of a page use `<Unveil now>` / `<Reveal now>` / `KineticWords`: CSS only, visible before the scripts arrive. Client components get services as `serviceLinks()` props, never the catalogue.
 - Entrance animations need the `.enter` class (reduced motion is resolved in CSS). Observe an unclipped wrapper, never the clipped element.
 
 ## 6. Open ends
