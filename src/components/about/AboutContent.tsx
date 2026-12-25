@@ -104,6 +104,7 @@ function Filmstrip({
         <motion.div
           ref={rail}
           style={{ x }}
+          {...(pinned ? {} : { tabIndex: 0, role: "group", "aria-label": title })}
           className={`flex gap-1 md:gap-2 ${pinned ? "min-h-0 w-max flex-1 pb-2" : "h-scroll h-[58svh]"}`}
         >
           {photos.map((p) => (
