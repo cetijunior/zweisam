@@ -31,7 +31,8 @@
     "firstBody": "These occasions are still missing from our portfolio. Yours becomes the first picture.",
     "firstCta": "Still open",
     "metaTitle": "Photographer in Berlin for couples, gender reveals & celebrations",
-    "metaDescription": "A photographer couple in Berlin for couple shoots, gender reveals, family and maternity photos and private parties. Natural, close and never stiff."
+    "metaDescription": "A photographer couple in Berlin for couple shoots, gender reveals, family and maternity photos and private parties. Natural, close and never stiff.",
+    "allOccasions": "All occasions"
   },
   "work": {
     "title": "Work",
@@ -210,5 +211,20 @@
     "cardTitle": "Save us to your contacts",
     "contact": "Get in touch",
     "waText": "Hi {studio}! I have a question."
+  },
+  "how": {
+    "title": "How it works",
+    "write": {
+      "title": "Send a note",
+      "body": "Occasion, date, place: that’s all we need to start. We usually reply within 24 hours."
+    },
+    "plan": {
+      "title": "Plan it together",
+      "body": "We talk through place, schedule and mood. If it rains, we move indoors or reschedule."
+    },
+    "photos": {
+      "title": "Get your photos",
+      "body": "Your private online gallery in high resolution, ready to download, share and print."
+    }
   }
 }

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Fold } from "@/components/contact/Faq";
 import { ClosingCta } from "@/components/home/ClosingCta";
+import { HowItWorks } from "@/components/home/HowItWorks";
 import { Viewfinder } from "@/components/home/FirstFrames";
 import { KineticWords } from "@/components/motion/primitives";
 import { Unveil } from "@/components/motion/unveil";
@@ -154,6 +155,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         </div>
       ) : null}
 
+      <HowItWorks />
       <ClosingCta waText={waText} type={svc.slug} />
     </>
   );

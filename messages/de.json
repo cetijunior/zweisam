@@ -31,7 +31,8 @@
     "firstBody": "Diese Anlässe fehlen noch in unserem Portfolio. Eurer wird das erste Bild.",
     "firstCta": "Noch frei",
     "metaTitle": "Fotograf in Berlin für Paare, Gender Reveals & Feiern",
-    "metaDescription": "Fotografenpaar in Berlin für Paarshootings, Gender Reveals, Familien- und Babybauchfotos und private Feiern. Natürlich, nah und ohne steifes Posieren."
+    "metaDescription": "Fotografenpaar in Berlin für Paarshootings, Gender Reveals, Familien- und Babybauchfotos und private Feiern. Natürlich, nah und ohne steifes Posieren.",
+    "allOccasions": "Alle Anlässe"
   },
   "work": {
     "title": "Portfolio",
@@ -210,5 +211,20 @@
     "cardTitle": "Speichert uns in euren Kontakten",
     "contact": "Kontakt",
     "waText": "Hallo {studio}! Ich habe eine Frage."
+  },
+  "how": {
+    "title": "So läuft’s ab",
+    "write": {
+      "title": "Kurz schreiben",
+      "body": "Anlass, Datum, Ort: Mehr braucht es am Anfang nicht. Wir antworten meist innerhalb von 24 Stunden."
+    },
+    "plan": {
+      "title": "Zusammen planen",
+      "body": "Wir besprechen Ort, Ablauf und Stimmung. Bei Regen gehen wir nach drinnen oder verschieben."
+    },
+    "photos": {
+      "title": "Fotos bekommen",
+      "body": "Eure private Online-Galerie in hoher Auflösung, zum Herunterladen, Teilen und Drucken."
+    }
   }
 }

@@ -4,6 +4,7 @@ import { CategoryDoors } from "@/components/home/CategoryDoors";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { FirstFrames } from "@/components/home/FirstFrames";
 import { FounderPair } from "@/components/home/FounderPair";
+import { HowItWorks } from "@/components/home/HowItWorks";
 import { CardHero } from "@/components/home/CardHero";
 import {
   categoryDoors,
@@ -19,6 +20,9 @@ import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/site";
 import { StudioJsonLd } from "@/components/seo/StudioJsonLd";
 import { readSiteData } from "@/lib/data/store";
+
+/** Four big occasions; the others wait on the services page. */
+const HOME_FRAMES = ["heiratsantrag-fotograf-berlin", "standesamt-fotograf-berlin", "geburtstag-fotograf-berlin", "babyparty-fotograf-berlin"];
 
 export async function generateMetadata({
   params,
@@ -69,13 +73,15 @@ export default async function HomePage({
         title={t("firstTitle")}
         body={t("firstBody")}
         cta={t("firstCta")}
-        items={splitServices(data).open.map((s) => ({ href: `/services/${s.slug}`, name: serviceName(s, loc) }))}
+        more={t("allOccasions")}
+        items={HOME_FRAMES.flatMap((slug) => splitServices(data).open.filter((s) => s.slug === slug)).map((s) => ({ href: `/services/${s.slug}`, name: serviceName(s, loc) }))}
       />
       <FounderPair
         headline={getAboutHeadline(data.settings, loc)}
         cta={t("aboutCta")}
         photos={photos(FOUNDER_PHOTOS.pair).map((m) => ({ src: m.url, alt: mediaAlt(m, loc), focus: m.focus }))}
       />
+      <HowItWorks />
       <ClosingCta />
     </>
   );

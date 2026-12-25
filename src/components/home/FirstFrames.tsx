@@ -23,11 +23,14 @@ export function FirstFrames({
   body,
   cta,
   items,
+  more,
 }: {
   title: string;
   body: string;
   cta: string;
   items: { href: string; name: string }[];
+  /** Set where only some of the frames are shown. */
+  more?: string;
 }) {
   if (!items.length) return null;
   // Two wide frames when that is what completes the rows of four (and of two).
@@ -43,19 +46,24 @@ export function FirstFrames({
           <li key={s.href} className={`bg-espresso ${wide.includes(i) ? "col-span-2" : ""}`}>
             <Link
               href={s.href}
-              className="first-frame group relative flex h-40 flex-col items-center justify-center overflow-hidden px-5 text-center transition-colors duration-300 hover:text-espresso focus-visible:text-espresso focus-visible:outline-offset-[-4px] md:h-56"
+              className="first-frame group relative flex h-28 flex-col items-center justify-center overflow-hidden px-5 text-center transition-colors duration-300 hover:text-espresso focus-visible:text-espresso focus-visible:outline-offset-[-4px] md:h-56"
             >
               <span className="absolute inset-0 text-[#dfcfbd] transition-colors duration-300 group-hover:text-espresso group-focus-visible:text-espresso">
                 <Viewfinder />
               </span>
               <span className={`display relative ${wide.includes(i) ? "text-[1.75rem] md:text-[2.6rem]" : "text-[1.2rem] md:text-[1.7rem]"}`}>{softHyphens(s.name)}</span>
-              <span className="relative mt-2 text-sm md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+              <span className="relative mt-2 hidden text-sm md:block md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                 {cta}
               </span>
             </Link>
           </li>
         ))}
       </ul>
+      {more ? (
+        <p className="px-5 py-5 text-center md:py-7">
+          <Link href="/services" className="link-line inline-block py-2">{more}</Link>
+        </p>
+      ) : null}
     </section>
   );
 }
