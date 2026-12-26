@@ -22,6 +22,9 @@ export interface Service {
   spots: string[];
   faqDe: { q: string; a: string };
   faqEn: { q: string; a: string };
+  /** What people ask before booking; with the question above it gets a section of its own. */
+  moreFaqDe?: { q: string; a: string }[];
+  moreFaqEn?: { q: string; a: string }[];
   keywordsDe: string[];
 }
 
@@ -78,6 +81,18 @@ export const SERVICES: Service[] = [
     spots: PARKS,
     faqDe: { q: "Wir sind kamerascheu – klappt das trotzdem?", a: "Auf jeden Fall. Die meisten Paare sind am Anfang nervös. Nach zehn Minuten Spaziergang vergessen die meisten die Kamera." },
     faqEn: { q: "We're camera-shy – will it still work?", a: "Absolutely. Most couples are nervous at first; after ten minutes of walking most forget the camera is there." },
+    moreFaqDe: [
+      { q: "Wie läuft ein Paarshooting ab?", a: "Vorher schreiben oder sprechen wir kurz über Ort, Outfits und Stimmung. Am Tag selbst gehen wir einfach zusammen los. Ihr redet, lauft und lacht, wir geben zwischendurch kleine Impulse. Auf Kommando lächeln muss niemand." },
+      { q: "Wo in Berlin können wir Paarfotos machen?", a: "Am liebsten dort, wo ihr sowieso gern seid: im eigenen Kiez oder bei euch zu Hause. Wer es grün mag, ist im Tiergarten, im Viktoriapark oder im Treptower Park richtig. Am Landwehrkanal habt ihr Wasser und Stadt in einem Bild, auf dem Tempelhofer Feld ganz viel Himmel. Innerhalb Berlins kommen wir ohne Anfahrtskosten." },
+      { q: "Was ziehen wir am besten an?", a: "Etwas, worin ihr euch wohlfühlt und gut laufen könnt. Farben, die zusammenpassen, wirken ruhiger als zwei gleiche Outfits. Große Logos und sehr feine Muster lenken eher ab. Im Vorgespräch schauen wir gern gemeinsam drauf." },
+      { q: "Wie lange dauert es, und was bekommen wir?", a: "Ein bis zwei Stunden, an einem oder zwei Orten. Danach bekommt ihr eure bearbeiteten Bilder in einer privaten Online-Galerie, in hoher Auflösung zum Herunterladen, Teilen und Drucken." },
+    ],
+    moreFaqEn: [
+      { q: "What happens during a couple shoot?", a: "Beforehand we have a quick chat about place, outfits and mood. On the day we simply set off together. You talk, walk and laugh, and we give small prompts along the way. Nobody has to smile on command." },
+      { q: "Where in Berlin can we take couple photos?", a: "Ideally somewhere you love being anyway: your own neighbourhood or your home. If you like it green, try Tiergarten, Viktoriapark or Treptower Park. The Landwehrkanal gives you water and city in one picture, Tempelhofer Feld a whole lot of sky. There is no travel fee within Berlin." },
+      { q: "What should we wear?", a: "Something you feel good in and can walk in. Colours that go together look calmer than two matching outfits. Big logos and very fine patterns tend to distract. We're happy to look at your ideas together beforehand." },
+      { q: "How long does it take, and what do we get?", a: "One to two hours, at one or two places. Afterwards you get your edited photos in a private online gallery, in high resolution to download, share and print." },
+    ],
     keywordsDe: ["Paarshooting Berlin", "Pärchen Fotoshooting Berlin", "Couple Fotograf Berlin", "Liebesfotos Berlin"],
   },
   {
@@ -212,6 +227,18 @@ export const SERVICES: Service[] = [
     spots: ["Zuhause", "Tiergarten", "Tempelhofer Feld", "Treptower Park"],
     faqDe: { q: "Wann ist der beste Zeitpunkt für Babybauchfotos?", a: "Meist zwischen der 28. und 34. Schwangerschaftswoche – der Bauch ist schön rund und es ist noch bequem." },
     faqEn: { q: "When is the best time for maternity photos?", a: "Usually between weeks 28 and 34 – the bump is round and it's still comfortable." },
+    moreFaqDe: [
+      { q: "Wie läuft ein Babybauch-Shooting ab?", a: "In ruhigem Tempo und mit so vielen Pausen, wie du brauchst. Ort und Outfits klären wir vorher. Vor Ort suchen wir gutes Licht und einen bequemen Platz zum Stehen, Sitzen oder Anlehnen. Der Rest ergibt sich." },
+      { q: "Dürfen Partner, Kinder oder Haustiere mit aufs Bild?", a: "Ja, sehr gern. Wir machen Bilder zu zweit oder mit der ganzen Familie und dazwischen welche nur von dir. Sag uns vorher kurz, wer mitkommt." },
+      { q: "Was ziehe ich zum Babybauch-Shooting an?", a: "Etwas, das den Bauch zeigt und nicht drückt, zum Beispiel ein weiches, anliegendes Kleid oder ein offenes Hemd über einem schlichten Top. Ruhige, einfarbige Töne lassen den Bauch besser wirken als große Muster. Weitere Outfit-Tipps bekommst du vorab von uns." },
+      { q: "Wo und wie lange fotografieren wir, und was bekommen wir?", a: "Etwa eine Stunde: im Park, am Wasser oder im Licht eurer Wohnung. Danach bekommt ihr eure bearbeiteten Bilder in einer privaten Online-Galerie, in hoher Auflösung zum Herunterladen, Teilen und Drucken." },
+    ],
+    moreFaqEn: [
+      { q: "What happens during a maternity shoot?", a: "It runs at a gentle pace, with as many breaks as you need. We settle the place and outfits beforehand. On the day we look for good light and a comfortable spot to stand, sit or lean. The rest follows." },
+      { q: "Can partners, children or pets be in the photos?", a: "Yes, very welcome. We take photos of the two of you or the whole family, and some of just you in between. Let us know beforehand who is coming along." },
+      { q: "What do I wear for a maternity shoot?", a: "Something that shows the bump without pressing on it, such as a soft, fitted dress or an open shirt over a plain top. Calm, solid colours bring out the bump better than large patterns. We send you more outfit tips beforehand." },
+      { q: "Where do we shoot, for how long, and what do we get?", a: "About an hour: in a park, by the water or in the light of your home. Afterwards you get your edited photos in a private online gallery, in high resolution to download, share and print." },
+    ],
     keywordsDe: ["Babybauch Shooting Berlin", "Schwangerschaftsfotos Berlin", "Babybauchfotograf Berlin"],
   },
   {
@@ -232,6 +259,18 @@ export const SERVICES: Service[] = [
     spots: PARKS,
     faqDe: { q: "Was, wenn unser Kind keine Lust hat?", a: "Ganz normal. Wir machen Pausen, spielen mit und fotografieren, was passiert – oft werden das die schönsten Bilder." },
     faqEn: { q: "What if our child isn't in the mood?", a: "Totally normal. We take breaks, play along and photograph what happens – often those are the best pictures." },
+    moreFaqDe: [
+      { q: "Wie läuft ein Familienshooting ab?", a: "Ihr macht, was ihr sonst auch macht: toben, Blätter werfen, kuscheln. Wir sind mittendrin und fotografieren. Dazwischen machen wir ein paar Bilder mit allen zusammen, dazu Einzel- und Geschwisterfotos. Pausen gehören dazu." },
+      { q: "Wo und wann klappt es mit Kindern am besten?", a: "In einem Park, den eure Kinder kennen, oder bei euch zu Hause. Wählt eine Uhrzeit, zu der alle ausgeschlafen und satt sind. Das hilft mehr als das perfekte Licht. Regnet es, gehen wir nach drinnen oder suchen einen überdachten Ort." },
+      { q: "Was ziehen wir als Familie an?", a: "Bequeme Sachen, die auch schmutzig werden dürfen. Sucht euch zwei oder drei Farben aus, die zusammenpassen, statt alle gleich anzuziehen. Für die Kleinen lohnt sich Wechselkleidung. Und das Lieblingskuscheltier darf gern mit aufs Bild." },
+      { q: "Wie lange dauert es, und was bekommen wir?", a: "1 bis 1,5 Stunden, draußen oder bei euch zu Hause. Danach bekommt ihr eure bearbeiteten Bilder in einer privaten Online-Galerie, in hoher Auflösung zum Herunterladen, Teilen und Drucken." },
+    ],
+    moreFaqEn: [
+      { q: "What happens during a family shoot?", a: "You do what you always do: run around, throw leaves, cuddle. We're right there taking photos. In between we take a few of everyone together, plus individual and sibling photos. Breaks are part of it." },
+      { q: "Where and when does it work best with children?", a: "In a park your children know, or at your home. Pick a time when everyone is rested and fed. That helps more than perfect light. If it rains, we move indoors or find a covered spot." },
+      { q: "What should we wear as a family?", a: "Comfortable clothes that are allowed to get dirty. Choose two or three colours that go together rather than dressing everyone the same. Spare clothes for the little ones are a good idea, and a favourite cuddly toy is welcome in the picture." },
+      { q: "How long does it take, and what do we get?", a: "1 to 1.5 hours, outdoors or at your home. Afterwards you get your edited photos in a private online gallery, in high resolution to download, share and print." },
+    ],
     keywordsDe: ["Familienshooting Berlin", "Familienfotograf Berlin", "Familienfotos draußen Berlin"],
   },
   {

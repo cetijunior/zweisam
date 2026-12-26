@@ -15,6 +15,7 @@ import {
   projectTitle,
 } from "@/lib/data/selectors";
 import { readPublicSiteData } from "@/lib/data/store";
+import { getService, serviceLinks } from "@/lib/services";
 import { pageMetadata, shareImage } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -61,6 +62,7 @@ export default async function ShootPage({ params }: { params: Params }) {
       data={data}
       project={project}
       media={media}
+      services={serviceLinks(locale as AppLocale, project.serviceSlugs?.filter((s) => getService(s)) ?? [])}
       next={next && next.id !== project.id ? next : undefined}
     />
   );

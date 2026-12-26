@@ -16,6 +16,7 @@ import {
   projectStory,
   projectTitle,
 } from "@/lib/data/selectors";
+import type { ServiceLink } from "@/lib/services";
 import type { MediaItem, Project, PublicSiteData } from "@/lib/data/types";
 
 /** One photoshoot as a story: cover, details, full gallery, and the next shoot. */
@@ -23,11 +24,14 @@ export function ShootView({
   data,
   project,
   media,
+  services,
   next,
 }: {
   data: PublicSiteData;
   project: Project;
   media: MediaItem[];
+  /** What was booked here, each with its own page. */
+  services: ServiceLink[];
   next?: Project;
 }) {
   const t = useTranslations("shoot");
@@ -80,6 +84,17 @@ export function ShootView({
             <p className="mt-4">
               {project.location}, {date} · {t("photos", { count: media.length })}
             </p>
+            {services.length ? (
+              <ul className="mt-2 flex flex-wrap gap-x-6">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="inline-block py-2 underline decoration-1 underline-offset-[6px]">
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <Link
               href={project.role === "founders" ? "/about" : "/work"}
               className="mt-1 inline-block py-3 underline decoration-1 underline-offset-[6px]"

@@ -15,7 +15,7 @@ import { whatsappUrl } from "@/lib/contact";
 import { mediaAlt, serviceCover, serviceMedia } from "@/lib/data/selectors";
 import { readSiteData } from "@/lib/data/store";
 import { GUIDES } from "@/lib/guides";
-import { BERLIN_AREAS, SERVICES, getService, serviceSpots, softHyphens } from "@/lib/services";
+import { BERLIN_AREAS, SERVICES, getService, serviceName, serviceSpots, softHyphens } from "@/lib/services";
 import { fitDescription, pageMetadata, shareImage, siteUrl } from "@/lib/site";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -57,7 +57,10 @@ export default async function ServicePage({ params }: { params: Params }) {
 
   const name = de ? svc.nameDe : svc.nameEn;
   const title = de ? svc.titleDe : svc.titleEn;
-  const faq = de ? svc.faqDe : svc.faqEn;
+  const more = (de ? svc.moreFaqDe : svc.moreFaqEn) ?? [];
+  const faqs = [de ? svc.faqDe : svc.faqEn, ...more];
+  const body = de ? svc.bodyDe : svc.bodyEn;
+  const related = SERVICES.filter((s) => s.group === svc.group && s !== svc);
   const url = `${siteUrl}/${loc}/services/${svc.slug}`;
   const waText = t("waText", { studio: settings.studioName, service: name });
 
@@ -74,7 +77,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           "@type": "Service",
           name: title,
           serviceType: name,
-          description: de ? svc.bodyDe : svc.bodyEn,
+          description: body,
           url,
           image: cover ? new URL(shareImage(cover, "").url, siteUrl).toString() : undefined,
           provider: { "@id": `${siteUrl}/#business`, name: settings.studioName },
@@ -91,9 +94,11 @@ export default async function ServicePage({ params }: { params: Params }) {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } },
-          ],
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }}
       />
       <JsonLd
@@ -127,15 +132,15 @@ export default async function ServicePage({ params }: { params: Params }) {
           </div>
           <div className="border-t border-line-strong">
             <Fold title={t("includes")}>
-              <p>{de ? svc.bodyDe : svc.bodyEn}</p>
-              <ul className="mt-3 list-disc space-y-1 pl-5">
+              {more.length ? null : <p className="mb-3">{body}</p>}
+              <ul className="list-disc space-y-1 pl-5">
                 {(de ? svc.includesDe : svc.includesEn).map((i) => (
                   <li key={i}>{i}</li>
                 ))}
               </ul>
             </Fold>
             <Fold title={t("spots")}>{serviceSpots(svc, loc).join(", ")}</Fold>
-            <Fold title={faq.q}>{faq.a}</Fold>
+            {more.length ? null : <Fold title={faqs[0].q}>{faqs[0].a}</Fold>}
             {guides.map((g) => (
               <Link key={g.slug} href={`/guides/${g.slug}`} className="heading flex items-center justify-between gap-6 border-b border-line-strong py-4 text-xl md:text-2xl">
                 {de ? g.de.title : g.en.title} <span aria-hidden>→</span>
@@ -155,7 +160,31 @@ export default async function ServicePage({ params }: { params: Params }) {
         </div>
       ) : null}
 
+      {more.length ? (
+        <section className="grid gap-6 px-5 pt-12 md:grid-cols-12 md:px-8 md:pt-20">
+          <div className="md:col-span-5">
+            <h2 className="display text-[clamp(2.5rem,4.4vw,4.6rem)]">{t("before")}</h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{body}</p>
+          </div>
+          <div className="md:col-span-7">
+            {faqs.map((f) => (
+              <Fold key={f.q} title={f.q}>{f.a}</Fold>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <HowItWorks />
+      <nav aria-label={t("related")} className="px-5 pb-12 md:px-8 md:pb-20">
+        <h2 className="text-muted">{t("related")}</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-1">
+          {related.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/services/${s.slug}`} className="link-line inline-block py-2">{serviceName(s, loc)}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <ClosingCta waText={waText} type={svc.slug} />
     </>
   );
