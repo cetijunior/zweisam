@@ -13,5 +13,7 @@
     { "pattern": "www.klickberlin.com", "custom_domain": true }
   ],
   "workers_dev": true,
+  // Off: only the current version of the site has an address.
+  "preview_urls": false,
   "observability": { "enabled": true }
 }
