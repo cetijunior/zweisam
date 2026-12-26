@@ -169,7 +169,6 @@ export function createDefaultData(): SiteData {
     m("media-5", "proj-1", "/work/gender-reveal-picnic/05.jpg", 2000, 1333, "Paar in Weiß schaut sich beim Picknick an", "Couple in white looking at each other at a picnic", 4, false, ["cat-gender", "cat-couples"]),
     m("media-6", "proj-1", "/work/gender-reveal-picnic/06.jpg", 2000, 1333, "Hände mit Babyschühchen neben Sonnenblumen", "Hands holding baby shoes beside sunflowers", 5, false, ["cat-gender", "cat-details"]),
     m("media-7", "proj-1", "/work/gender-reveal-picnic/07.jpg", 2000, 1333, "Paar sitzt eng beieinander auf der Picknickdecke", "Couple sitting close together on the picnic blanket", 6, false, ["cat-gender", "cat-couples"]),
-    m("media-8", "proj-1", "/work/gender-reveal-picnic/08.jpg", 2000, 1333, "Paar hält Ultraschallbilder in die Kamera", "Couple holding ultrasound pictures up to the camera", 7, false, ["cat-gender"]),
     m("media-9", "proj-1", "/work/gender-reveal-picnic/09.jpg", 2000, 1333, "Paar lacht beim Picknick im Gegenlicht", "Couple laughing at a picnic in backlight", 8, false, ["cat-gender", "cat-couples"]),
     m("media-10", "proj-1", "/work/gender-reveal-picnic/10.jpg", 2000, 1333, "Paar von oben auf der Decke mit Torte und Sonnenblumen", "Couple from above on the blanket with cake and sunflowers", 9, false, ["cat-gender", "cat-couples"]),
     m("media-11", "proj-1", "/work/gender-reveal-picnic/11.jpg", 2000, 1405, "Partner kniet und küsst den Babybauch", "Partner kneeling to kiss the baby bump", 10, false, ["cat-gender", "cat-couples"]),
